@@ -1,0 +1,17 @@
+extends: default
+
+rules:
+  # yaml-conventions: no `---` opening a file.
+  document-start:
+    present: false
+  # yaml-conventions: block style only. `non-empty` still allows `{}` / `[]`.
+  braces:
+    forbid: non-empty
+  brackets:
+    forbid: non-empty
+  # A digest-pinned image reference alone is ~150 characters.
+  line-length: disable
+  # GitHub Actions workflows key their trigger on a bare `on:`, which YAML 1.1
+  # reads as the boolean true. Values are still checked.
+  truthy:
+    check-keys: false

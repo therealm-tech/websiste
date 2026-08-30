@@ -1,0 +1,201 @@
+{
+  "header": {
+    "services": "Services",
+    "values": "Values",
+    "humanInteraction": "Human Relations",
+    "community": "Community",
+    "contactUs": "Contact Us"
+  },
+  "hero": {
+    "title": "Infrastructure Excellence",
+    "titleHighlight": "in a Modern World",
+    "description": "We ensure resiliency, security, scalability and observability of your infrastructure, while optimizing costs and caring for the environment.",
+    "cloudOnPremise": {
+      "title": "Cloud & On-Premise",
+      "description": "Expert solutions for both cloud and on-premise infrastructure"
+    },
+    "securityFirst": {
+      "title": "Security First",
+      "description": "Comprehensive security and compliance for your infrastructure"
+    },
+    "optimizedCiCd": {
+      "title": "Optimized CI/CD",
+      "description": "Lightning-fast pipelines with intelligent caching"
+    }
+  },
+  "services": {
+    "title": "Our Services",
+    "description": "Comprehensive infrastructure solutions tailored to your needs, from cloud optimization to sustainable CI/CD practices.",
+    "infrastructureManagement": {
+      "title": "Infrastructure Management",
+      "description": "Complete infrastructure solutions ensuring resiliency, security, and scalability for your systems.",
+      "features": ["Cloud & On-Premise", "High Availability", "Security Hardening", "Performance Monitoring"]
+    },
+    "cicdOptimization": {
+      "title": "CI/CD Optimization",
+      "description": "Lightning-fast deployment pipelines with intelligent caching and eco-friendly practices.",
+      "features": ["Pipeline Acceleration", "Smart Caching", "Energy Efficiency", "Developer Productivity"]
+    },
+    "observability": {
+      "title": "Observability & Monitoring",
+      "description": "Complete visibility into your systems with advanced monitoring and alerting solutions.",
+      "features": ["Real-time Monitoring", "Custom Dashboards", "Intelligent Alerts", "Performance Analytics"]
+    },
+    "costOptimization": {
+      "title": "Cost Optimization",
+      "description": "Reduce infrastructure costs without compromising performance or reliability.",
+      "features": ["Resource Optimization", "Cost Analysis", "Automated Scaling", "Budget Management"]
+    }
+  },
+  "values": {
+    "title": "Our Values",
+    "description": "The principles that guide everything we do, from technical excellence to environmental responsibility.",
+    "excellence": {
+      "title": "Excellence",
+      "description": "We strive for technical excellence in every solution we deliver."
+    },
+    "sustainability": {
+      "title": "Sustainability",
+      "description": "Environmental responsibility is at the core of our infrastructure practices."
+    },
+    "reliability": {
+      "title": "Reliability",
+      "description": "Your systems stay online with our proven reliability frameworks."
+    },
+    "innovation": {
+      "title": "Innovation",
+      "description": "We embrace cutting-edge technologies to solve complex challenges."
+    }
+  },
+  "community": {
+    "title": "Community & Open Source",
+    "description": "We believe in giving back to the community through education, open source contributions, and event sponsorships.",
+    "activities": {
+      "title": "Community Activities",
+      "educationalSpeaking": {
+        "title": "Educational Speaking",
+        "description": "Sharing knowledge at conferences, meetups, and workshops to help developers grow."
+      },
+      "conferenceSponsorship": {
+        "title": "Conference Sponsorship",
+        "description": "Supporting the tech community by sponsoring events and conferences."
+      },
+      "meetupOrganization": {
+        "title": "Meetup Organization",
+        "description": "Organizing local tech meetups to foster knowledge sharing and networking."
+      },
+      "localEcosystem": {
+        "title": "Local Ecosystem",
+        "description": "Contributing to the growth and development of the local tech ecosystem."
+      }
+    },
+    "partnerships": {
+      "title": "Conference Partnerships",
+      "description": "We're proud to support these amazing events in Montpellier",
+      "sunnytech": {
+        "description": "We're proud sponsors of SunnyTech, a leading technology conference in Montpellier focusing on innovation and sustainable tech practices.",
+        "visitWebsite": "Visit SunnyTech"
+      },
+      "medtechAi": {
+        "description": "Supporting MedTech AI conference, where healthcare meets artificial intelligence for breakthrough medical solutions.",
+        "visitWebsite": "Visit MedTech AI"
+      }
+    },
+    "opensource": {
+      "title": "Open Source Contributions",
+      "description": "Contributing to the open source community with innovative tools and solutions",
+      "ferriskey": {
+        "description": "A modern, secure, and high-performance IAM server implementation written in Rust, designed for scalability and reliability.",
+        "visitProject": "Visit Project",
+        "viewGithub": "View on GitHub"
+      },
+      "simpleKubeController": {
+        "description": "A Rust library that makes writing Kubernetes operators easier with type-safe APIs and simplified controller patterns.",
+        "viewGithub": "View on GitHub"
+      }
+    }
+  },
+  "humanInteraction": {
+    "title": "Human Interaction in the AI Era",
+    "description": "While artificial intelligence revolutionizes technology, human connections and relationships remain the cornerstone of meaningful progress and innovation.",
+    "aiEra": {
+      "title": "More Important Than Ever",
+      "description": "As AI handles routine tasks, human creativity, empathy, and collaboration become our most valuable assets. Technology should amplify human potential, not replace human connection."
+    },
+    "principles": {
+      "empathy": {
+        "title": "Empathy & Understanding",
+        "description": "True understanding comes from human empathy. We listen, we care, and we build solutions that truly serve people's needs."
+      },
+      "communication": {
+        "title": "Clear Communication",
+        "description": "Transparent, honest communication builds trust. We explain complex technical concepts in human terms that everyone can understand."
+      },
+      "collaboration": {
+        "title": "Collaborative Partnership",
+        "description": "The best solutions emerge from genuine collaboration between humans and technology, where each amplifies the other's strengths."
+      },
+      "creativity": {
+        "title": "Human Creativity",
+        "description": "Innovation requires human insight, creativity, and the ability to see connections that algorithms cannot. We nurture and celebrate human ingenuity."
+      }
+    },
+    "approach": {
+      "title": "Our Human-Centered Approach",
+      "description": "We believe technology should serve humanity, not the other way around. Every solution we create prioritizes human experience and connection.",
+      "personalTouch": {
+        "title": "Personal Touch",
+        "description": "Every interaction is personalized and human. No chatbots, no automated responses - just real people solving real problems."
+      },
+      "teamWork": {
+        "title": "Team Collaboration",
+        "description": "We work as partners with your team, bringing diverse perspectives and expertise to create better outcomes together."
+      },
+      "empathyFirst": {
+        "title": "Empathy First",
+        "description": "We start every project by understanding your challenges, your goals, and the human impact of our solutions."
+      }
+    }
+  },
+  "contact": {
+    "title": "Ready to Transform Your Infrastructure?",
+    "description": "Get in touch with our experts to discuss how we can optimize your systems for performance, security, and sustainability.",
+    "whyChoose": {
+      "title": "Why Choose THEREALM?",
+      "provenExpertise": "Proven expertise in cloud and infrastructure management",
+      "sustainablePractices": "Sustainable and eco-friendly technology practices",
+      "comprehensiveSecurity": "Comprehensive security and compliance solutions",
+      "costEffective": "Cost-effective optimization without compromising quality"
+    },
+    "contactInfo": {
+      "title": "Contact Information",
+      "email": "contact@therealm.tech",
+      "phone": "+33 6 67 05 99 79",
+      "location": "Montpellier, France",
+      "labels": {
+        "email": "Email",
+        "phone": "Phone",
+        "location": "Location"
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Infrastructure Excellence in a Modern World",
+    "services": "Services",
+    "values": "Values",
+    "community": "Community",
+    "openSource": "Open Source",
+    "contact": "Contact",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "allRightsReserved": "All rights reserved.",
+    "location": "Based in Montpellier, France",
+    "servicesList": {
+      "infrastructure": "Infrastructure",
+      "cicdOptimization": "CI/CD Optimization",
+      "observability": "Observability",
+      "costOptimization": "Cost Optimization"
+    }
+  }
+}

@@ -1,0 +1,135 @@
+# Contributing
+
+Branch off `main`, keep `pre-commit` green, open a pull request. Everything
+below is the detail.
+
+## Development setup
+
+See [README.md](README.md#getting-started) for running the site itself; this
+section covers what a contributor needs on top of that.
+
+Tooling, beyond Node.js ≥ 22 and npm:
+
+| Tool | Why it is needed |
+| --- | --- |
+| `pre-commit` | runs the gate |
+| `hadolint` | the `hadolint` hook shells out to it |
+| `trivy` | the `trivy config` hook shells out to it |
+| Docker ≥ 25 with Buildx | building and smoke-testing the image |
+
+The `actionlint`, `yamllint` and `pre-commit-hooks` hooks manage their own
+environments and need nothing installed.
+
+```sh
+brew install pre-commit hadolint trivy
+```
+
+From a fresh clone:
+
+```sh
+npm ci
+```
+
+```sh
+pre-commit install
+```
+
+The setup is good when this passes:
+
+```sh
+pre-commit run --all-files
+```
+
+## Pre-commit hooks
+
+Hooks must pass before a commit is pushed. The same configuration runs in CI,
+so skipping locally only moves the failure somewhere slower.
+
+```sh
+pre-commit run --all-files
+```
+
+While iterating on one finding:
+
+```sh
+pre-commit run <hook-id> --all-files
+```
+
+| Hook | What it checks | How to fix |
+| --- | --- | --- |
+| `trailing-whitespace`, `end-of-file-fixer` | whitespace hygiene | fixes itself; re-stage and re-run |
+| `check-yaml`, `check-json` | the files parse | fix the syntax by hand |
+| `check-added-large-files` | nothing oversized gets committed | keep binaries out of the repo |
+| `check-merge-conflict` | no conflict markers | finish the merge |
+| `detect-private-key` | no key material committed | remove it, and rotate the key |
+| `yamllint` | YAML style — block style, no `---` opener | fix by hand; config in `.yamllint.yaml` |
+| `hadolint` | `Dockerfile` lint, including ShellCheck on `RUN` | fix at the source |
+| `actionlint` | workflow syntax, expressions, action inputs | fix by hand |
+| `trivy config` | `Dockerfile` misconfiguration (`DS-xxxx`) | fix at the source |
+| `tsc --noEmit` | type errors across the project | fix the types |
+| `eslint` | lint errors in `.ts`/`.tsx` | `npx eslint --fix` handles most |
+
+`--no-verify` and `SKIP=` are not the fix. A red hook is a real finding; if a
+rule is genuinely wrong for this repository, change the configuration in the
+same pull request and say why.
+
+## Continuous integration
+
+| Workflow | Triggers on | What it does | Reproduce locally |
+| --- | --- | --- | --- |
+| `quality.yaml` | every push and PR, unfiltered | `pre-commit run --all-files` | `pre-commit run --all-files` |
+| `build.yaml` | PR and `main`, when app or image inputs change; `workflow_dispatch`; called by `release.yaml` | builds the image, smoke-tests it, scans it with Trivy, and pushes only when asked | `docker build -t therealm-website:local .` |
+| `release.yaml` | a `v*` tag | calls `build.yaml` with `push: true`, then creates the GitHub release | — |
+
+`quality` and `build` both block a merge. `release` has no local equivalent:
+it publishes to GHCR and writes a release.
+
+The smoke test in `build.yaml` starts the image with a read-only root
+filesystem and no capabilities, then asserts the runtime contract documented
+in the [README](README.md#configuration) — health endpoint, routing fallback,
+real 404s under `/assets/`, non-root UID. Reproduce it with the `docker run`
+command in the README.
+
+`build.yaml` produces `linux/amd64` and `linux/arm64`. Only the amd64 image is
+smoke-tested and scanned, because that is the one the runner can execute
+natively.
+
+The pipeline needs no configured secrets. It authenticates to GHCR with the
+automatic `GITHUB_TOKEN`, which is why the push jobs request
+`packages: write`. Pull requests from forks cannot push and will skip that
+step.
+
+Actions are pinned by commit SHA with the tag in a trailing comment.
+`.github/dependabot.yaml` bumps the actions, the npm dependencies and the
+Dockerfile base images weekly; the apk pin in the runtime stage has no bot
+behind it and is updated by hand.
+
+## Submitting a change
+
+- Branch off `main`.
+- Commit subjects are imperative, lowercase, no trailing period, ~50
+  characters — `add contact form validation`. An `area:` prefix is fine when
+  it sharpens the scope: `docker: drop the openssl pin`. Check
+  `git log --oneline` for the established style. Explain *why* in the body
+  only when the diff does not already show it.
+- Update `README.md` and `ARCHITECTURE.md` in the same pull request as the
+  change they describe.
+- Label the pull request so the release notes categorise it — `feature`,
+  `bug`, `security`, `dependencies` or `breaking`. The mapping is in
+  [.github/release.yaml](.github/release.yaml).
+
+### Cutting a release
+
+Releases come from a tag; nothing in the repository carries the version.
+
+```sh
+git tag v1.2.3
+```
+
+```sh
+git push origin v1.2.3
+```
+
+That publishes `ghcr.io/therealm-tech/websiste:1.2.3` and creates the GitHub
+release. To publish an image without cutting a release, run `build.yaml`
+manually with `push: true`.
