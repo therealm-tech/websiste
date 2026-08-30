@@ -1,33 +1,65 @@
+import type { CSSProperties } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Mic, Calendar, Award, MapPin, Github, Code } from "lucide-react";
+import { Mic, Calendar, Award, MapPin, Github, Code, ExternalLink } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
+const activityIcons = [Mic, Award, Calendar, MapPin] as const;
+const activityKeys = [
+  "educationalSpeaking",
+  "conferenceSponsorship",
+  "meetupOrganization",
+  "localEcosystem"
+] as const;
+
+// `logo` is each project's own mark, under public/images. A project without
+// one falls back to the generic icon rather than to a blank square.
+const projects = [
+  {
+    key: "oas2mcp",
+    name: "oas2mcp",
+    logo: "/images/oas2mcp-logo.svg",
+    github: "https://github.com/therealm-tech/oas2mcp"
+  },
+  {
+    key: "mire",
+    name: "mire",
+    logo: "/images/mire-mark.svg",
+    monochrome: true,
+    github: "https://github.com/therealm-tech/mire"
+  },
+  {
+    key: "ferriskey",
+    name: "FerrisKey",
+    logo: "/images/ferriskey-logo.svg",
+    website: "https://ferriskey.rs/",
+    github: "https://github.com/ferriskey/ferriskey"
+  }
+] as const;
+
+const ProjectLogo = ({ project }: { project: (typeof projects)[number] }) => {
+  if (!("logo" in project)) {
+    return (
+      <div className="p-4 rounded-lg bg-primary/10">
+        <Code className="h-8 w-8 text-primary" />
+      </div>
+    );
+  }
+
+  if ("monochrome" in project) {
+    return (
+      <span
+        className="logo-mask h-20 w-20"
+        style={{ "--logo-src": `url("${project.logo}")` } as CSSProperties}
+      />
+    );
+  }
+
+  return <img src={project.logo} alt="" className="max-h-20 w-auto max-w-[8rem]" />;
+};
 
 const Community = () => {
   const { t } = useTranslation();
-
-  const activities = [
-    {
-      icon: Mic,
-      title: t('community.activities.educationalSpeaking.title'),
-      description: t('community.activities.educationalSpeaking.description')
-    },
-    {
-      icon: Award,
-      title: t('community.activities.conferenceSponsorship.title'),
-      description: t('community.activities.conferenceSponsorship.description')
-    },
-    {
-      icon: Calendar,
-      title: t('community.activities.meetupOrganization.title'),
-      description: t('community.activities.meetupOrganization.description')
-    },
-    {
-      icon: MapPin,
-      title: t('community.activities.localEcosystem.title'),
-      description: t('community.activities.localEcosystem.description')
-    }
-  ];
 
   return (
     <section id="community" className="py-20 bg-section-alt section-separator">
@@ -42,137 +74,120 @@ const Community = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          {activities.map((activity, index) => (
-            <Card
-              key={index}
-              className="elegant-shadow"
-            >
-              <CardHeader>
-                <div className="flex items-center space-x-4 mb-4">
-                  <div className="p-3 rounded-lg bg-accent/10">
-                    <activity.icon className="h-6 w-6 text-accent" />
+          {activityKeys.map((key, index) => {
+            const Icon = activityIcons[index];
+            return (
+              <Card key={key} className="elegant-shadow">
+                <CardHeader>
+                  <div className="flex items-center space-x-4">
+                    <div className="p-3 rounded-lg bg-accent/10 shrink-0">
+                      <Icon className="h-6 w-6 text-accent" />
+                    </div>
+                    <CardTitle className="text-xl">{t(`community.activities.${key}.title`)}</CardTitle>
                   </div>
-                  <CardTitle className="text-xl">{activity.title}</CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-base text-foreground/80">
-                  {activity.description}
-                </CardDescription>
-              </CardContent>
-            </Card>
-          ))}
+                </CardHeader>
+                <CardContent>
+                  <CardDescription className="text-base text-foreground/80">
+                    {t(`community.activities.${key}.description`)}
+                  </CardDescription>
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
 
-        {/* Conference Highlights */}
-        <div className="bg-card rounded-2xl p-8 elegant-shadow">
+        <section aria-labelledby="conferences-title" className="bg-card rounded-2xl p-8 elegant-shadow">
           <div className="text-center mb-8">
-            <h3 className="text-2xl font-bold mb-4">{t('community.partnerships.title')}</h3>
+            <h3 id="conferences-title" className="text-2xl font-bold mb-4">{t('community.partnerships.title')}</h3>
             <p className="text-foreground/80">
               {t('community.partnerships.description')}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div
-              className="text-center p-6 rounded-lg bg-primary/5 border border-primary/10 hover-scale cursor-pointer transition-all duration-300 hover:bg-primary/10 hover:border-primary/20"
-              onClick={() => window.open('https://sunny-tech.io/', '_blank')}
-            >
-              <h4 className="text-xl font-semibold mb-2 text-primary">SunnyTech</h4>
-              <p className="text-foreground/80 mb-4">
-                {t('community.partnerships.sunnytech.description')}
-              </p>
-              <Button variant="outline" size="sm" asChild>
-                <a href="https://sunny-tech.io/" target="_blank" rel="noopener noreferrer">
-                  {t('community.partnerships.sunnytech.visitWebsite')}
-                </a>
-              </Button>
-            </div>
-
-            <div
-              className="text-center p-6 rounded-lg bg-primary/5 border border-primary/10 hover-scale cursor-pointer transition-all duration-300 hover:bg-primary/10 hover:border-primary/20"
-              onClick={() => window.open('https://www.medtech-ia.com/', '_blank')}
-            >
-              <h4 className="text-xl font-semibold mb-2 text-primary">MedTech AI</h4>
-              <p className="text-foreground/80 mb-4">
-                {t('community.partnerships.medtechAi.description')}
-              </p>
-              <Button variant="outline" size="sm" asChild>
-                <a href="https://www.medtech-ia.com/" target="_blank" rel="noopener noreferrer">
-                  {t('community.partnerships.medtechAi.visitWebsite')}
-                </a>
-              </Button>
-            </div>
+          <div className="max-w-2xl mx-auto text-center p-6 rounded-lg bg-primary/5 border border-primary/10">
+            <h4 className="text-xl font-semibold mb-2 text-primary">SunnyTech</h4>
+            <p className="text-foreground/80 mb-4">
+              {t('community.partnerships.sunnytech.description')}
+            </p>
+            <Button variant="outline" size="sm" asChild>
+              <a href="https://sunny-tech.io/" target="_blank" rel="noopener noreferrer">
+                <ExternalLink className="mr-2 h-4 w-4" />
+                {t('community.partnerships.sunnytech.visitWebsite')}
+              </a>
+            </Button>
           </div>
-        </div>
+        </section>
 
-        {/* Open Source Contributions */}
-        <div className="bg-card rounded-2xl p-8 elegant-shadow mt-12">
+        <section aria-labelledby="open-source-title" className="bg-card rounded-2xl p-8 elegant-shadow mt-12">
           <div className="text-center mb-8">
-            <h3 className="text-2xl font-bold mb-4">{t('community.opensource.title')}</h3>
+            <h3 id="open-source-title" className="text-2xl font-bold mb-4">{t('community.opensource.title')}</h3>
             <p className="text-foreground/80">
               {t('community.opensource.description')}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            <div
-              className="flex flex-col h-full text-center p-8 rounded-lg bg-gradient-to-br from-primary/5 to-accent/5 border border-primary/10 hover-scale cursor-pointer transition-all duration-300 hover:from-primary/10 hover:to-accent/10 hover:border-primary/20"
-              onClick={() => window.open('https://ferriskey.rs/', '_blank')}
-            >
-              <div className="flex items-center justify-center mb-6">
-                <div className="p-4 rounded-lg bg-primary/10">
-                  <Code className="h-8 w-8 text-primary" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {projects.map((project) => (
+              <div
+                key={project.key}
+                className="flex flex-col h-full text-center p-8 rounded-lg bg-gradient-to-br from-primary/5 to-accent/5 border border-primary/10"
+              >
+                <div className="flex h-20 items-center justify-center mb-6">
+                  <ProjectLogo project={project} />
+                </div>
+
+                <h4 className="text-2xl font-semibold mb-4 text-primary">{project.name}</h4>
+                <p className="text-foreground/80 mb-6 flex-grow">
+                  {t(`community.opensource.${project.key}.description`)}
+                </p>
+
+                <div className="flex flex-wrap items-center justify-center gap-3 mt-auto">
+                  {"website" in project && (
+                    <Button variant="outline" size="sm" asChild>
+                      <a href={project.website} target="_blank" rel="noopener noreferrer">
+                        <ExternalLink className="mr-2 h-4 w-4" />
+                        {t('community.opensource.visitProject')}
+                      </a>
+                    </Button>
+                  )}
+                  <Button variant="outline" size="sm" asChild>
+                    <a href={project.github} target="_blank" rel="noopener noreferrer">
+                      <Github className="mr-2 h-4 w-4" />
+                      {t('community.opensource.viewGithub')}
+                    </a>
+                  </Button>
                 </div>
               </div>
-
-              <h4 className="text-2xl font-semibold mb-4 text-primary">Ferriskey</h4>
-              <p className="text-foreground/80 mb-6 text-lg flex-grow">
-                {t('community.opensource.ferriskey.description')}
-              </p>
-
-              <div className="flex items-center justify-center space-x-4 mt-auto">
-                <Button variant="outline" size="sm" asChild>
-                  <a href="https://ferriskey.rs/" target="_blank" rel="noopener noreferrer">
-                    <Code className="h-4 w-4 mr-2" />
-                    {t('community.opensource.ferriskey.visitProject')}
-                  </a>
-                </Button>
-                <Button variant="outline" size="sm" asChild>
-                  <a href="https://github.com/ferriskey/ferriskey" target="_blank" rel="noopener noreferrer">
-                    <Github className="h-4 w-4 mr-2" />
-                    {t('community.opensource.ferriskey.viewGithub')}
-                  </a>
-                </Button>
-              </div>
-            </div>
-
-            <div
-              className="flex flex-col h-full text-center p-8 rounded-lg bg-gradient-to-br from-accent/5 to-primary/5 border border-accent/10 hover-scale cursor-pointer transition-all duration-300 hover:from-accent/10 hover:to-primary/10 hover:border-accent/20"
-              onClick={() => window.open('https://github.com/therealm-tech/simple-kube-controller', '_blank')}
-            >
-              <div className="flex items-center justify-center mb-6">
-                <div className="p-4 rounded-lg bg-accent/10">
-                  <Code className="h-8 w-8 text-accent" />
-                </div>
-              </div>
-
-              <h4 className="text-2xl font-semibold mb-4 text-primary">Simple Kube Controller</h4>
-              <p className="text-foreground/80 mb-6 text-lg flex-grow">
-                {t('community.opensource.simpleKubeController.description')}
-              </p>
-
-              <div className="flex items-center justify-center space-x-4 mt-auto">
-                <Button variant="outline" size="sm" asChild>
-                  <a href="https://github.com/therealm-tech/simple-kube-controller" target="_blank" rel="noopener noreferrer">
-                    <Github className="h-4 w-4 mr-2" />
-                    {t('community.opensource.simpleKubeController.viewGithub')}
-                  </a>
-                </Button>
-              </div>
-            </div>
+            ))}
           </div>
-        </div>
+        </section>
+
+        <section aria-labelledby="friends-title" className="bg-card rounded-2xl p-8 elegant-shadow mt-12">
+          <div className="text-center mb-8">
+            <h3 id="friends-title" className="text-2xl font-bold mb-4">{t('community.friends.title')}</h3>
+            <p className="text-foreground/80 max-w-2xl mx-auto">
+              {t('community.friends.description')}
+            </p>
+          </div>
+
+          <div className="max-w-2xl mx-auto text-center p-6 rounded-lg bg-accent/5 border border-accent/10">
+            <img
+              src="/images/nudibranches-logo.svg"
+              alt=""
+              className="mx-auto mb-2 h-24 w-24"
+            />
+            <h4 className="text-xl font-semibold mb-2 text-primary">Nudibranches Technologies</h4>
+            <p className="text-foreground/80 mb-4">
+              {t('community.friends.nudibranches.description')}
+            </p>
+            <Button variant="outline" size="sm" asChild>
+              <a href="https://www.nudibranches.tech/" target="_blank" rel="noopener noreferrer">
+                <ExternalLink className="mr-2 h-4 w-4" />
+                {t('community.friends.nudibranches.visitWebsite')}
+              </a>
+            </Button>
+          </div>
+        </section>
       </div>
     </section>
   );

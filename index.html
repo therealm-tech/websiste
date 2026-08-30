@@ -3,22 +3,52 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="/lovable-uploads/3c3e954e-7a83-4b9d-bc39-476c9d9f721a.png" type="image/png">
-    <title>THEREALM - Infrastructure Excellence</title>
-    <meta name="description" content="THEREALM - Infrastructure experts ensuring resiliency, security, scalability and observability while optimizing costs and caring for the environment." />
-    <meta name="author" content="THEREALM" />
+    <link rel="icon" href="/images/therealm-tile.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/images/therealm-tile.svg" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
 
-    <meta property="og:title" content="THEREALM - Infrastructure Excellence" />
-    <meta property="og:description" content="Expert infrastructure solutions for cloud and on-premise environments. CI/CD optimization, security, and sustainable practices." />
+    <title>THEREALM — Infrastructure Excellence</title>
+    <meta name="description" content="THEREALM builds resilient, secure, observable infrastructure — on cloud and on-premise — while keeping costs and energy use down. Based in Montpellier, France." />
+    <meta name="author" content="THEREALM" />
+    <link rel="canonical" href="https://therealm.tech/" />
+
+    <meta property="og:site_name" content="THEREALM" />
+    <meta property="og:title" content="THEREALM — Infrastructure Excellence" />
+    <meta property="og:description" content="Resilient, secure, observable infrastructure — on cloud and on-premise — with costs and energy use kept down." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta property="og:url" content="https://therealm.tech/" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:image" content="https://therealm.tech/images/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="THEREALM — Infrastructure Excellence in a Modern World" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@lovable_dev" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta name="twitter:title" content="THEREALM — Infrastructure Excellence" />
+    <meta name="twitter:description" content="Resilient, secure, observable infrastructure — on cloud and on-premise — with costs and energy use kept down." />
+    <meta name="twitter:image" content="https://therealm.tech/images/og-card.png" />
   </head>
 
   <body>
+    <!-- next-themes only paints the theme class once React has mounted, which
+         is one full frame of white for a dark-mode reader. This puts the class
+         on before first paint; the provider takes over from there. -->
+    <script>
+      (function () {
+        try {
+          var stored = window.localStorage.getItem("theme");
+          var dark =
+            stored === "dark" ||
+            ((!stored || stored === "system") &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {
+          /* storage blocked: the provider sorts it out after mount */
+        }
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

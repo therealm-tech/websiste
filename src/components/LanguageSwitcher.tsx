@@ -15,9 +15,14 @@ const LanguageSwitcher = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="flex items-center space-x-2 w-36 sm:w-44 shrink-0 justify-start h-9">
-          <span className="hidden sm:block text-left truncate">{currentLang?.flag} {currentLang?.name}</span>
-          <span className="sm:hidden">{currentLang?.flag}</span>
+        <Button
+          variant="ghost"
+          size="sm"
+          className="flex h-9 w-auto shrink-0 items-center justify-start gap-2 px-2 sm:w-36 sm:px-3"
+          aria-label={currentLang?.name}
+        >
+          <span aria-hidden="true">{currentLang?.flag}</span>
+          <span className="hidden truncate text-left sm:block">{currentLang?.name}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="z-[100] bg-popover border shadow-lg">

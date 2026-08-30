@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { languageStorageKey } from '@/i18n/config';
 
 interface LanguageContextType {
   currentLanguage: string;
@@ -17,24 +18,26 @@ export const useLanguage = () => {
   return context;
 };
 
+const availableLanguages = [
+  { code: 'en', name: 'English', flag: '🇬🇧' },
+  { code: 'fr', name: 'Français', flag: '🇫🇷' }
+];
+
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { i18n } = useTranslation();
   const [currentLanguage, setCurrentLanguage] = useState(i18n.language);
 
-  const availableLanguages = [
-    { code: 'en', name: 'English', flag: '🇺🇸' },
-    { code: 'fr', name: 'Français', flag: '🇫🇷' }
-  ];
-
   const changeLanguage = async (language: string) => {
     await i18n.changeLanguage(language);
     setCurrentLanguage(language);
-    // Update HTML lang attribute
-    document.documentElement.lang = language;
+    try {
+      window.localStorage.setItem(languageStorageKey, language);
+    } catch {
+      /* storage unavailable: the choice lasts for this page only */
+    }
   };
 
   useEffect(() => {
-    // Set initial HTML lang attribute
     document.documentElement.lang = currentLanguage;
   }, [currentLanguage]);
 

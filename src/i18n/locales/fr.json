@@ -2,200 +2,214 @@
   "header": {
     "services": "Services",
     "values": "Valeurs",
-    "humanInteraction": "Relations Humaines",
+    "humanInteraction": "L'humain",
     "community": "Communauté",
-    "contactUs": "Contactez-nous"
+    "themeDark": "Passer au thème sombre",
+    "themeLight": "Passer au thème clair",
+    "menu": "Menu",
+    "contactUs": "Nous contacter"
   },
   "hero": {
-    "title": "Infrastructure Excellence",
-    "titleHighlight": "in a Modern World",
-    "description": "Nous assurons la résilience, la sécurité, l'évolutivité et l'observabilité de votre infrastructure, tout en optimisant les coûts et en prenant soin de l'environnement.",
+    "title": "L'excellence de l'infrastructure",
+    "titleHighlight": "dans un monde moderne",
+    "description": "Nous rendons votre infrastructure résiliente, sûre, évolutive et observable — tout en réduisant vos coûts et votre consommation d'énergie.",
+    "cta": {
+      "primary": "Parlons-en",
+      "secondary": "Voir nos services"
+    },
     "cloudOnPremise": {
-      "title": "Cloud & On-Premise",
-      "description": "Solutions expertes pour infrastructure cloud et on-premise"
+      "title": "Cloud et on-premise",
+      "description": "Une expertise éprouvée, dans le cloud comme dans vos propres salles"
     },
     "securityFirst": {
-      "title": "Sécurité Avant Tout",
-      "description": "Sécurité et conformité complètes pour votre infrastructure"
+      "title": "La sécurité d'abord",
+      "description": "Sécurité et conformité de bout en bout sur votre infrastructure"
     },
     "optimizedCiCd": {
-      "title": "CI/CD Optimisé",
-      "description": "Pipelines ultra-rapides avec une gestion du cache intelligente"
+      "title": "CI/CD optimisée",
+      "description": "Des pipelines rapides, avec une gestion du cache intelligente"
     }
   },
   "services": {
-    "title": "Nos Services",
-    "description": "Solutions d'infrastructure complètes adaptées à vos besoins, de l'optimisation cloud aux pratiques CI/CD durables.",
+    "title": "Nos services",
+    "description": "Des solutions d'infrastructure complètes, adaptées à vos besoins — de l'optimisation du cloud à une CI/CD sobre en énergie.",
     "infrastructureManagement": {
-      "title": "Gestion d'Infrastructure",
-      "description": "Solutions d'infrastructure complètes garantissant résilience, sécurité et évolutivité pour vos systèmes.",
-      "features": ["Cloud & On-Premise", "Haute Disponibilité", "Sécurité", "Surveillance & Performance"]
+      "title": "Gestion d'infrastructure",
+      "description": "Une infrastructure de bout en bout, qui reste résiliente, sûre et prête à grandir avec vous.",
+      "features": ["Cloud et on-premise", "Haute disponibilité", "Durcissement de la sécurité", "Supervision des performances"]
     },
     "cicdOptimization": {
-      "title": "Optimisation CI/CD",
-      "description": "Pipelines de déploiement ultra-rapides avec une gestion du cache intelligente et pratiques éco-responsables.",
-      "features": ["Pipeline Optimisé", "Cache Intelligent", "Efficacité Énergétique", "Productivité Développeur"]
+      "title": "Optimisation de la CI/CD",
+      "description": "Des chaînes de livraison rapides, avec un cache intelligent et des pratiques sobres en énergie.",
+      "features": ["Accélération des pipelines", "Cache intelligent", "Efficacité énergétique", "Productivité des équipes"]
     },
     "observability": {
-      "title": "Observabilité & Surveillance",
-      "description": "Visibilité complète sur vos systèmes avec solutions avancées de surveillance et d'alertes.",
-      "features": ["Surveillance Temps Réel", "Tableaux de Bord Personnalisés", "Alertes Intelligentes", "Analyse des Performances"]
+      "title": "Observabilité et supervision",
+      "description": "Une visibilité complète sur vos systèmes, avec des alertes qui détectent les problèmes avant vos utilisateurs.",
+      "features": ["Supervision en temps réel", "Tableaux de bord sur mesure", "Alertes intelligentes", "Analyse des performances"]
     },
     "costOptimization": {
-      "title": "Optimisation des Coûts",
-      "description": "Réduire les coûts d'infrastructure sans compromettre performance ou fiabilité.",
-      "features": ["Optimisation des Ressources", "Analyse des Coûts", "Mise à l'Échelle Automatique", "Gestion du Budget"]
+      "title": "Optimisation des coûts",
+      "description": "Réduire la facture de votre infrastructure sans rien céder sur la performance ni la fiabilité.",
+      "features": ["Dimensionnement des ressources", "Analyse des coûts", "Mise à l'échelle automatique", "Maîtrise du budget"]
     }
   },
   "values": {
-    "title": "Nos Valeurs",
+    "title": "Nos valeurs",
     "description": "Les principes qui guident tout ce que nous faisons, de l'excellence technique à la responsabilité environnementale.",
     "excellence": {
       "title": "Excellence",
       "description": "Nous visons l'excellence technique dans chaque solution que nous livrons."
     },
     "sustainability": {
-      "title": "Durabilité",
-      "description": "La responsabilité environnementale est au cœur de nos pratiques d'infrastructure."
+      "title": "Sobriété",
+      "description": "La responsabilité environnementale est au cœur de notre façon d'exploiter une infrastructure."
     },
     "reliability": {
       "title": "Fiabilité",
-      "description": "Vos systèmes restent en ligne grâce à nos outils de fiabilité éprouvés."
+      "description": "Vos systèmes restent en ligne, grâce à des pratiques de fiabilité éprouvées en production."
     },
     "innovation": {
       "title": "Innovation",
-      "description": "Nous adoptons les technologies de pointe pour résoudre des défis complexes."
+      "description": "Nous adoptons les technologies de pointe pour résoudre les problèmes réellement difficiles."
     }
   },
   "community": {
-    "title": "Communauté & Open Source",
-    "description": "Nous croyons au retour à la communauté par l'éducation, les contributions open source et le sponsoring d'événements.",
+    "title": "Communauté et open source",
+    "description": "Nous croyons au partage avec la communauté : transmission, contributions open source et soutien aux événements.",
     "activities": {
-      "title": "Activités Communautaires",
+      "title": "Nos actions",
       "educationalSpeaking": {
-        "title": "Conférences Éducatives",
-        "description": "Partage de connaissances lors de conférences, meetups et ateliers pour aider les développeurs à grandir."
+        "title": "Conférences et transmission",
+        "description": "Partager ce que nous savons en conférence, en meetup et en atelier, pour que d'autres puissent s'appuyer dessus."
       },
       "conferenceSponsorship": {
-        "title": "Sponsoring",
-        "description": "Soutenir la communauté tech en parrainant des événements et conférences."
+        "title": "Mécénat",
+        "description": "Soutenir la communauté tech en sponsorisant événements et conférences."
       },
       "meetupOrganization": {
         "title": "Meetups",
-        "description": "Organiser des meetups tech locaux pour favoriser le partage de connaissances et le networking."
+        "description": "Organiser des meetups tech locaux où les connaissances et les contacts circulent."
       },
       "localEcosystem": {
-        "title": "Écosystème Local",
-        "description": "Contribuer à la croissance et au développement de l'écosystème tech local."
+        "title": "Écosystème local",
+        "description": "Contribuer à la croissance de l'écosystème tech de la région."
       }
     },
     "partnerships": {
       "title": "Conférences",
-      "description": "Nous sommes fiers de soutenir ces événements incroyables à Montpellier",
+      "description": "Nous sommes fiers de soutenir ces événements à Montpellier",
       "sunnytech": {
-        "description": "Nous sommes fiers sponsor de SunnyTech, une conférence technologique leader à Montpellier axée sur l'innovation et les pratiques tech durables.",
-        "visitWebsite": "Visiter SunnyTech"
-      },
-      "medtechAi": {
-        "description": "Soutien de la conférence MedTech AI, où la santé rencontre l'intelligence artificielle pour des solutions médicales révolutionnaires.",
-        "visitWebsite": "Visiter MedTech AI"
+        "description": "Nous sommes sponsor de SunnyTech, la grande conférence tech de Montpellier, tournée vers l'innovation et des pratiques d'ingénierie durables.",
+        "visitWebsite": "Voir SunnyTech"
+      }
+    },
+    "friends": {
+      "title": "En bonne compagnie",
+      "description": "Des équipes qu'on croise, qu'on lit et qu'on recommande. L'écosystème d'ici est petit — autant dire tout haut quand quelqu'un y travaille bien.",
+      "nudibranches": {
+        "description": "Ingénierie de systèmes critiques, à Montpellier comme nous : cloud privé souverain, plateformes de données et sécurité. Quand un sujet est plus pour eux que pour nous, c'est là qu'on l'envoie.",
+        "visitWebsite": "Voir Nudibranches"
       }
     },
     "opensource": {
-      "title": "Contributions Open Source",
-      "description": "Contribuer à la communauté open source avec des outils et solutions innovants",
-      "ferriskey": {
-        "description": "Une implémentation moderne, sécurisée et haute performance de serveur IAM écrite en Rust, conçue pour l'évolutivité et la fiabilité.",
-        "visitProject": "Visiter Projet",
-        "viewGithub": "Voir sur GitHub"
+      "title": "Contributions open source",
+      "description": "Des outils que nous développons au grand jour, et que nous maintenons parce que nous les utilisons nous-mêmes",
+      "visitProject": "Voir le projet",
+      "viewGithub": "Voir sur GitHub",
+      "oas2mcp": {
+        "description": "Transforme n'importe quel document OpenAPI en serveur Model Context Protocol : chaque opération devient un outil appelable par un agent, sans une ligne de code à écrire."
       },
-      "simpleKubeController": {
-        "description": "Une bibliothèque Rust qui facilite l'écriture d'opérateurs Kubernetes avec des APIs type-safe et des patterns de contrôleur simplifiés.",
-        "viewGithub": "Voir sur GitHub"
+      "mire": {
+        "description": "Une mire de test pour les endpoints de modèles. On envoie un signal connu, on regarde ce qui ressort : authentification, forme de la réponse et appels d'outils compris."
+      },
+      "ferriskey": {
+        "description": "Un serveur IAM moderne, sûr et performant, écrit en Rust, conçu pour passer à l'échelle sans sacrifier la fiabilité."
       }
     }
   },
   "humanInteraction": {
-    "title": "Relations Humaines à l'Ère de l'IA",
-    "description": "Alors que l'intelligence artificielle révolutionne la technologie, les connexions et relations humaines restent la pierre angulaire du progrès et de l'innovation significatifs.",
+    "title": "L'humain à l'ère de l'IA",
+    "description": "L'intelligence artificielle transforme la technologie, mais les relations humaines restent le socle de tout progrès réel.",
     "aiEra": {
-      "title": "Plus Important Que Jamais",
-      "description": "Alors que l'IA gère les tâches routinières, la créativité, l'empathie et la collaboration humaines deviennent nos atouts les plus précieux. La technologie doit amplifier le potentiel humain, non remplacer la connexion humaine."
+      "title": "Plus important que jamais",
+      "description": "À mesure que l'IA prend en charge les tâches répétitives, la créativité, l'empathie et la collaboration humaines deviennent nos atouts les plus précieux. La technologie doit amplifier le potentiel humain, pas remplacer le lien humain."
     },
     "principles": {
       "empathy": {
-        "title": "Empathie & Compréhension",
-        "description": "La vraie compréhension vient de l'empathie humaine. Nous écoutons, nous nous soucions, et nous construisons des solutions qui servent vraiment les besoins des gens."
+        "title": "Empathie et écoute",
+        "description": "La vraie compréhension naît de l'empathie. Nous écoutons, nous nous impliquons, et nous construisons des solutions qui répondent aux besoins réels des gens."
       },
       "communication": {
-        "title": "Communication Claire",
-        "description": "Une communication transparente et honnête établit la confiance. Nous expliquons les concepts techniques complexes en termes humains que tout le monde peut comprendre."
+        "title": "Communication claire",
+        "description": "Une communication transparente et honnête installe la confiance. Nous expliquons les concepts techniques complexes dans des mots que tout le monde comprend."
       },
       "collaboration": {
-        "title": "Partenariat Collaboratif",
-        "description": "Les meilleures solutions émergent d'une véritable collaboration entre humains et technologie, où chacun amplifie les forces de l'autre."
+        "title": "Partenariat et collaboration",
+        "description": "Les meilleures solutions naissent d'une vraie collaboration entre les personnes et la technologie, chacune amplifiant les forces de l'autre."
       },
       "creativity": {
-        "title": "Créativité Humaine",
-        "description": "L'innovation nécessite l'insight humain, la créativité, et la capacité de voir des connexions que les algorithmes ne peuvent pas. Nous nourrissons et célébrons l'ingéniosité humaine."
+        "title": "Créativité humaine",
+        "description": "L'innovation demande un regard humain, de la créativité et la capacité de voir des liens qui échappent aux algorithmes. Nous cultivons et célébrons cette ingéniosité."
       }
     },
     "approach": {
-      "title": "Notre Approche Centrée sur l'Humain",
-      "description": "Nous croyons que la technologie doit servir l'humanité, pas l'inverse. Chaque solution que nous créons priorise l'expérience et la connexion humaines.",
-      "personalTouch": {
-        "title": "Touche Personnelle",
-        "description": "Chaque interaction est personnalisée et humaine. Pas de chatbots, pas de réponses automatisées - juste de vraies personnes résolvant de vrais problèmes."
+      "title": "Notre approche, centrée sur l'humain",
+      "description": "Nous croyons que la technologie doit servir les personnes, et non l'inverse. Chaque solution que nous construisons place l'expérience et le lien humains en premier.",
+      "humansWithAi": {
+        "title": "L'humain devant, l'IA derrière",
+        "description": "Vous parlez toujours à une personne. Elle s'appuie sur l'IA pour aller plus vite — mais c'est elle qui répond, et qui en répond."
       },
       "teamWork": {
-        "title": "Collaboration d'Équipe",
-        "description": "Nous travaillons en partenariat avec votre équipe, apportant diverses perspectives et expertises pour créer de meilleurs résultats ensemble."
+        "title": "Travail d'équipe",
+        "description": "Nous travaillons aux côtés de votre équipe, avec un regard et une expertise qui rendent le résultat meilleur que ce que chacun obtiendrait seul."
       },
       "empathyFirst": {
-        "title": "Empathie First",
-        "description": "Nous commençons chaque projet en comprenant vos défis, vos objectifs, et l'impact humain de nos solutions."
+        "title": "L'empathie d'abord",
+        "description": "Chaque projet commence par comprendre vos difficultés, vos objectifs et l'impact humain de ce que nous construisons."
       }
     }
   },
   "contact": {
-    "title": "Prêt à Transformer Votre Infrastructure ?",
-    "description": "Contactez nos experts pour discuter de comment nous pouvons optimiser vos systèmes pour la performance, la sécurité et la durabilité.",
+    "title": "Prêt à transformer votre infrastructure ?",
+    "description": "Échangeons avec nos experts sur l'optimisation de vos systèmes : performance, sécurité et sobriété.",
     "whyChoose": {
-      "title": "Pourquoi Choisir THEREALM ?",
-      "provenExpertise": "Expertise prouvée en gestion cloud et infrastructure",
-      "sustainablePractices": "Pratiques technologiques durables et éco-responsables",
-      "comprehensiveSecurity": "Solutions complètes de sécurité et conformité",
-      "costEffective": "Optimisation rentable sans compromis sur la qualité"
+      "title": "Pourquoi choisir THEREALM ?",
+      "provenExpertise": "Une expertise éprouvée du cloud et de la gestion d'infrastructure",
+      "sustainablePractices": "Des pratiques d'ingénierie durables et sobres en énergie",
+      "comprehensiveSecurity": "Des solutions de sécurité et de conformité de bout en bout",
+      "costEffective": "Une optimisation des coûts sans compromis sur la qualité"
     },
     "contactInfo": {
-      "title": "Contact",
+      "title": "Nous contacter",
+      "subtitle": "Écrivez-nous, appelez-nous, ou passez nous voir à Montpellier — vous aurez quelqu'un en face.",
+      "emailCta": "Nous écrire",
       "email": "contact@therealm.tech",
-      "phone": "06 67 05 99 79",
+      "phone": "+33 6 67 05 99 79",
       "location": "Montpellier, France",
       "labels": {
-        "email": "Email",
+        "email": "E-mail",
         "phone": "Téléphone",
-        "location": "Localisation"
+        "location": "Adresse"
       }
     }
   },
   "footer": {
-    "tagline": "Infrastructure Excellence in a Modern World",
+    "tagline": "L'excellence de l'infrastructure dans un monde moderne",
     "services": "Services",
-    "values": "Valeurs",
     "community": "Communauté",
-    "openSource": "Open Source",
-    "contact": "Contact",
-    "legal": "Légal",
-    "privacy": "Politique Confidentialité",
-    "terms": "Conditions Service",
     "allRightsReserved": "Tous droits réservés.",
     "location": "Basée à Montpellier, France",
     "servicesList": {
       "infrastructure": "Infrastructure",
-      "cicdOptimization": "Optimisation CI/CD",
+      "cicdOptimization": "Optimisation de la CI/CD",
       "observability": "Observabilité",
-      "costOptimization": "Optimisation des Coûts"
+      "costOptimization": "Optimisation des coûts"
     }
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "description": "La page que vous cherchez n'existe pas, ou a été déplacée.",
+    "back": "Retour à l'accueil"
   }
 }

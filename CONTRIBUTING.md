@@ -75,6 +75,7 @@ pre-commit run <hook-id> --all-files
 | `trivy config (charts)` | rendered-chart misconfiguration (`KSV-xxxx`) | fix at the source |
 | `tsc --noEmit` | type errors across the project | fix the types |
 | `eslint` | lint errors in `.ts`/`.tsx` | `npx eslint --fix` handles most |
+| `vitest` | failing unit tests | `npm test`, or `npm run test:watch` while fixing |
 
 `--no-verify` and `SKIP=` are not the fix. A red hook is a real finding; if a
 rule is genuinely wrong for this repository, change the configuration in the

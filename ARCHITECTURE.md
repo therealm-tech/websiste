@@ -35,11 +35,16 @@ flowchart LR
 - **`src/`** — the React application. `pages/` holds the two routes,
   `components/` the page sections, `components/ui/` the shadcn primitives they
   are assembled from, `i18n/` the EN/FR translation catalogues, and
-  `contexts/LanguageContext.tsx` the language switch. It owns all rendering
-  and owns no persistence.
+  `contexts/LanguageContext.tsx` the language switch. Tests sit next to what
+  they cover, as `*.test.ts(x)`, with `test/setup.ts` holding what the jsdom
+  environment needs. It owns all rendering, and the only thing it persists is
+  the reader's language.
 - **`public/`** — files copied verbatim into the document root, addressed by
-  fixed URL: the favicon, `robots.txt`, and the images under
-  `lovable-uploads/` that the components reference by path.
+  fixed URL: `robots.txt` and, under `images/`, the brand mark in two forms —
+  `therealm-tile.svg`, the charcoal square the brand ships, used as the
+  favicon, and `therealm-mark.svg`, the same paths without that tile, for
+  placing on the page's own background. `og-card.png` is the link preview,
+  rendered from `scripts/og-card.html`.
 - **`Dockerfile`** — two stages. The builder owns the Node toolchain and
   produces `dist/`; the runtime owns nginx and the unprivileged user. Nothing
   from the builder except `dist/` crosses into the runtime.
@@ -66,20 +71,31 @@ rendering the app shell.
 own config with a literal `200 ok`. It never touches the filesystem, so it
 reports on the server process rather than on the content.
 
-**Changing language.** The switch calls `i18n.changeLanguage` and updates
-`document.documentElement.lang`. Both catalogues are bundled, so nothing is
-fetched.
+**Changing theme.** The toggle calls next-themes, which puts `class="dark"`
+on `<html>` and stores the choice; `system` follows the OS and is the default.
+An inline script in `index.html` reapplies the class before first paint,
+because the provider only runs once React has mounted.
+
+**Changing language.** The switch calls `i18n.changeLanguage`, updates
+`document.documentElement.lang` and writes the choice to `localStorage`. Both
+catalogues are bundled, so nothing is fetched. On the next load the stored
+choice is read back; failing that the browser's `navigator.languages` decides,
+and English is the fallback.
 
 ## State and persistence
 
-There is none. No store, no session, no cookie, no server-side state of any
-kind; two replicas of this pod are indistinguishable and need no coordination.
+There is none on the server. No store, no session, no cookie, no server-side
+state of any kind; two replicas of this pod are indistinguishable and need no
+coordination.
 
 The only writable path is `/tmp`, and nginx owns it exclusively for its pid
 file and its five request-buffering directories. Nothing there survives a
 restart and nothing needs to — an `emptyDir` is the correct mount.
 
-The selected language lives in React state alone.
+What outlives a page load is the reader's two preferences — language and
+theme — in one `localStorage` key each, on their own machine. Neither reaches
+the server, and every read and write is wrapped: a browser that blocks site
+data throws rather than returning `null`, and the app has to render anyway.
 
 ## Design decisions
 
@@ -171,6 +187,15 @@ default, so `.trivy/data/` declares GHCR as this project's registry. Setting
 that list replaces the defaults rather than extending them, which is the
 intent: images come from GHCR and nowhere else.
 
+**The palette is the mark's own colour, darkened where text sits on it.** The
+brand mark is `#1AA5D8` — `hsl(196 79% 47%)` — and every token in the ramp
+carries that hue and saturation, so nothing on the page reads as a second
+blue. Lightness is what varies, and it varies for contrast rather than for
+taste: white text needs 4.5:1, which `47%` does not give (2.9:1), so the light
+theme puts text on `27%` and `35%` and keeps the mark's own value for surfaces
+that carry none. The dark theme inverts the relationship — `47%` becomes the
+primary and text on it goes dark.
+
 **eslint stays; Biome is not adopted.** The project has a working flat eslint
 config and no accumulated lint debt. Replacing the linter would churn
 configuration for no change in what is actually enforced.
@@ -194,19 +219,11 @@ configuration for no change in what is actually enforced.
 
 ## Limitations
 
-- **There is no test suite.** The image's runtime contract is asserted by a
-  smoke test in CI; the application code has no coverage at all. Closing this
-  means Vitest and Testing Library, most usefully once the site grows logic
-  beyond static content.
-- **The repository carries two lockfiles.** `bun.lockb` and
-  `package-lock.json` pin different resolutions of the same `^`-ranged
-  dependencies, so `bun install` and `npm ci` do not produce the same
-  `node_modules`. Only the npm one is used to build the image. Deleting the
-  other is the fix; keeping both is how they drift.
-- **The language choice does not survive a reload.** `i18n` is initialised
-  with a fixed `lng: 'en'` and nothing reads the browser's `Accept-Language`
-  or persists the switch, so a French reader is back to English on every page
-  load.
+- **The test suite covers logic, not appearance.** Vitest and Testing Library
+  assert the translation catalogues, the language and theme switches, and the
+  community section's content; the image's runtime contract is asserted by a smoke test
+  in CI. Nothing checks that a page *looks* right — a layout that collapses on
+  a narrow viewport fails no test here.
 - **The openssl pin has no bot behind it.** It is annotated for Renovate,
   which is not configured, so it needs deleting by hand once the upstream
   image catches up — and it will break the build when Alpine drops that exact
@@ -214,12 +231,15 @@ configuration for no change in what is actually enforced.
 - **The client bundle is a single ~480 kB chunk.** There is one real route, so
   there is nothing to split it along yet; the ceiling arrives when the site
   gains pages that do not share a dependency graph.
-- **`src/assets/` is referenced by nothing.** Vite drops it, so it never
-  reaches `dist/` or the image — it costs repository size only.
 - **The chart has never been applied to a cluster.** It renders, validates
   against the Kubernetes schemas and passes the KSV checks, and its pod spec is
   asserted against the image's runtime contract — but nothing here has watched
   a pod reach `Ready`. The first real install is still the first real test.
-- **The social preview metadata points at `lovable.dev`.** The Open Graph and
-  Twitter card images in `index.html`, and the `@lovable_dev` site handle, are
-  what link previews show.
+- **The link preview is rendered by hand.** `public/images/og-card.png` comes
+  from `scripts/og-card.html` through a `playwright screenshot` command
+  written in that file's header. Nothing re-renders it, so editing the source
+  without running the command leaves the two disagreeing — and the committed
+  PNG is what social platforms fetch.
+- **The card says the same thing in both languages.** It is one English image;
+  a French reader sharing the site still gets the English tagline in the
+  preview, because `og:image` is chosen by the crawler, not by the reader.

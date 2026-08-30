@@ -5,8 +5,9 @@ packaged as a container image for Kubernetes.
 
 ## Description
 
-A bilingual (EN/FR) single-page marketing site built with Vite, React,
-TypeScript and Tailwind / shadcn-ui. It is entirely static — there is no
+A bilingual (EN/FR) single-page marketing site, in a light and a dark theme,
+built with Vite, React, TypeScript and Tailwind / shadcn-ui. Both preferences
+follow the reader's browser by default and are remembered on their machine. It is entirely static — there is no
 backend, no database and no runtime configuration; the app is compiled to
 files at build time and nginx serves them.
 
@@ -91,8 +92,7 @@ trivy image --severity HIGH,CRITICAL --exit-code 1 therealm-website:local
 
 ### Testing
 
-There is no test suite yet — see [ARCHITECTURE.md](ARCHITECTURE.md#limitations).
-The quality gate is lint and type-check:
+The whole gate — lint, type-check, unit tests, image and chart checks:
 
 ```sh
 pre-commit run --all-files
@@ -101,11 +101,18 @@ pre-commit run --all-files
 Individual checks, when the full gate is too slow:
 
 ```sh
+npm test              # vitest, once
+npm run test:watch    # vitest, watching
 npm run lint
 npx tsc --noEmit
 hadolint Dockerfile
 helm lint charts/therealm-website
 ```
+
+The suite covers the parts with logic in them: the two translation catalogues
+staying in step, the language and theme switches persisting, and the community
+section rendering the projects it claims to. The rendered page itself is not
+snapshotted — see [ARCHITECTURE.md](ARCHITECTURE.md#limitations).
 
 ### Deployment
 

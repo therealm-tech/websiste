@@ -1,13 +1,26 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+const reasons = [
+  "provenExpertise",
+  "sustainablePractices",
+  "comprehensiveSecurity",
+  "costEffective"
+] as const;
+
 const Contact = () => {
   const { t } = useTranslation();
+
+  const email = t('contact.contactInfo.email');
+  const phone = t('contact.contactInfo.phone');
+
+  const details = [
+    { icon: Mail, label: t('contact.contactInfo.labels.email'), value: email, href: `mailto:${email}` },
+    { icon: Phone, label: t('contact.contactInfo.labels.phone'), value: phone, href: `tel:${phone.replace(/\s/g, '')}` },
+    { icon: MapPin, label: t('contact.contactInfo.labels.location'), value: t('contact.contactInfo.location') }
+  ];
 
   return (
     <section id="contact" className="py-20 bg-gradient-section section-separator">
@@ -22,71 +35,54 @@ const Contact = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          {/* Why Choose THEREALM */}
           <Card className="elegant-shadow">
             <CardHeader>
-              <CardTitle>{t('contact.whyChoose.title')}</CardTitle>
+              <CardTitle className="text-2xl">{t('contact.whyChoose.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="space-y-3">
-                <li className="flex items-center text-foreground/80">
-                  <div className="w-2 h-2 bg-primary rounded-full mr-3 flex-shrink-0"></div>
-                  {t('contact.whyChoose.provenExpertise')}
-                </li>
-                <li className="flex items-center text-foreground/80">
-                  <div className="w-2 h-2 bg-primary rounded-full mr-3 flex-shrink-0"></div>
-                  {t('contact.whyChoose.sustainablePractices')}
-                </li>
-                <li className="flex items-center text-foreground/80">
-                  <div className="w-2 h-2 bg-primary rounded-full mr-3 flex-shrink-0"></div>
-                  {t('contact.whyChoose.comprehensiveSecurity')}
-                </li>
-                <li className="flex items-center text-foreground/80">
-                  <div className="w-2 h-2 bg-primary rounded-full mr-3 flex-shrink-0"></div>
-                  {t('contact.whyChoose.costEffective')}
-                </li>
+                {reasons.map((reason) => (
+                  <li key={reason} className="flex items-start text-foreground/80">
+                    <div className="w-2 h-2 bg-primary rounded-full mr-3 mt-2 flex-shrink-0"></div>
+                    {t(`contact.whyChoose.${reason}`)}
+                  </li>
+                ))}
               </ul>
             </CardContent>
           </Card>
 
-          {/* Get in Touch */}
           <Card className="elegant-shadow">
             <CardHeader>
               <CardTitle className="text-2xl">{t('contact.contactInfo.title')}</CardTitle>
-              <CardDescription>
-                {t('contact.description')}
+              <CardDescription className="text-base">
+                {t('contact.contactInfo.subtitle')}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              <div className="flex items-center space-x-4">
-                <div className="p-3 rounded-lg bg-primary/10">
-                  <Mail className="h-5 w-5 text-primary" />
+              {details.map((detail) => (
+                <div key={detail.label} className="flex items-center space-x-4">
+                  <div className="p-3 rounded-lg bg-primary/10">
+                    <detail.icon className="h-5 w-5 text-primary" />
+                  </div>
+                  <div>
+                    <p className="font-medium">{detail.label}</p>
+                    {detail.href ? (
+                      <a href={detail.href} className="text-foreground/80 hover:text-primary transition-colors">
+                        {detail.value}
+                      </a>
+                    ) : (
+                      <p className="text-foreground/80">{detail.value}</p>
+                    )}
+                  </div>
                 </div>
-                <div>
-                  <p className="font-medium">{t('contact.contactInfo.labels.email')}</p>
-                  <p className="text-foreground/80">{t('contact.contactInfo.email')}</p>
-                </div>
-              </div>
+              ))}
 
-              <div className="flex items-center space-x-4">
-                <div className="p-3 rounded-lg bg-primary/10">
-                  <Phone className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <p className="font-medium">{t('contact.contactInfo.labels.phone')}</p>
-                  <p className="text-foreground/80">{t('contact.contactInfo.phone')}</p>
-                </div>
-              </div>
-
-              <div className="flex items-center space-x-4">
-                <div className="p-3 rounded-lg bg-primary/10">
-                  <MapPin className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <p className="font-medium">{t('contact.contactInfo.labels.location')}</p>
-                  <p className="text-foreground/80">{t('contact.contactInfo.location')}</p>
-                </div>
-              </div>
+              <Button variant="hero" className="w-full" asChild>
+                <a href={`mailto:${email}`}>
+                  <Send className="mr-2 h-4 w-4" />
+                  {t('contact.contactInfo.emailCta')}
+                </a>
+              </Button>
             </CardContent>
           </Card>
         </div>

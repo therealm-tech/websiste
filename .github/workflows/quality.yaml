@@ -1,6 +1,6 @@
-# The single quality gate. There is no test suite to run here yet (see
-# ARCHITECTURE.md#testing); the build workflow's image smoke test is the
-# closest thing until one exists.
+# The single quality gate: lint, type-check and the Vitest suite, all of it
+# driven by pre-commit so that what CI runs is what a contributor runs. The
+# build workflow's image smoke test covers the runtime contract on top.
 name: quality
 
 on:

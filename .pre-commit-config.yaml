@@ -87,3 +87,12 @@ repos:
         entry: npx eslint
         language: system
         files: \.(ts|tsx)$
+
+      # The suite is a second of jsdom; running all of it is simpler than
+      # working out which tests a given file could have broken.
+      - id: vitest
+        name: vitest
+        entry: npx vitest run
+        language: system
+        pass_filenames: false
+        files: \.(ts|tsx|json)$

@@ -9,14 +9,16 @@ import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
-    <div className="min-h-screen">
+    <div id="top" className="min-h-screen">
       <Header />
-      <Hero />
-      <Services />
-      <Values />
-      <HumanInteraction />
-      <Community />
-      <Contact />
+      <main>
+        <Hero />
+        <Services />
+        <Values />
+        <HumanInteraction />
+        <Community />
+        <Contact />
+      </main>
       <Footer />
     </div>
   );

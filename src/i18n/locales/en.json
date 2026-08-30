@@ -2,173 +2,188 @@
   "header": {
     "services": "Services",
     "values": "Values",
-    "humanInteraction": "Human Relations",
+    "humanInteraction": "Human Interaction",
     "community": "Community",
-    "contactUs": "Contact Us"
+    "themeDark": "Switch to the dark theme",
+    "themeLight": "Switch to the light theme",
+    "menu": "Menu",
+    "contactUs": "Contact us"
   },
   "hero": {
     "title": "Infrastructure Excellence",
     "titleHighlight": "in a Modern World",
-    "description": "We ensure resiliency, security, scalability and observability of your infrastructure, while optimizing costs and caring for the environment.",
+    "description": "We keep your infrastructure resilient, secure, scalable and observable — while bringing costs and energy use down.",
+    "cta": {
+      "primary": "Talk to us",
+      "secondary": "See our services"
+    },
     "cloudOnPremise": {
       "title": "Cloud & On-Premise",
       "description": "Expert solutions for both cloud and on-premise infrastructure"
     },
     "securityFirst": {
       "title": "Security First",
-      "description": "Comprehensive security and compliance for your infrastructure"
+      "description": "End-to-end security and compliance for your infrastructure"
     },
     "optimizedCiCd": {
-      "title": "Optimized CI/CD",
+      "title": "Optimised CI/CD",
       "description": "Lightning-fast pipelines with intelligent caching"
     }
   },
   "services": {
     "title": "Our Services",
-    "description": "Comprehensive infrastructure solutions tailored to your needs, from cloud optimization to sustainable CI/CD practices.",
+    "description": "Complete infrastructure solutions tailored to your needs, from cloud optimisation to sustainable CI/CD practices.",
     "infrastructureManagement": {
       "title": "Infrastructure Management",
-      "description": "Complete infrastructure solutions ensuring resiliency, security, and scalability for your systems.",
+      "description": "End-to-end infrastructure that stays resilient, secure and ready to scale with you.",
       "features": ["Cloud & On-Premise", "High Availability", "Security Hardening", "Performance Monitoring"]
     },
     "cicdOptimization": {
-      "title": "CI/CD Optimization",
-      "description": "Lightning-fast deployment pipelines with intelligent caching and eco-friendly practices.",
+      "title": "CI/CD Optimisation",
+      "description": "Lightning-fast delivery pipelines with intelligent caching and energy-conscious practices.",
       "features": ["Pipeline Acceleration", "Smart Caching", "Energy Efficiency", "Developer Productivity"]
     },
     "observability": {
       "title": "Observability & Monitoring",
-      "description": "Complete visibility into your systems with advanced monitoring and alerting solutions.",
-      "features": ["Real-time Monitoring", "Custom Dashboards", "Intelligent Alerts", "Performance Analytics"]
+      "description": "Full visibility into your systems, with monitoring and alerting that surface problems before your users do.",
+      "features": ["Real-time Monitoring", "Custom Dashboards", "Intelligent Alerting", "Performance Analytics"]
     },
     "costOptimization": {
-      "title": "Cost Optimization",
-      "description": "Reduce infrastructure costs without compromising performance or reliability.",
-      "features": ["Resource Optimization", "Cost Analysis", "Automated Scaling", "Budget Management"]
+      "title": "Cost Optimisation",
+      "description": "Cut infrastructure spend without giving up performance or reliability.",
+      "features": ["Resource Right-sizing", "Cost Analysis", "Automated Scaling", "Budget Management"]
     }
   },
   "values": {
     "title": "Our Values",
-    "description": "The principles that guide everything we do, from technical excellence to environmental responsibility.",
+    "description": "The principles behind everything we do, from technical excellence to environmental responsibility.",
     "excellence": {
       "title": "Excellence",
-      "description": "We strive for technical excellence in every solution we deliver."
+      "description": "We aim for technical excellence in every solution we deliver."
     },
     "sustainability": {
       "title": "Sustainability",
-      "description": "Environmental responsibility is at the core of our infrastructure practices."
+      "description": "Environmental responsibility sits at the core of how we run infrastructure."
     },
     "reliability": {
       "title": "Reliability",
-      "description": "Your systems stay online with our proven reliability frameworks."
+      "description": "Your systems stay up, backed by reliability practices we have proven in production."
     },
     "innovation": {
       "title": "Innovation",
-      "description": "We embrace cutting-edge technologies to solve complex challenges."
+      "description": "We adopt cutting-edge technology to solve genuinely hard problems."
     }
   },
   "community": {
     "title": "Community & Open Source",
-    "description": "We believe in giving back to the community through education, open source contributions, and event sponsorships.",
+    "description": "We believe in giving back to the community through education, open source contributions and event sponsorship.",
     "activities": {
       "title": "Community Activities",
       "educationalSpeaking": {
         "title": "Educational Speaking",
-        "description": "Sharing knowledge at conferences, meetups, and workshops to help developers grow."
+        "description": "Sharing what we know at conferences, meetups and workshops, so other developers can build on it."
       },
       "conferenceSponsorship": {
         "title": "Conference Sponsorship",
-        "description": "Supporting the tech community by sponsoring events and conferences."
+        "description": "Backing the tech community by sponsoring events and conferences."
       },
       "meetupOrganization": {
-        "title": "Meetup Organization",
-        "description": "Organizing local tech meetups to foster knowledge sharing and networking."
+        "title": "Meetup Organisation",
+        "description": "Running local tech meetups where knowledge and contacts get shared."
       },
       "localEcosystem": {
         "title": "Local Ecosystem",
-        "description": "Contributing to the growth and development of the local tech ecosystem."
+        "description": "Helping the local tech ecosystem grow and thrive."
       }
     },
     "partnerships": {
-      "title": "Conference Partnerships",
-      "description": "We're proud to support these amazing events in Montpellier",
+      "title": "Conferences",
+      "description": "We are proud to support these events in Montpellier",
       "sunnytech": {
-        "description": "We're proud sponsors of SunnyTech, a leading technology conference in Montpellier focusing on innovation and sustainable tech practices.",
+        "description": "We are a proud sponsor of SunnyTech, Montpellier's leading technology conference, focused on innovation and sustainable engineering practices.",
         "visitWebsite": "Visit SunnyTech"
-      },
-      "medtechAi": {
-        "description": "Supporting MedTech AI conference, where healthcare meets artificial intelligence for breakthrough medical solutions.",
-        "visitWebsite": "Visit MedTech AI"
+      }
+    },
+    "friends": {
+      "title": "In Good Company",
+      "description": "Teams we cross paths with, read and recommend. The ecosystem here is small — worth saying so out loud when someone works well in it.",
+      "nudibranches": {
+        "description": "Critical systems engineering, out of Montpellier like us: sovereign private cloud, data platforms and security. When a problem belongs more to them than to us, that is where we send it.",
+        "visitWebsite": "Visit Nudibranches"
       }
     },
     "opensource": {
       "title": "Open Source Contributions",
-      "description": "Contributing to the open source community with innovative tools and solutions",
-      "ferriskey": {
-        "description": "A modern, secure, and high-performance IAM server implementation written in Rust, designed for scalability and reliability.",
-        "visitProject": "Visit Project",
-        "viewGithub": "View on GitHub"
+      "description": "Tools we build in the open, and maintain because we use them ourselves",
+      "visitProject": "Visit project",
+      "viewGithub": "View on GitHub",
+      "oas2mcp": {
+        "description": "Turns any OpenAPI document into a Model Context Protocol server: every operation becomes a tool an AI agent can call, with no glue code to write."
       },
-      "simpleKubeController": {
-        "description": "A Rust library that makes writing Kubernetes operators easier with type-safe APIs and simplified controller patterns.",
-        "viewGithub": "View on GitHub"
+      "mire": {
+        "description": "A test pattern for model endpoints. Send a known signal in, look at what comes out — auth, response shape and tool calling included."
+      },
+      "ferriskey": {
+        "description": "A modern, secure and high-performance IAM server written in Rust, built for scale and reliability."
       }
     }
   },
   "humanInteraction": {
     "title": "Human Interaction in the AI Era",
-    "description": "While artificial intelligence revolutionizes technology, human connections and relationships remain the cornerstone of meaningful progress and innovation.",
+    "description": "Artificial intelligence is reshaping technology, yet human connections and relationships remain the foundation of real progress.",
     "aiEra": {
       "title": "More Important Than Ever",
-      "description": "As AI handles routine tasks, human creativity, empathy, and collaboration become our most valuable assets. Technology should amplify human potential, not replace human connection."
+      "description": "As AI takes over routine work, human creativity, empathy and collaboration become our most valuable assets. Technology should amplify human potential, not replace human connection."
     },
     "principles": {
       "empathy": {
         "title": "Empathy & Understanding",
-        "description": "True understanding comes from human empathy. We listen, we care, and we build solutions that truly serve people's needs."
+        "description": "Real understanding comes from human empathy. We listen, we care, and we build solutions that genuinely serve people's needs."
       },
       "communication": {
         "title": "Clear Communication",
-        "description": "Transparent, honest communication builds trust. We explain complex technical concepts in human terms that everyone can understand."
+        "description": "Transparent, honest communication builds trust. We explain complex technical concepts in plain language everyone can follow."
       },
       "collaboration": {
         "title": "Collaborative Partnership",
-        "description": "The best solutions emerge from genuine collaboration between humans and technology, where each amplifies the other's strengths."
+        "description": "The best solutions come out of genuine collaboration between people and technology, each amplifying the other's strengths."
       },
       "creativity": {
         "title": "Human Creativity",
-        "description": "Innovation requires human insight, creativity, and the ability to see connections that algorithms cannot. We nurture and celebrate human ingenuity."
+        "description": "Innovation needs human insight, creativity and the ability to see connections algorithms miss. We nurture and celebrate that ingenuity."
       }
     },
     "approach": {
-      "title": "Our Human-Centered Approach",
-      "description": "We believe technology should serve humanity, not the other way around. Every solution we create prioritizes human experience and connection.",
-      "personalTouch": {
-        "title": "Personal Touch",
-        "description": "Every interaction is personalized and human. No chatbots, no automated responses - just real people solving real problems."
+      "title": "Our Human-Centred Approach",
+      "description": "We believe technology should serve people, not the other way around. Every solution we build puts human experience and connection first.",
+      "humansWithAi": {
+        "title": "Humans Up Front, AI Behind",
+        "description": "You always talk to a person. They lean on AI to move faster — but they are the one who answers, and who answers for it."
       },
       "teamWork": {
         "title": "Team Collaboration",
-        "description": "We work as partners with your team, bringing diverse perspectives and expertise to create better outcomes together."
+        "description": "We work alongside your team, bringing perspective and expertise that make the outcome better than either side would reach alone."
       },
       "empathyFirst": {
         "title": "Empathy First",
-        "description": "We start every project by understanding your challenges, your goals, and the human impact of our solutions."
+        "description": "Every project starts with understanding your challenges, your goals and the human impact of what we build."
       }
     }
   },
   "contact": {
     "title": "Ready to Transform Your Infrastructure?",
-    "description": "Get in touch with our experts to discuss how we can optimize your systems for performance, security, and sustainability.",
+    "description": "Talk to our experts about optimising your systems for performance, security and sustainability.",
     "whyChoose": {
       "title": "Why Choose THEREALM?",
       "provenExpertise": "Proven expertise in cloud and infrastructure management",
-      "sustainablePractices": "Sustainable and eco-friendly technology practices",
-      "comprehensiveSecurity": "Comprehensive security and compliance solutions",
-      "costEffective": "Cost-effective optimization without compromising quality"
+      "sustainablePractices": "Sustainable, energy-conscious engineering practices",
+      "comprehensiveSecurity": "End-to-end security and compliance solutions",
+      "costEffective": "Cost-effective optimisation with no compromise on quality"
     },
     "contactInfo": {
-      "title": "Contact Information",
+      "title": "Get in Touch",
+      "subtitle": "Write to us, call us, or come and find us in Montpellier — we answer in person.",
+      "emailCta": "Send us an email",
       "email": "contact@therealm.tech",
       "phone": "+33 6 67 05 99 79",
       "location": "Montpellier, France",
@@ -182,20 +197,19 @@
   "footer": {
     "tagline": "Infrastructure Excellence in a Modern World",
     "services": "Services",
-    "values": "Values",
     "community": "Community",
-    "openSource": "Open Source",
-    "contact": "Contact",
-    "legal": "Legal",
-    "privacy": "Privacy Policy",
-    "terms": "Terms of Service",
     "allRightsReserved": "All rights reserved.",
     "location": "Based in Montpellier, France",
     "servicesList": {
       "infrastructure": "Infrastructure",
-      "cicdOptimization": "CI/CD Optimization",
+      "cicdOptimization": "CI/CD Optimisation",
       "observability": "Observability",
-      "costOptimization": "Cost Optimization"
+      "costOptimization": "Cost Optimisation"
     }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist, or has moved.",
+    "back": "Back to home"
   }
 }

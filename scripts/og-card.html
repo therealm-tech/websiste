@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!--
+  Source of public/images/og-card.png, the 1200×630 link preview. Edit here,
+  then re-render at exactly that size:
+
+    npx playwright screenshot --viewport-size=1200,630 \
+      scripts/og-card.html public/images/og-card.png
+
+  It is not part of the Vite build: nothing imports it, and the PNG it produces
+  is committed so a deploy never depends on a browser being installed.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>THEREALM — link preview</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 72px 80px;
+        background:
+          radial-gradient(70% 90% at 88% 8%, rgba(26, 165, 216, 0.28) 0%, transparent 62%),
+          radial-gradient(60% 80% at 0% 100%, rgba(26, 165, 216, 0.14) 0%, transparent 60%),
+          #0e1a24;
+        color: #f2f7fa;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        position: relative;
+      }
+
+      /* The same 56px grid the site's hero draws, faded out to the right so it
+         never competes with the wordmark. */
+      body::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 56px 56px;
+        mask-image: linear-gradient(105deg, #000 0%, transparent 70%);
+        -webkit-mask-image: linear-gradient(105deg, #000 0%, transparent 70%);
+      }
+
+      .layer {
+        position: relative;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      header img {
+        width: 72px;
+        height: 72px;
+      }
+
+      .wordmark {
+        font-size: 40px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+      }
+
+      h1 {
+        font-size: 68px;
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        max-width: 15ch;
+      }
+
+      h1 em {
+        display: block;
+        font-style: normal;
+        color: #46bceb;
+      }
+
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 24px;
+        color: rgba(242, 247, 250, 0.66);
+      }
+
+      .rule {
+        height: 4px;
+        width: 120px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, #1aa5d8, rgba(26, 165, 216, 0));
+        margin-bottom: 28px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="layer">
+      <img src="../public/images/therealm-mark.svg" alt="" />
+      <span class="wordmark">THEREALM</span>
+    </header>
+
+    <div class="layer">
+      <div class="rule"></div>
+      <h1>Infrastructure Excellence<em>in a Modern World</em></h1>
+    </div>
+
+    <footer class="layer">
+      <span>therealm.tech</span>
+      <span>Montpellier, France</span>
+    </footer>
+  </body>
+</html>

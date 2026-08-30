@@ -1,32 +1,16 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Leaf, BookOpen, Users, Target } from "lucide-react";
+import { Leaf, ShieldCheck, Lightbulb, Target } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
+const values = [
+  { key: "excellence", icon: Target },
+  { key: "sustainability", icon: Leaf },
+  { key: "reliability", icon: ShieldCheck },
+  { key: "innovation", icon: Lightbulb }
+] as const;
 
 const Values = () => {
   const { t } = useTranslation();
-
-  const values = [
-    {
-      icon: Target,
-      title: t('values.excellence.title'),
-      description: t('values.excellence.description')
-    },
-    {
-      icon: Leaf,
-      title: t('values.sustainability.title'),
-      description: t('values.sustainability.description')
-    },
-    {
-      icon: BookOpen,
-      title: t('values.reliability.title'),
-      description: t('values.reliability.description')
-    },
-    {
-      icon: Users,
-      title: t('values.innovation.title'),
-      description: t('values.innovation.description')
-    }
-  ];
 
   return (
     <section id="values" className="py-20 bg-gradient-alt section-separator">
@@ -41,20 +25,17 @@ const Values = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {values.map((value, index) => (
-            <Card
-              key={index}
-              className="text-center elegant-shadow"
-            >
+          {values.map(({ key, icon: Icon }) => (
+            <Card key={key} className="text-center elegant-shadow">
               <CardHeader>
                 <div className="mx-auto p-4 rounded-full bg-primary/10 w-fit mb-4">
-                  <value.icon className="h-8 w-8 text-primary" />
+                  <Icon className="h-8 w-8 text-primary" />
                 </div>
-                <CardTitle className="text-2xl mb-2">{value.title}</CardTitle>
+                <CardTitle className="text-2xl mb-2">{t(`values.${key}.title`)}</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription className="text-base text-foreground/80">
-                  {value.description}
+                  {t(`values.${key}.description`)}
                 </CardDescription>
               </CardContent>
             </Card>
