@@ -19,11 +19,23 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
-      # The tag is the single source of truth for the version: nothing in the
-      # repository carries it, so cutting a release never means editing a file.
+      - name: check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      # The tag drives the published version; package.json carries the same
+      # number so the repository is not lying about what it is. scripts/release.sh
+      # writes both together, and this refuses the release if they ever drift.
       - name: derive the version from the tag
         id: version
-        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          committed="$(jq -r .version package.json)"
+          if [ "$committed" != "$version" ]; then
+            echo "package.json says ${committed} but the tag says ${version}." >&2
+            echo "Cut releases with scripts/release.sh so the two stay in step." >&2
+            exit 1
+          fi
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
 
   build:
     name: build

@@ -139,11 +139,20 @@ is the deployment-side half of the contract listed in the
 [README](README.md#configuration), and changing the image's port or UID means
 changing both.
 
-**The chart versions independently of the application.** `version` comes from
-a `chart-X.Y.Z` tag at package time and `appVersion` stays in `Chart.yaml`, so
-a packaging fix does not force an application release and vice versa. The
-image tag defaults to `appVersion`, which means a chart release pins the
-application build it was tested against while remaining overridable.
+**The chart versions independently of the application.** Each has its own tag
+namespace — `vX.Y.Z` and `chart-X.Y.Z` — so a packaging fix does not force an
+application release, or the reverse. The image tag defaults to `appVersion`,
+which means a chart release pins the application build it targets while
+remaining overridable at install time.
+
+**The version is written in two places, and one tool writes both.** The tag is
+what CI publishes from, but `package.json` and `Chart.yaml` carry the same
+number so the repository is not lying about what it is — an npm project whose
+version is permanently `0.0.0` misleads every tool that reads it.
+`scripts/release.sh` is the only supported way to cut a release precisely
+because it edits the file and creates the tag in one step, and the `release`
+and `chart` workflows refuse to publish when the two disagree. Hand-tagging is
+what the guard exists to catch.
 
 **`global` carries the cross-cutting defaults even though one component uses
 them today.** Security context, resources, scheduling and the `extra*` escape

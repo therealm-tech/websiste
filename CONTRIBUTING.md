@@ -130,34 +130,39 @@ behind it and is updated by hand.
 
 ### Cutting a release
 
-Releases come from a tag; nothing in the repository carries a version that
-needs editing. The application and the chart release independently.
+Use `scripts/release.sh`. It bumps the version stored in the repository,
+commits it, and creates the tag — keeping the two in step, which the release
+workflows verify and refuse to publish without.
 
 The application:
 
 ```sh
-git tag v1.2.3
+scripts/release.sh 1.2.3
 ```
 
-```sh
-git push origin v1.2.3
-```
-
-That publishes `ghcr.io/therealm-tech/websiste:1.2.3` and creates the GitHub
-release. To publish an image without cutting a release, run `build.yaml`
-manually with `push: true`.
+That writes `1.2.3` into `package.json` and `package-lock.json`, commits it and
+tags `v1.2.3`. Pushing that tag publishes
+`ghcr.io/therealm-tech/websiste:1.2.3` and writes the GitHub release.
 
 The chart:
 
 ```sh
-git tag chart-0.2.0
+scripts/release.sh --chart 0.2.0
 ```
 
-```sh
-git push origin chart-0.2.0
-```
+That sets the chart's `version` to `0.2.0`, sets `appVersion` to the most
+recent `v*` tag, regenerates the chart README whose badges carry both, commits
+and tags `chart-0.2.0`. Pushing that tag publishes the chart to
+`oci://ghcr.io/therealm-tech/charts`.
 
-That packages the chart at version `0.2.0` and pushes it to
-`oci://ghcr.io/therealm-tech/charts`. `appVersion` in `Chart.yaml` is not
-touched by the tag — bump it deliberately, in a normal commit, when the chart
-should target a new application release.
+Pin a specific application release instead of the newest with
+`--app-version 1.2.3`, and use `--dry-run` to report what would change without
+touching anything.
+
+Neither mode pushes on its own: once the commit and the tag exist the script
+asks, and only pushes on an explicit yes. Decline and the release stays local
+with the push command printed. Run without a terminal — a pipe, a CI job — and
+it never pushes at all.
+
+To publish an image without cutting a release, run `build.yaml` manually with
+`push: true`.

@@ -125,18 +125,22 @@ helm install therealm-website oci://ghcr.io/therealm-tech/charts/therealm-websit
 Every value is documented in the chart's own
 [README](charts/therealm-website/README.md).
 
-The application and the chart have separate release lifecycles, each cut from
-its own tag:
+The application and the chart release independently, each cut by
+`scripts/release.sh`. It bumps the version the repository stores, commits it,
+and creates the tag CI publishes from:
 
 ```sh
-git tag v1.2.3        # builds and pushes ghcr.io/therealm-tech/websiste:1.2.3
-git push origin v1.2.3
+scripts/release.sh 1.2.3          # package.json + tag v1.2.3
+scripts/release.sh --chart 0.2.0  # Chart.yaml version + appVersion + tag chart-0.2.0
 ```
 
-```sh
-git tag chart-0.2.0   # packages and pushes the chart at version 0.2.0
-git push origin chart-0.2.0
-```
+`--chart` pins `appVersion` to the most recent `v*` tag, so a chart release
+targets the newest application release by default; pass `--app-version` to pin
+a different one. `--dry-run` reports what would change without touching
+anything.
+
+Pushing the tag is what publishes, so the script asks before doing it. Decline
+and the release stays on your machine, with the push command printed for later.
 
 To publish an image without cutting a release, run the `build` workflow
 manually with `push: true`.
