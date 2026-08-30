@@ -1,0 +1,55 @@
+{{ template "chart.header" . }}
+
+{{ template "chart.description" . }}
+
+{{ template "chart.badgesSection" . }}
+
+Part of the [therealm-tech/websiste](../../README.md) repository. The image
+this chart deploys is built there; see the root
+[README](../../README.md#configuration) for its runtime contract and
+[ARCHITECTURE.md](../../ARCHITECTURE.md) for why it looks the way it does.
+
+## Install
+
+The chart is published as an OCI artifact:
+
+```sh
+helm install therealm-website oci://ghcr.io/therealm-tech/charts/therealm-website \
+  --namespace therealm --create-namespace \
+  --set ingress.enabled=true \
+  --set ingress.className=nginx \
+  --set 'ingress.hosts[0].host=therealm.tech' \
+  --set 'ingress.hosts[0].paths[0].path=/' \
+  --set 'ingress.hosts[0].paths[0].pathType=Prefix'
+```
+
+Install from a local checkout instead:
+
+```sh
+helm install therealm-website charts/therealm-website --namespace therealm --create-namespace
+```
+
+Render without installing, to inspect what would be applied:
+
+```sh
+helm template therealm-website charts/therealm-website
+```
+
+## Notes
+
+`website.image.tag` defaults to the chart's `appVersion`, so a chart release
+pins the application release it was tested against. Override it to deploy a
+different build:
+
+```sh
+helm upgrade therealm-website oci://ghcr.io/therealm-tech/charts/therealm-website \
+  --set website.image.tag=1.4.0
+```
+
+Values under `global` apply to every component. Repeating one inside a
+component's block overrides it there without moving it out of `global`.
+
+The chart creates only the `Ingress`, never the controller or the
+`IngressClass` — those are cluster infrastructure owned outside this chart.
+
+{{ template "chart.valuesSection" . }}

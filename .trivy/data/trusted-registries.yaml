@@ -1,0 +1,7 @@
+# Rego data for the KSV-0125 check, which otherwise trusts only Azure, ECR and
+# GCR and would flag every image this project ships. Setting the list replaces
+# those defaults rather than adding to them, which is what we want: the chart
+# pulls from GHCR and nowhere else.
+ksv0125:
+  trusted_registries:
+    - ghcr.io

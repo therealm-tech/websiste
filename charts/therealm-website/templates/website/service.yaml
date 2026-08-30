@@ -1,0 +1,20 @@
+{{- $website := fromYaml (include "therealm-website.website.values" .) -}}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "therealm-website.website.fullname" . }}
+  labels:
+    {{- include "therealm-website.website.labels" . | nindent 4 }}
+  {{- with $website.service.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  type: {{ $website.service.type }}
+  ports:
+    - name: http
+      port: {{ $website.service.port }}
+      targetPort: http
+      protocol: TCP
+  selector:
+    {{- include "therealm-website.website.selectorLabels" . | nindent 4 }}

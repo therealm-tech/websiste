@@ -1,0 +1,11 @@
+# Two chart-wide exceptions, agreed up front — not a licence to silence the
+# next inconvenient finding.
+
+# CPU limits are deliberately unset. CPU is a compressible resource, so a limit
+# buys throttling rather than protection; memory and ephemeral storage, which
+# are not compressible, are capped.
+KSV-0011
+
+# A chart takes its namespace from `helm install --namespace`. Hardcoding
+# metadata.namespace in a template is the actual anti-pattern here.
+KSV-0110

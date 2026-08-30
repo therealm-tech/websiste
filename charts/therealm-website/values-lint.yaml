@@ -1,0 +1,15 @@
+# Placeholders so every template renders during lint and scanning. Security
+# defaults are deliberately left untouched: scanning a hardened-on-purpose set
+# would hide exactly the findings the scan is for.
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: therealm.example
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: therealm-tls
+      hosts:
+        - therealm.example

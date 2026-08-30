@@ -1,0 +1,10 @@
+.DS_Store
+.git/
+.gitignore
+*.tmproj
+.idea/
+.vscode/
+
+# Lint-only placeholders; never part of the packaged chart.
+values-lint.yaml
+README.md.gotmpl

@@ -5,6 +5,9 @@ repos:
       - id: trailing-whitespace
       - id: end-of-file-fixer
       - id: check-yaml
+        # A Helm template is Go templating, not YAML, until it is rendered.
+        # `helm lint` covers these instead.
+        exclude: ^charts/[^/]+/templates/
       - id: check-json
         # tsconfig.*.json are JSONC by design — TypeScript allows comments
         # there, and check-json has no JSONC mode.
@@ -20,6 +23,7 @@ repos:
         # Warning-level rules are printed and then ignored without this.
         args:
           - --strict
+        exclude: ^charts/[^/]+/templates/
 
   - repo: https://github.com/hadolint/hadolint
     rev: v2.15.1
@@ -34,11 +38,42 @@ repos:
 
   - repo: local
     hooks:
-      - id: trivy-config
-        name: trivy config
+      # koalaman/shellcheck-precommit ships a docker_image hook only.
+      - id: shellcheck
+        name: shellcheck
+        entry: shellcheck
+        language: system
+        types:
+          - shell
+
+      - id: trivy-config-dockerfile
+        name: trivy config (Dockerfile)
         entry: trivy config --exit-code 1
         language: system
         files: ^Dockerfile$
+
+      - id: helm-lint
+        name: helm lint
+        entry: scripts/helm-lint.sh
+        language: system
+        pass_filenames: false
+        files: ^charts/
+
+      # Rewrites each chart README from values.yaml; pre-commit fails when the
+      # committed file was stale.
+      - id: helm-docs
+        name: helm-docs
+        entry: helm-docs --chart-search-root=charts --sort-values-order=file
+        language: system
+        pass_filenames: false
+        files: ^charts/.*(values\.yaml|Chart\.yaml|README\.md\.gotmpl)$
+
+      - id: trivy-config-chart
+        name: trivy config (charts)
+        entry: scripts/trivy-charts.sh
+        language: system
+        pass_filenames: false
+        files: ^(charts/|\.trivy/|\.trivyignore)
 
       - id: tsc
         name: tsc --noEmit

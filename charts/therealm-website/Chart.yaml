@@ -1,0 +1,16 @@
+apiVersion: v2
+name: therealm-website
+description: The THEREALM marketing site — a static SPA served by nginx
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://github.com/therealm-tech/websiste
+sources:
+  - https://github.com/therealm-tech/websiste
+maintainers:
+  - name: Guillaume Leroy
+    email: gleroy@therealm.tech
+keywords:
+  - website
+  - static
+  - nginx

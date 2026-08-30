@@ -14,14 +14,17 @@ Tooling, beyond Node.js ≥ 22 and npm:
 | --- | --- |
 | `pre-commit` | runs the gate |
 | `hadolint` | the `hadolint` hook shells out to it |
-| `trivy` | the `trivy config` hook shells out to it |
+| `trivy` | the `trivy config` hooks shell out to it |
+| `helm` | the `helm lint` and chart-scanning hooks |
+| `helm-docs` | regenerates the chart README from `values.yaml` |
+| `shellcheck` | lints the scripts under `scripts/` |
 | Docker ≥ 25 with Buildx | building and smoke-testing the image |
 
 The `actionlint`, `yamllint` and `pre-commit-hooks` hooks manage their own
 environments and need nothing installed.
 
 ```sh
-brew install pre-commit hadolint trivy
+brew install pre-commit hadolint trivy helm norwoodj/tap/helm-docs shellcheck
 ```
 
 From a fresh clone:
@@ -65,7 +68,11 @@ pre-commit run <hook-id> --all-files
 | `yamllint` | YAML style — block style, no `---` opener | fix by hand; config in `.yamllint.yaml` |
 | `hadolint` | `Dockerfile` lint, including ShellCheck on `RUN` | fix at the source |
 | `actionlint` | workflow syntax, expressions, action inputs | fix by hand |
-| `trivy config` | `Dockerfile` misconfiguration (`DS-xxxx`) | fix at the source |
+| `shellcheck` | the scripts under `scripts/` | fix at the source |
+| `trivy config (Dockerfile)` | `Dockerfile` misconfiguration (`DS-xxxx`) | fix at the source |
+| `helm lint` | every chart renders and is well formed | fix the template or `values-lint.yaml` |
+| `helm-docs` | the chart README matches `values.yaml` | re-run it and stage the result |
+| `trivy config (charts)` | rendered-chart misconfiguration (`KSV-xxxx`) | fix at the source |
 | `tsc --noEmit` | type errors across the project | fix the types |
 | `eslint` | lint errors in `.ts`/`.tsx` | `npx eslint --fix` handles most |
 
@@ -80,9 +87,12 @@ same pull request and say why.
 | `quality.yaml` | every push and PR, unfiltered | `pre-commit run --all-files` | `pre-commit run --all-files` |
 | `build.yaml` | PR and `main`, when app or image inputs change; `workflow_dispatch`; called by `release.yaml` | builds the image, smoke-tests it, scans it with Trivy, and pushes only when asked | `docker build -t therealm-website:local .` |
 | `release.yaml` | a `v*` tag | calls `build.yaml` with `push: true`, then creates the GitHub release | — |
+| `chart.yaml` | a `chart-*` tag; `workflow_dispatch` | packages the chart at the tag's version and pushes it to GHCR as an OCI artifact | `helm package charts/therealm-website --version <v>` |
 
-`quality` and `build` both block a merge. `release` has no local equivalent:
-it publishes to GHCR and writes a release.
+`quality` and `build` both block a merge. `release` and `chart` have no local
+equivalent past packaging: they publish to GHCR. Neither runs on a pull
+request — chart changes are validated by the `helm lint`, `helm-docs` and
+`trivy config (charts)` hooks inside `quality`.
 
 The smoke test in `build.yaml` starts the image with a read-only root
 filesystem and no capabilities, then asserts the runtime contract documented
@@ -120,7 +130,10 @@ behind it and is updated by hand.
 
 ### Cutting a release
 
-Releases come from a tag; nothing in the repository carries the version.
+Releases come from a tag; nothing in the repository carries a version that
+needs editing. The application and the chart release independently.
+
+The application:
 
 ```sh
 git tag v1.2.3
@@ -133,3 +146,18 @@ git push origin v1.2.3
 That publishes `ghcr.io/therealm-tech/websiste:1.2.3` and creates the GitHub
 release. To publish an image without cutting a release, run `build.yaml`
 manually with `push: true`.
+
+The chart:
+
+```sh
+git tag chart-0.2.0
+```
+
+```sh
+git push origin chart-0.2.0
+```
+
+That packages the chart at version `0.2.0` and pushes it to
+`oci://ghcr.io/therealm-tech/charts`. `appVersion` in `Chart.yaml` is not
+touched by the tag — bump it deliberately, in a normal commit, when the chart
+should target a new application release.

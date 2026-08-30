@@ -1,0 +1,148 @@
+# -- Values shared by every component. Each key here can be overridden inside a
+# component's own block, which takes precedence.
+global:
+  # -- (list) Secrets used to pull the images. Each entry is `{name: <secret>}`.
+  imagePullSecrets: []
+  image:
+    # -- Registry every image is pulled from.
+    registry: ghcr.io
+    # -- Image pull policy.
+    pullPolicy: IfNotPresent
+  # -- Number of old ReplicaSets a workload keeps for rollback. Kubernetes
+  # defaults to 10, which piles up stale objects nobody rolls back to.
+  revisionHistoryLimit: 3
+  # -- Pod-level security context. Restricted Pod Security Standards profile;
+  # the UID matches the `USER` baked into the image.
+  podSecurityContext:
+    # -- Refuse to start if the image would run as root.
+    runAsNonRoot: true
+    # -- UID the containers run as. Must be > 10000 and match the image.
+    runAsUser: 65532
+    # -- GID the containers run as.
+    runAsGroup: 65532
+    # -- Group applied to mounted volumes.
+    fsGroup: 65532
+    seccompProfile:
+      # -- Seccomp profile applied to every container.
+      type: RuntimeDefault
+  # -- Container-level security context.
+  securityContext:
+    # -- Forbid a process from gaining more privileges than its parent.
+    allowPrivilegeEscalation: false
+    # -- Mount the root filesystem read-only. The image writes only to `/tmp`.
+    readOnlyRootFilesystem: true
+    capabilities:
+      # -- Linux capabilities dropped from every container.
+      drop:
+        - ALL
+  # -- Compute resources. CPU is deliberately left unlimited: it is
+  # compressible, and a CPU limit only buys throttling.
+  resources:
+    requests:
+      # -- CPU request.
+      cpu: 10m
+      # -- Memory request.
+      memory: 32Mi
+      # -- Ephemeral storage request.
+      ephemeral-storage: 64Mi
+    limits:
+      # -- Memory limit.
+      memory: 128Mi
+      # -- Ephemeral storage limit.
+      ephemeral-storage: 256Mi
+  # -- (object) Node labels a pod must match to be scheduled.
+  nodeSelector: {}
+  # -- (list) Taints a pod tolerates.
+  tolerations: []
+  # -- (object) Affinity and anti-affinity rules.
+  affinity: {}
+  # -- (list) Constraints spreading pods across failure domains.
+  topologySpreadConstraints: []
+  # -- (list) Extra environment variables injected into every container.
+  extraEnv: []
+  # -- (list) Extra volumes added to every pod.
+  extraVolumes: []
+  # -- (list) Extra volume mounts added to every container.
+  extraVolumeMounts: []
+  # -- (object) Extra labels merged into every pod template.
+  extraPodLabels: {}
+  # -- (object) Extra annotations merged into every pod template.
+  extraPodAnnotations: {}
+
+# -- The website itself: nginx serving the pre-built static bundle. Any
+# `global` key repeated here overrides the shared default for this component.
+website:
+  # -- Number of replicas.
+  replicaCount: 2
+  image:
+    # -- Image repository, appended to `global.image.registry`.
+    repository: therealm-tech/websiste
+    # -- (string) Image tag. Unset → `.Chart.AppVersion`.
+    tag: ~
+  serviceAccount:
+    # -- Create a dedicated ServiceAccount for this component.
+    create: true
+    # -- (string) Name of the ServiceAccount. Unset → generated from the release.
+    name: ~
+    # -- (object) Annotations added to the ServiceAccount.
+    annotations: {}
+  service:
+    # -- Service type.
+    type: ClusterIP
+    # -- Port the Service listens on.
+    port: 80
+    # -- (object) Annotations added to the Service.
+    annotations: {}
+  # -- Port nginx listens on inside the container. Baked into the image; change
+  # it only alongside `docker/nginx.conf`.
+  containerPort: 8080
+  # -- Path answering the health probes. Served by nginx itself, so it reports
+  # on the server process rather than on the content.
+  healthPath: /healthz
+  # -- Liveness probe. Restarts the container when nginx stops answering.
+  livenessProbe:
+    # -- Seconds before the first probe.
+    initialDelaySeconds: 5
+    # -- Seconds between probes.
+    periodSeconds: 10
+    # -- Seconds before a probe times out.
+    timeoutSeconds: 3
+    # -- Consecutive failures before the container is restarted.
+    failureThreshold: 3
+  # -- Readiness probe. Removes the pod from the Service while it cannot serve.
+  readinessProbe:
+    # -- Seconds before the first probe.
+    initialDelaySeconds: 2
+    # -- Seconds between probes.
+    periodSeconds: 5
+    # -- Seconds before a probe times out.
+    timeoutSeconds: 3
+    # -- Consecutive failures before the pod is taken out of service.
+    failureThreshold: 3
+  # -- Writable scratch space for nginx. The root filesystem is read-only, and
+  # nginx needs somewhere for its pid file and request buffers.
+  tmpVolume:
+    # -- Upper bound on the emptyDir, kept at or below the ephemeral-storage limit.
+    sizeLimit: 256Mi
+  podDisruptionBudget:
+    # -- Create a PodDisruptionBudget so a node drain cannot take every replica.
+    enabled: true
+    # -- (string) Minimum available pods during a voluntary disruption. Mutually exclusive with `maxUnavailable`.
+    minAvailable: ~
+    # -- (string) Maximum unavailable pods during a voluntary disruption.
+    maxUnavailable: 1
+
+# -- Routing. The chart creates only the Ingress; the controller behind it is
+# cluster infrastructure owned elsewhere.
+ingress:
+  # -- Create an Ingress.
+  enabled: false
+  # -- (string) IngressClass routing this Ingress.
+  className: ~
+  # -- (object) Annotations added to the Ingress.
+  annotations: {}
+  # -- (list) Hosts and their paths. Each entry is
+  # `{host: <fqdn>, paths: [{path: /, pathType: Prefix}]}`.
+  hosts: []
+  # -- (list) TLS configuration. Each entry is `{secretName: <secret>, hosts: [<fqdn>]}`.
+  tls: []

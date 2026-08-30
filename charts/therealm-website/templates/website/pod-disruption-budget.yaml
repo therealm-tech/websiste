@@ -1,0 +1,19 @@
+{{- $website := fromYaml (include "therealm-website.website.values" .) -}}
+{{- if $website.podDisruptionBudget.enabled }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "therealm-website.website.fullname" . }}
+  labels:
+    {{- include "therealm-website.website.labels" . | nindent 4 }}
+spec:
+  {{- with $website.podDisruptionBudget.minAvailable }}
+  minAvailable: {{ . }}
+  {{- end }}
+  {{- if not $website.podDisruptionBudget.minAvailable }}
+  maxUnavailable: {{ $website.podDisruptionBudget.maxUnavailable }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "therealm-website.website.selectorLabels" . | nindent 6 }}
+{{- end }}

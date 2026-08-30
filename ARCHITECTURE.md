@@ -46,6 +46,11 @@ flowchart LR
 - **`docker/nginx.conf`** — the entire server configuration: the listen
   socket, the routing fallback, the cache policy and the health endpoint. It
   replaces the base image's default config wholesale.
+- **`charts/therealm-website/`** — the Helm chart. It owns the Kubernetes
+  objects (`Deployment`, `Service`, `ServiceAccount`, `PodDisruptionBudget`
+  and an optional `Ingress`) and nothing else: it creates no ingress
+  controller, no `IngressClass` and no namespace, because those are cluster
+  infrastructure owned outside the application.
 
 ## Data flow
 
@@ -126,6 +131,37 @@ ships a version of `libcrypto3`/`libssl3` that Trivy reports as HIGH, and
 Alpine already carries the fix, so the Dockerfile installs it rather than
 suppressing the finding.
 
+**The chart's pod spec restates the image's contract rather than deriving
+it.** `containerPort`, `runAsUser` and the `/tmp` mount are values in
+`values.yaml` that happen to match what the `Dockerfile` bakes in. Nothing
+enforces the match mechanically, so the two move together by hand — the chart
+is the deployment-side half of the contract listed in the
+[README](README.md#configuration), and changing the image's port or UID means
+changing both.
+
+**The chart versions independently of the application.** `version` comes from
+a `chart-X.Y.Z` tag at package time and `appVersion` stays in `Chart.yaml`, so
+a packaging fix does not force an application release and vice versa. The
+image tag defaults to `appVersion`, which means a chart release pins the
+application build it was tested against while remaining overridable.
+
+**`global` carries the cross-cutting defaults even though one component uses
+them today.** Security context, resources, scheduling and the `extra*` escape
+hatches live in `global` and are deep-merged with each component's own block,
+so a second component inherits them rather than copying them. The merge is
+partial: overriding `resources.requests.cpu` in a component keeps the rest of
+the shared block.
+
+**Two Trivy checks are refused chart-wide, and one is configured rather than
+silenced.** `KSV-0011` wants a CPU limit, which buys throttling rather than
+protection on a compressible resource. `KSV-0110` wants `metadata.namespace`
+in the templates, which defeats `helm install --namespace`. Both sit in
+`.trivyignore` with their reasoning. `KSV-0125` — untrusted registry — is a
+real finding and is fixed instead: the check trusts only Azure, ECR and GCR by
+default, so `.trivy/data/` declares GHCR as this project's registry. Setting
+that list replaces the defaults rather than extending them, which is the
+intent: images come from GHCR and nowhere else.
+
 **eslint stays; Biome is not adopted.** The project has a working flat eslint
 config and no accumulated lint debt. Replacing the linter would churn
 configuration for no change in what is actually enforced.
@@ -171,6 +207,10 @@ configuration for no change in what is actually enforced.
   gains pages that do not share a dependency graph.
 - **`src/assets/` is referenced by nothing.** Vite drops it, so it never
   reaches `dist/` or the image — it costs repository size only.
+- **The chart has never been applied to a cluster.** It renders, validates
+  against the Kubernetes schemas and passes the KSV checks, and its pod spec is
+  asserted against the image's runtime contract — but nothing here has watched
+  a pod reach `Ready`. The first real install is still the first real test.
 - **The social preview metadata points at `lovable.dev`.** The Open Graph and
   Twitter card images in `index.html`, and the `@lovable_dev` site handle, are
   what link previews show.

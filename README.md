@@ -11,11 +11,11 @@ backend, no database and no runtime configuration; the app is compiled to
 files at build time and nginx serves them.
 
 The repository also carries everything needed to ship it: a `Dockerfile`
-producing a non-root, read-only-filesystem image, and GitHub Actions workflows
-that lint, build, scan and release it.
+producing a non-root, read-only-filesystem image, a Helm chart to deploy it,
+and GitHub Actions workflows that lint, build, scan and release both.
 
-It does **not** contain the Kubernetes manifests or the Helm chart that deploy
-the image — those live elsewhere.
+It ships its own Helm chart in [charts/therealm-website](charts/therealm-website),
+which is versioned and released independently of the application.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the design and the reasoning behind
 it.
@@ -26,10 +26,11 @@ it.
 
 - Node.js ≥ 22 and npm
 - Docker ≥ 25 with Buildx, to build the image
-- `pre-commit`, `hadolint` and `trivy`, to run the quality gate
+- `pre-commit`, `hadolint`, `trivy`, `helm`, `helm-docs` and `shellcheck`, to
+  run the quality gate
 
 ```sh
-brew install pre-commit hadolint trivy
+brew install pre-commit hadolint trivy helm norwoodj/tap/helm-docs shellcheck
 ```
 
 ### Installation
@@ -103,24 +104,39 @@ Individual checks, when the full gate is too slow:
 npm run lint
 npx tsc --noEmit
 hadolint Dockerfile
+helm lint charts/therealm-website
 ```
 
 ### Deployment
 
-Releases are cut from a git tag; nothing in the repository carries the version.
+Deploy with the chart. It is published as an OCI artifact and defaults to the
+image tag matching its own `appVersion`:
 
 ```sh
-git tag v1.2.3
+helm install therealm-website oci://ghcr.io/therealm-tech/charts/therealm-website \
+  --namespace therealm --create-namespace \
+  --set ingress.enabled=true \
+  --set ingress.className=nginx \
+  --set 'ingress.hosts[0].host=therealm.tech' \
+  --set 'ingress.hosts[0].paths[0].path=/' \
+  --set 'ingress.hosts[0].paths[0].pathType=Prefix'
+```
+
+Every value is documented in the chart's own
+[README](charts/therealm-website/README.md).
+
+The application and the chart have separate release lifecycles, each cut from
+its own tag:
+
+```sh
+git tag v1.2.3        # builds and pushes ghcr.io/therealm-tech/websiste:1.2.3
 git push origin v1.2.3
 ```
 
-The `release` workflow builds `linux/amd64` and `linux/arm64`, pushes
-`ghcr.io/therealm-tech/websiste:1.2.3` and creates the GitHub release. Deploy
-that tag with a `Deployment`, a `Service` on port 8080 and an `Ingress`; point
-the probes at `/healthz`, mount an `emptyDir` at `/tmp`, and set the pod
-security context to `runAsNonRoot: true`, `runAsUser: 65532`,
-`readOnlyRootFilesystem: true`, `allowPrivilegeEscalation: false` and
-`capabilities.drop: [ALL]`.
+```sh
+git tag chart-0.2.0   # packages and pushes the chart at version 0.2.0
+git push origin chart-0.2.0
+```
 
 To publish an image without cutting a release, run the `build` workflow
 manually with `push: true`.
