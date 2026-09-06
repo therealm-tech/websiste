@@ -14,7 +14,7 @@ COPY . .
 RUN npm run build
 
 
-FROM nginx:1.31.4-alpine3.24@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913 AS runtime
+FROM nginx:1.31.5-alpine3.24@sha256:72ba65eb42c10344912a84ff42408db7d34f2feb642204570ab8fc5ffd29f1d3 AS runtime
 
 # The base image ships openssl 3.5.7-r0, which trivy flags HIGH for
 # CVE-2026-14456; alpine 3.24 already carries the fix. Drop this upgrade once
