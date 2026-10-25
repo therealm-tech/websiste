@@ -3,7 +3,7 @@
 # Pinned to the build host's own architecture. This stage only emits
 # architecture-independent static files, so emulating it for a foreign target
 # would spend minutes of QEMU-ed npm and vite to produce an identical dist/.
-FROM --platform=$BUILDPLATFORM node:22.23.2-alpine3.24@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32 AS builder
+FROM --platform=$BUILDPLATFORM node:26.12.1-alpine3.24@sha256:40cd011b55415bc894e45b02fdd5a5dfde056921b7d23a64c74f80497af48797 AS builder
 
 WORKDIR /usr/local/src/realm-website
 
