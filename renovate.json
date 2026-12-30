@@ -1,0 +1,62 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Europe/Paris",
+  "dependencyDashboard": { "enabled": false },
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 0,
+  "rangeStrategy": "pin",
+  "semanticCommits": "disabled",
+  "addLabels": ["renovate", "dependencies"],
+  "vulnerabilityAlerts": { "labels": ["security"] },
+  "lockFileMaintenance": { "enabled": true, "schedule": ["on monday"] },
+  "pre-commit": { "enabled": true },
+  "group": {
+    "commitMessagePrefix": "{{{groupName}}}:",
+    "commitMessageTopic": "the group"
+  },
+  "customManagers": [
+    {
+      "description": "Alpine package versions in the Dockerfile, e.g. `# renovate: datasource=repology depName=alpine_3_24/busybox versioning=loose` followed by `ARG BUSYBOX_VERSION=1.37.0-r35`",
+      "customType": "regex",
+      "managerFilePatterns": ["/^Dockerfile$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+) versioning=(?<versioning>\\S+)\\s+ARG \\w+=(?<currentValue>\\S+)"
+      ]
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Lowercase subjects, e.g. `vite: bump to 8.4.6`",
+      "matchPackageNames": ["*"],
+      "matchUpdateTypes": ["major", "minor", "patch", "digest"],
+      "commitMessagePrefix": "{{depName}}:",
+      "commitMessageAction": "bump",
+      "commitMessageTopic": "to {{#if newValue}}{{{newValue}}}{{else}}{{{newDigestShort}}}{{/if}}",
+      "commitMessageExtra": ""
+    },
+    {
+      "description": "Minor and patch bumps land as one PR; each major gets its own",
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "minor and patch"
+    },
+    {
+      "description": "mise.toml and the Dockerfile stay on one Node.js",
+      "matchDepNames": ["node"],
+      "groupName": "node"
+    },
+    {
+      "description": "mise bumps Node.js only to a version the official image ships",
+      "matchManagers": ["mise"],
+      "matchDepNames": ["node"],
+      "overrideDatasource": "docker",
+      "overridePackageName": "node",
+      "versioning": "node"
+    },
+    {
+      "description": "vite, its React plugin and vitest accept only certain majors of each other",
+      "matchPackageNames": ["vite", "@vitejs/*", "vitest", "@vitest/*"],
+      "groupName": "vite"
+    }
+  ]
+}
