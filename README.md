@@ -25,22 +25,30 @@ it.
 
 ### Prerequisites
 
-- Node.js ≥ 22 and npm
+- [mise](https://mise.jdx.dev/installing-mise.html), which installs Node.js
+  and the other tools
 - Docker ≥ 25 with Buildx, to build the image
-- `pre-commit`, `hadolint`, `trivy`, `helm`, `helm-docs` and `shellcheck`, to
-  run the quality gate
-
-```sh
-brew install pre-commit hadolint trivy helm norwoodj/tap/helm-docs shellcheck
-```
 
 ### Installation
 
 ```sh
 git clone git@github.com:therealm-tech/websiste.git
+```
+
+```sh
 cd websiste
-npm ci
-pre-commit install
+```
+
+```sh
+mise trust
+```
+
+```sh
+mise install
+```
+
+```sh
+task setup
 ```
 
 ### Configuration
@@ -64,20 +72,26 @@ honour:
 Development server with hot reload, on <http://localhost:8080>:
 
 ```sh
-npm run dev
+task run
 ```
 
 Production build into `dist/`, then a local preview of it:
 
 ```sh
-npm run build
+task build
+```
+
+```sh
 npm run preview
 ```
 
 Build the image and run it the way Kubernetes will:
 
 ```sh
-docker build -t therealm-website:local .
+task image
+```
+
+```sh
 docker run --rm -p 8080:8080 \
   --read-only --tmpfs /tmp \
   --cap-drop ALL --security-opt no-new-privileges \
@@ -92,22 +106,12 @@ trivy image --severity HIGH,CRITICAL --exit-code 1 therealm-website:local
 
 ### Testing
 
-The whole gate — lint, type-check, unit tests, image and chart checks:
-
 ```sh
-pre-commit run --all-files
+task test
 ```
 
-Individual checks, when the full gate is too slow:
-
-```sh
-npm test              # vitest, once
-npm run test:watch    # vitest, watching
-npm run lint
-npx tsc --noEmit
-hadolint Dockerfile
-helm lint charts/therealm-website
-```
+[CONTRIBUTING.md](CONTRIBUTING.md#running-the-tests) covers running part of the
+suite, and the other checks.
 
 The suite covers the parts with logic in them: the two translation catalogues
 staying in step, the language and theme switches persisting, and the community

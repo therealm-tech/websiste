@@ -1,81 +1,102 @@
 # Contributing
 
-Branch off `main`, keep `pre-commit` green, open a pull request. Everything
-below is the detail.
+Report a bug or ask for a feature in the
+[issue tracker](https://github.com/therealm-tech/websiste/issues). To change
+the code: branch off `main`, keep `task lint` and `task test` green, open a
+pull request.
 
 ## Development setup
 
 See [README.md](README.md#getting-started) for running the site itself; this
 section covers what a contributor needs on top of that.
 
-Tooling, beyond Node.js ≥ 22 and npm:
-
-| Tool | Why it is needed |
-| --- | --- |
-| `pre-commit` | runs the gate |
-| `hadolint` | the `hadolint` hook shells out to it |
-| `trivy` | the `trivy config` hooks shell out to it |
-| `helm` | the `helm lint` and chart-scanning hooks |
-| `helm-docs` | regenerates the chart README from `values.yaml` |
-| `shellcheck` | lints the scripts under `scripts/` |
-| Docker ≥ 25 with Buildx | building and smoke-testing the image |
-
-The `actionlint`, `yamllint` and `pre-commit-hooks` hooks manage their own
-environments and need nothing installed.
-
-```sh
-brew install pre-commit hadolint trivy helm norwoodj/tap/helm-docs shellcheck
-```
+[mise](https://mise.jdx.dev/installing-mise.html) installs every tool the
+hooks and the tasks call, at the versions pinned in [mise.toml](mise.toml).
+Building and smoke-testing the image also needs Docker ≥ 25 with Buildx.
 
 From a fresh clone:
 
 ```sh
-npm ci
+mise trust
 ```
 
 ```sh
-pre-commit install
+mise install
 ```
+
+```sh
+task setup
+```
+
+With [mise activated](https://mise.jdx.dev/getting-started.html) in your
+shell, entering the repository runs `task setup` again, so the dependencies
+and the git hooks follow each pull.
 
 The setup is good when this passes:
 
 ```sh
-pre-commit run --all-files
+task lint
 ```
+
+`task --list` shows the other commands.
+
+## Running the tests
+
+The whole suite, which must be green before a pull request:
+
+```sh
+task test
+```
+
+One file, or the tests whose name matches:
+
+```sh
+task test -- src/components/ThemeToggle.test.tsx
+```
+
+```sh
+task test -- -t "remembers the choice"
+```
+
+Tests run on every save with:
+
+```sh
+npm run test:watch
+```
+
+The tests are unit and component tests in jsdom and need no service. New
+behaviour comes with a test, and a fix with the test that would have caught
+it.
 
 ## Pre-commit hooks
 
-Hooks must pass before a commit is pushed. The same configuration runs in CI,
-so skipping locally only moves the failure somewhere slower.
+Hooks must pass before a commit is pushed. CI runs the same ones, so skipping
+them locally only moves the failure somewhere slower. They are listed in
+[.pre-commit-config.yaml](.pre-commit-config.yaml).
+
+The whole repository:
 
 ```sh
-pre-commit run --all-files
+task lint
 ```
 
-While iterating on one finding:
+One hook, while iterating on a finding:
 
 ```sh
 pre-commit run <hook-id> --all-files
 ```
 
+These are the ones whose failure needs explaining:
+
 | Hook | What it checks | How to fix |
 | --- | --- | --- |
-| `trailing-whitespace`, `end-of-file-fixer` | whitespace hygiene | fixes itself; re-stage and re-run |
-| `check-yaml`, `check-json` | the files parse | fix the syntax by hand |
-| `check-added-large-files` | nothing oversized gets committed | keep binaries out of the repo |
-| `check-merge-conflict` | no conflict markers | finish the merge |
+| `no-co-authors` | no co-author or attribution line in the commit message; `--all-files` skips it | rewrite the message |
 | `detect-private-key` | no key material committed | remove it, and rotate the key |
-| `yamllint` | YAML style — block style, no `---` opener | fix by hand; config in `.yamllint.yaml` |
-| `hadolint` | `Dockerfile` lint, including ShellCheck on `RUN` | fix at the source |
-| `actionlint` | workflow syntax, expressions, action inputs | fix by hand |
-| `shellcheck` | the scripts under `scripts/` | fix at the source |
-| `trivy config (Dockerfile)` | `Dockerfile` misconfiguration (`DS-xxxx`) | fix at the source |
-| `helm lint` | every chart renders and is well formed | fix the template or `values-lint.yaml` |
-| `helm-docs` | the chart README matches `values.yaml` | re-run it and stage the result |
-| `trivy config (charts)` | rendered-chart misconfiguration (`KSV-xxxx`) | fix at the source |
-| `tsc --noEmit` | type errors across the project | fix the types |
-| `eslint` | lint errors in `.ts`/`.tsx` | `npx eslint --fix` handles most |
-| `vitest` | failing unit tests | `npm test`, or `npm run test:watch` while fixing |
+| `helm-lint` | every chart renders and is well formed | fix the template or `values-lint.yaml` |
+| `helm-docs` | the chart README matches `values.yaml` | stage the file the hook regenerated |
+| `trivy-config-chart` | rendered-chart misconfiguration (`KSV-xxxx`) | fix at the source |
+| `tsc` | type errors | fix the type; run it alone with `npm run typecheck` |
+| `eslint` | lint errors in `.ts` and `.tsx` files | `npx eslint --fix` handles most |
 
 `--no-verify` and `SKIP=` are not the fix. A red hook is a real finding; if a
 rule is genuinely wrong for this repository, change the configuration in the
@@ -85,8 +106,8 @@ same pull request and say why.
 
 | Workflow | Triggers on | What it does | Reproduce locally |
 | --- | --- | --- | --- |
-| `quality.yaml` | every push and PR, unfiltered | `pre-commit run --all-files` | `pre-commit run --all-files` |
-| `build.yaml` | PR and `main`, when app or image inputs change; `workflow_dispatch`; called by `release.yaml` | builds the image, smoke-tests it, scans it with Trivy, and pushes only when asked | `docker build -t therealm-website:local .` |
+| `quality.yaml` | every push and PR, unfiltered | the pre-commit hooks and the test suite | `task lint` and `task test` |
+| `build.yaml` | PR and `main`, when app or image inputs change; `workflow_dispatch`; called by `release.yaml` | builds the image, smoke-tests it, scans it with Trivy, and pushes only when asked | `task image` |
 | `release.yaml` | a `v*` tag | calls `build.yaml` with `push: true`, then creates the GitHub release | — |
 | `chart.yaml` | a `chart-*` tag; `workflow_dispatch` | packages the chart at the tag's version and pushes it to GHCR as an OCI artifact | `helm package charts/therealm-website --version <v>` |
 
