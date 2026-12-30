@@ -156,41 +156,37 @@ level to see what a configuration change would do.
   labels mapped in [.github/release.yaml](.github/release.yaml), plus
   `breaking` when it breaks something for a user.
 
-### Cutting a release
+## Releasing
 
-Use `scripts/release.sh`. It bumps the version stored in the repository,
-commits it, and creates the tag — keeping the two in step, which the release
-workflows verify and refuse to publish without.
+The application and the chart release independently, always through
+[scripts/release.sh](scripts/release.sh). It writes the new version in the
+repository, commits it on `main` and creates the tag CI publishes from; the
+workflows refuse a tag that disagrees with the committed version.
 
-The application:
-
-```sh
-scripts/release.sh 1.2.3
-```
-
-That writes `1.2.3` into `package.json` and `package-lock.json`, commits it and
-tags `v1.2.3`. Pushing that tag publishes
-`ghcr.io/therealm-tech/websiste:1.2.3` and writes the GitHub release.
-
-The chart:
+The application, by version or by bump:
 
 ```sh
-scripts/release.sh --chart 0.2.0
+task release -- app 1.2.3
 ```
 
-That sets the chart's `version` to `0.2.0`, sets `appVersion` to the most
-recent `v*` tag, regenerates the chart README whose badges carry both, commits
-and tags `chart-0.2.0`. Pushing that tag publishes the chart to
-`oci://ghcr.io/therealm-tech/charts`.
+```sh
+task release -- app --minor
+```
 
-Pin a specific application release instead of the newest with
-`--app-version 1.2.3`, and use `--dry-run` to report what would change without
-touching anything.
+The chart, which targets the newest application release unless
+`--app-version` says otherwise:
 
-Neither mode pushes on its own: once the commit and the tag exist the script
-asks, and only pushes on an explicit yes. Decline and the release stays local
-with the push command printed. Run without a terminal — a pipe, a CI job — and
-it never pushes at all.
+```sh
+task release -- chart --patch
+```
 
-To publish an image without cutting a release, run `build.yaml` manually with
-`push: true`.
+`--dry-run` shows what would change without touching anything, and
+`task release -- --help` lists every option.
+
+The script asks before pushing the tag, because the push is what publishes:
+`v*` tags go through [`release.yaml`](.github/workflows/release.yaml) and
+`chart-*` tags through [`chart.yaml`](.github/workflows/chart.yaml). Decline
+and the release stays on your machine, with the push command printed.
+
+To publish an image without cutting a release, run `build` by hand with `push`
+ticked.

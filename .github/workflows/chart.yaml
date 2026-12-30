@@ -46,7 +46,7 @@ jobs:
 
       # appVersion stays whatever Chart.yaml says: the application image the
       # chart targets moves independently of the chart's own version.
-      # scripts/release.sh --chart writes Chart.yaml and the tag together, and
+      # scripts/release.sh chart writes Chart.yaml and the tag together, and
       # this refuses to publish if they ever drift.
       - name: derive the chart version
         id: version
@@ -59,7 +59,13 @@ jobs:
           committed="$(sed -n 's/^version: *//p' charts/therealm-website/Chart.yaml | head -1)"
           if [ "$committed" != "$version" ]; then
             echo "Chart.yaml says ${committed} but the release is ${version}." >&2
-            echo "Cut chart releases with scripts/release.sh --chart." >&2
+            echo "Cut chart releases with scripts/release.sh chart." >&2
+            exit 1
+          fi
+          if [[ $version != *-* ]] && ! grep --quiet --line-regexp --fixed-strings \
+            "  --version ${version} \\" README.md; then
+            echo "README.md does not install the chart version ${version}." >&2
+            echo "Cut chart releases with scripts/release.sh chart." >&2
             exit 1
           fi
           echo "version=${version}" >> "$GITHUB_OUTPUT"

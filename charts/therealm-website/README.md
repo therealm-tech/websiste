@@ -15,6 +15,7 @@ The chart is published as an OCI artifact:
 
 ```sh
 helm install therealm-website oci://ghcr.io/therealm-tech/charts/therealm-website \
+  --version 0.2.0 \
   --namespace therealm --create-namespace \
   --set ingress.enabled=true \
   --set ingress.className=nginx \
