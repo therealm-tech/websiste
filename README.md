@@ -110,9 +110,9 @@ helm lint charts/therealm-website
 ```
 
 The suite covers the parts with logic in them: the two translation catalogues
-staying in step, the language and theme switches persisting, and the community
-section rendering the projects it claims to. The rendered page itself is not
-snapshotted — see [ARCHITECTURE.md](ARCHITECTURE.md#limitations).
+staying in step, the language and theme switches persisting, and the deployment
+and community sections rendering the tools and projects they claim to. The
+rendered page itself is not snapshotted — see [ARCHITECTURE.md](ARCHITECTURE.md#limitations).
 
 ### Deployment
 

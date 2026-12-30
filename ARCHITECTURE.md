@@ -223,7 +223,7 @@ configuration for no change in what is actually enforced.
 
 - **The test suite covers logic, not appearance.** Vitest and Testing Library
   assert the translation catalogues, the language and theme switches, and the
-  community section's content; the image's runtime contract is asserted by a smoke test
+  content of the deployment and community sections; the image's runtime contract is asserted by a smoke test
   in CI. Nothing checks that a page *looks* right — a layout that collapses on
   a narrow viewport fails no test here.
 - **The busybox pin has no bot behind it.** It is annotated for Renovate,

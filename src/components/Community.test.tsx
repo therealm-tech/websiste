@@ -13,7 +13,7 @@ describe('<Community />', () => {
       .getAllByRole('heading', { level: 4 })
       .map((heading) => heading.textContent);
 
-    expect(headings).toEqual(['oas2mcp', 'mire', 'FerrisKey']);
+    expect(headings).toEqual(['oas2mcp', 'FerrisKey']);
   });
 
   it('points each project at its repository', () => {
@@ -25,7 +25,6 @@ describe('<Community />', () => {
 
     expect(repositories).toEqual([
       'https://github.com/therealm-tech/oas2mcp',
-      'https://github.com/therealm-tech/mire',
       'https://github.com/ferriskey/ferriskey'
     ]);
   });
@@ -46,21 +45,6 @@ describe('<Community />', () => {
       '/images/oas2mcp-logo.svg',
       '/images/ferriskey-logo.svg'
     ]);
-
-    // mire's mark is one colour, so it is painted through a mask rather than
-    // loaded as an image — that is what lets it follow the theme.
-    expect(region.querySelector('.logo-mask')).toHaveStyle({
-      '--logo-src': 'url("/images/mire-mark.svg")'
-    });
-  });
-
-  it('points the good-company section at the sites it names', () => {
-    render(<Community />);
-
-    const friends = within(screen.getByRole('region', { name: /Good Company/i }));
-
-    expect(friends.getByRole('heading', { name: /Nudibranches/ })).toBeInTheDocument();
-    expect(friends.getByRole('link')).toHaveAttribute('href', 'https://www.nudibranches.tech/');
   });
 
   it('opens every outbound link safely', () => {

@@ -1,6 +1,7 @@
 {
   "header": {
     "services": "Services",
+    "deployment": "Deployment",
     "values": "Values",
     "humanInteraction": "Human Interaction",
     "community": "Community",
@@ -54,6 +55,43 @@
       "features": ["Resource Right-sizing", "Cost Analysis", "Automated Scaling", "Budget Management"]
     }
   },
+  "deployment": {
+    "title": "Know What You Deploy Before You Deploy It",
+    "description": "In GitOps, where a file sits decides what gets deployed, and where. A file one level off looks fine in review: the mistake only surfaces after the merge. Here is how we avoid it.",
+    "practices": {
+      "separate": {
+        "title": "Separate What, How and Where",
+        "description": "A catalogue of applications, settings per environment, deployments per cluster. Every file has a place, and every place a meaning."
+      },
+      "pin": {
+        "title": "Pin Versions per Cluster",
+        "description": "Each cluster states which revision of the catalogue it reads. You move one forward without touching the others."
+      },
+      "check": {
+        "title": "Check Before the Merge",
+        "description": "A broken rule fails the pull request, naming the file at fault and the rule it breaks. Reviewers no longer have to keep it all in their heads."
+      },
+      "compare": {
+        "title": "See What Really Changes",
+        "description": "Compare the manifests generated before and after a change, and know which images are deployed on which cluster."
+      }
+    },
+    "tools": {
+      "title": "Practices Backed by Open Source Tools",
+      "layoutSpec": {
+        "description": "Our convention for organising a GitOps repository, in writing. With Argo CD, a Helm chart deploys any repository that follows it.",
+        "what": "What",
+        "how": "How",
+        "where": "Where"
+      },
+      "trlctl": {
+        "description": "The command line that enforces the convention: it creates the repository's skeleton, validates it, documents it and generates what each cluster will receive."
+      },
+      "readSpec": "Read the spec",
+      "readDocs": "Read the docs",
+      "viewGithub": "View on GitHub"
+    }
+  },
   "values": {
     "title": "Our Values",
     "description": "The principles behind everything we do, from technical excellence to environmental responsibility.",
@@ -104,14 +142,6 @@
         "visitWebsite": "Visit SunnyTech"
       }
     },
-    "friends": {
-      "title": "In Good Company",
-      "description": "Teams we cross paths with, read and recommend. The ecosystem here is small — worth saying so out loud when someone works well in it.",
-      "nudibranches": {
-        "description": "Critical systems engineering, out of Montpellier like us: sovereign private cloud, data platforms and security. When a problem belongs more to them than to us, that is where we send it.",
-        "visitWebsite": "Visit Nudibranches"
-      }
-    },
     "opensource": {
       "title": "Open Source Contributions",
       "description": "Tools we build in the open, and maintain because we use them ourselves",
@@ -119,9 +149,6 @@
       "viewGithub": "View on GitHub",
       "oas2mcp": {
         "description": "Turns any OpenAPI document into a Model Context Protocol server: every operation becomes a tool an AI agent can call, with no glue code to write."
-      },
-      "mire": {
-        "description": "A test pattern for model endpoints. Send a known signal in, look at what comes out — auth, response shape and tool calling included."
       },
       "ferriskey": {
         "description": "A modern, secure and high-performance IAM server written in Rust, built for scale and reliability."

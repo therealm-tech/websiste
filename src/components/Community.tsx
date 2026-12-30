@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Mic, Calendar, Award, MapPin, Github, Code, ExternalLink } from "lucide-react";
@@ -22,13 +21,6 @@ const projects = [
     github: "https://github.com/therealm-tech/oas2mcp"
   },
   {
-    key: "mire",
-    name: "mire",
-    logo: "/images/mire-mark.svg",
-    monochrome: true,
-    github: "https://github.com/therealm-tech/mire"
-  },
-  {
     key: "ferriskey",
     name: "FerrisKey",
     logo: "/images/ferriskey-logo.svg",
@@ -43,15 +35,6 @@ const ProjectLogo = ({ project }: { project: (typeof projects)[number] }) => {
       <div className="p-4 rounded-lg bg-primary/10">
         <Code className="h-8 w-8 text-primary" />
       </div>
-    );
-  }
-
-  if ("monochrome" in project) {
-    return (
-      <span
-        className="logo-mask h-20 w-20"
-        style={{ "--logo-src": `url("${project.logo}")` } as CSSProperties}
-      />
     );
   }
 
@@ -126,7 +109,7 @@ const Community = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {projects.map((project) => (
               <div
                 key={project.key}
@@ -159,33 +142,6 @@ const Community = () => {
                 </div>
               </div>
             ))}
-          </div>
-        </section>
-
-        <section aria-labelledby="friends-title" className="bg-card rounded-2xl p-8 elegant-shadow mt-12">
-          <div className="text-center mb-8">
-            <h3 id="friends-title" className="text-2xl font-bold mb-4">{t('community.friends.title')}</h3>
-            <p className="text-foreground/80 max-w-2xl mx-auto">
-              {t('community.friends.description')}
-            </p>
-          </div>
-
-          <div className="max-w-2xl mx-auto text-center p-6 rounded-lg bg-accent/5 border border-accent/10">
-            <img
-              src="/images/nudibranches-logo.svg"
-              alt=""
-              className="mx-auto mb-2 h-24 w-24"
-            />
-            <h4 className="text-xl font-semibold mb-2 text-primary">Nudibranches Technologies</h4>
-            <p className="text-foreground/80 mb-4">
-              {t('community.friends.nudibranches.description')}
-            </p>
-            <Button variant="outline" size="sm" asChild>
-              <a href="https://www.nudibranches.tech/" target="_blank" rel="noopener noreferrer">
-                <ExternalLink className="mr-2 h-4 w-4" />
-                {t('community.friends.nudibranches.visitWebsite')}
-              </a>
-            </Button>
           </div>
         </section>
       </div>

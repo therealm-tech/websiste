@@ -4,9 +4,9 @@ import { useTranslation } from "react-i18next";
 const communityLinks = [
   { label: "SunnyTech", href: "https://sunny-tech.io/" },
   { label: "oas2mcp", href: "https://github.com/therealm-tech/oas2mcp" },
-  { label: "mire", href: "https://github.com/therealm-tech/mire" },
   { label: "FerrisKey", href: "https://ferriskey.rs/" },
-  { label: "Nudibranches", href: "https://www.nudibranches.tech/" }
+  { label: "Layout Spec", href: "https://github.com/therealm-tech/layout-spec" },
+  { label: "trlctl", href: "https://trlctl.therealm.tech" }
 ];
 
 const Footer = () => {

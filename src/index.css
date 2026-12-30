@@ -200,15 +200,6 @@ All colors MUST be HSL.
     background: var(--gradient-alt);
   }
 
-  /* A single-colour mark, painted with the page's own text colour. An <img>
-     would freeze the SVG's `currentColor` to black, which vanishes on the dark
-     theme; a mask keeps the artwork in one file and still follows the theme. */
-  .logo-mask {
-    background-color: currentColor;
-    -webkit-mask: var(--logo-src) center / contain no-repeat;
-    mask: var(--logo-src) center / contain no-repeat;
-  }
-
   .hero-backdrop {
     background:
       radial-gradient(60% 55% at 15% 10%, hsl(var(--primary) / 0.18) 0%, transparent 60%),

@@ -1,6 +1,7 @@
 {
   "header": {
     "services": "Services",
+    "deployment": "Déploiement",
     "values": "Valeurs",
     "humanInteraction": "L'humain",
     "community": "Communauté",
@@ -54,6 +55,43 @@
       "features": ["Dimensionnement des ressources", "Analyse des coûts", "Mise à l'échelle automatique", "Maîtrise du budget"]
     }
   },
+  "deployment": {
+    "title": "Savoir ce qu'on déploie, avant de le déployer",
+    "description": "En GitOps, la place d'un fichier décide de ce qui est déployé, et où. Un fichier rangé un cran trop haut passe la relecture sans bruit : l'erreur n'apparaît qu'après le merge. Voici comment nous l'évitons.",
+    "practices": {
+      "separate": {
+        "title": "Séparer le quoi, le comment et le où",
+        "description": "Un catalogue d'applications, des réglages par environnement, des déploiements par cluster. Chaque fichier a une place, et chaque place un sens."
+      },
+      "pin": {
+        "title": "Figer les versions par cluster",
+        "description": "Chaque cluster déclare la révision du catalogue qu'il lit. Vous en faites évoluer un sans toucher aux autres."
+      },
+      "check": {
+        "title": "Contrôler avant le merge",
+        "description": "Une règle enfreinte fait échouer la pull request, avec le fichier en cause et la règle concernée. Les relecteurs n'ont plus à tout garder en tête."
+      },
+      "compare": {
+        "title": "Voir ce qui change vraiment",
+        "description": "Comparer les manifestes générés avant et après une modification, et savoir quelles images sont déployées sur quel cluster."
+      }
+    },
+    "tools": {
+      "title": "Des pratiques outillées, en open source",
+      "layoutSpec": {
+        "description": "Notre convention pour organiser un dépôt GitOps, écrite noir sur blanc. Un chart Helm déploie avec Argo CD tout dépôt qui la suit.",
+        "what": "Le quoi",
+        "how": "Le comment",
+        "where": "Le où"
+      },
+      "trlctl": {
+        "description": "La ligne de commande qui fait respecter la convention : elle crée le squelette du dépôt, le valide, le documente et génère ce que chaque cluster va recevoir."
+      },
+      "readSpec": "Lire la spec",
+      "readDocs": "Lire la doc",
+      "viewGithub": "Voir sur GitHub"
+    }
+  },
   "values": {
     "title": "Nos valeurs",
     "description": "Les principes qui guident tout ce que nous faisons, de l'excellence technique à la responsabilité environnementale.",
@@ -104,14 +142,6 @@
         "visitWebsite": "Voir SunnyTech"
       }
     },
-    "friends": {
-      "title": "En bonne compagnie",
-      "description": "Des équipes qu'on croise, qu'on lit et qu'on recommande. L'écosystème d'ici est petit — autant dire tout haut quand quelqu'un y travaille bien.",
-      "nudibranches": {
-        "description": "Ingénierie de systèmes critiques, à Montpellier comme nous : cloud privé souverain, plateformes de données et sécurité. Quand un sujet est plus pour eux que pour nous, c'est là qu'on l'envoie.",
-        "visitWebsite": "Voir Nudibranches"
-      }
-    },
     "opensource": {
       "title": "Contributions open source",
       "description": "Des outils que nous développons au grand jour, et que nous maintenons parce que nous les utilisons nous-mêmes",
@@ -119,9 +149,6 @@
       "viewGithub": "Voir sur GitHub",
       "oas2mcp": {
         "description": "Transforme n'importe quel document OpenAPI en serveur Model Context Protocol : chaque opération devient un outil appelable par un agent, sans une ligne de code à écrire."
-      },
-      "mire": {
-        "description": "Une mire de test pour les endpoints de modèles. On envoie un signal connu, on regarde ce qui ressort : authentification, forme de la réponse et appels d'outils compris."
       },
       "ferriskey": {
         "description": "Un serveur IAM moderne, sûr et performant, écrit en Rust, conçu pour passer à l'échelle sans sacrifier la fiabilité."

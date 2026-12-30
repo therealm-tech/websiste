@@ -7,6 +7,7 @@ import ThemeToggle from "./ThemeToggle";
 
 const navItems = [
   { href: "#services", key: "header.services" },
+  { href: "#deployment", key: "header.deployment" },
   { href: "#values", key: "header.values" },
   { href: "#human-interaction", key: "header.humanInteraction" },
   { href: "#community", key: "header.community" }
@@ -37,7 +38,7 @@ const Header = () => {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-6">
+          <nav className="hidden xl:flex items-center space-x-6">
             {navItems.map((item) => (
               <a
                 key={item.href}
@@ -82,7 +83,7 @@ const Header = () => {
           <Button
             variant="ghost"
             size="sm"
-            className="md:hidden"
+            className="xl:hidden"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu"
@@ -94,7 +95,7 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <nav id="mobile-menu" className="md:hidden mt-4 pt-4 border-t border-border">
+          <nav id="mobile-menu" className="xl:hidden mt-4 pt-4 border-t border-border">
             <div className="flex flex-col space-y-4">
               {navItems.map((item) => (
                 <a
