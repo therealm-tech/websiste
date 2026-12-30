@@ -14,13 +14,17 @@ COPY . .
 RUN npm run build
 
 
-FROM nginx:1.31.4-alpine3.24@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913 AS runtime
+FROM nginx:1.31.11-alpine3.24-slim@sha256:16e1ee2677b0d3bd86f318c5d92e53e77fd84ee60a51313f712b805367059865 AS runtime
 
-# The base image ships openssl 3.5.7-r0, which trivy flags HIGH for
-# CVE-2026-14456; alpine 3.24 already carries the fix. Drop this upgrade once
-# the upstream nginx image rebuilds on 3.5.8-r0 or later.
-# renovate: datasource=repology depName=alpine_3_24/openssl versioning=loose
-RUN apk add --no-cache --upgrade libcrypto3=3.5.8-r0 libssl3=3.5.8-r0 \
+# The base image ships busybox 1.37.0-r31, which trivy flags HIGH for
+# CVE-2026-124747, CVE-2026-140044 and CVE-2026-38754. Drop this upgrade once
+# the upstream nginx image ships 1.37.0-r35 or later.
+# renovate: datasource=repology depName=alpine_3_24/busybox versioning=loose
+ARG BUSYBOX_VERSION=1.37.0-r35
+RUN apk add --no-cache --upgrade \
+      busybox="${BUSYBOX_VERSION}" \
+      busybox-binsh="${BUSYBOX_VERSION}" \
+      ssl_client="${BUSYBOX_VERSION}" \
  && addgroup --system --gid 65532 realm \
  && adduser  --system --uid 65532 --ingroup realm \
       --home /var/lib/realm --shell /sbin/nologin --disabled-password realm

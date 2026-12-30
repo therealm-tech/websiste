@@ -20,7 +20,7 @@ updates:
           - "@radix-ui/*"
 
   # Keeps the digest-pinned base images in the Dockerfile current. The apk
-  # openssl pin next to them is Renovate-shaped and stays manual — see
+  # busybox pin next to them is Renovate-shaped and stays manual — see
   # ARCHITECTURE.md.
   - package-ecosystem: docker
     directory: /
