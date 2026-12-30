@@ -1,4 +1,4 @@
-{{- $website := fromYaml (include "therealm-website.website.values" .) -}}
+{{- $website := .Values.website -}}
 apiVersion: apps/v1
 kind: Deployment
 metadata:

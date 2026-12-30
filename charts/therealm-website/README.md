@@ -47,9 +47,6 @@ helm upgrade therealm-website oci://ghcr.io/therealm-tech/charts/therealm-websit
   --set website.image.tag=1.4.0
 ```
 
-Values under `global` apply to every component. Repeating one inside a
-component's block overrides it there without moving it out of `global`.
-
 The chart creates only the `Ingress`, never the controller or the
 `IngressClass` — those are cluster infrastructure owned outside this chart.
 
@@ -57,39 +54,15 @@ The chart creates only the `Ingress`, never the controller or the
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| global | object | `{"affinity":{},"extraEnv":[],"extraPodAnnotations":{},"extraPodLabels":{},"extraVolumeMounts":[],"extraVolumes":[],"image":{"pullPolicy":"IfNotPresent","registry":"ghcr.io"},"imagePullSecrets":[],"nodeSelector":{},"podSecurityContext":{"fsGroup":65532,"runAsGroup":65532,"runAsNonRoot":true,"runAsUser":65532,"seccompProfile":{"type":"RuntimeDefault"}},"resources":{"limits":{"ephemeral-storage":"256Mi","memory":"128Mi"},"requests":{"cpu":"10m","ephemeral-storage":"64Mi","memory":"32Mi"}},"revisionHistoryLimit":3,"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"tolerations":[],"topologySpreadConstraints":[]}` | Values shared by every component. Each key here can be overridden inside a component's own block, which takes precedence. |
-| global.imagePullSecrets | list | `[]` | Secrets used to pull the images. Each entry is `{name: <secret>}`. |
-| global.image.registry | string | `"ghcr.io"` | Registry every image is pulled from. |
-| global.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
-| global.revisionHistoryLimit | int | `3` | Number of old ReplicaSets a workload keeps for rollback. Kubernetes defaults to 10, which piles up stale objects nobody rolls back to. |
-| global.podSecurityContext | object | `{"fsGroup":65532,"runAsGroup":65532,"runAsNonRoot":true,"runAsUser":65532,"seccompProfile":{"type":"RuntimeDefault"}}` | Pod-level security context. Restricted Pod Security Standards profile; the UID matches the `USER` baked into the image. |
-| global.podSecurityContext.runAsNonRoot | bool | `true` | Refuse to start if the image would run as root. |
-| global.podSecurityContext.runAsUser | int | `65532` | UID the containers run as. Must be > 10000 and match the image. |
-| global.podSecurityContext.runAsGroup | int | `65532` | GID the containers run as. |
-| global.podSecurityContext.fsGroup | int | `65532` | Group applied to mounted volumes. |
-| global.podSecurityContext.seccompProfile.type | string | `"RuntimeDefault"` | Seccomp profile applied to every container. |
-| global.securityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true}` | Container-level security context. |
-| global.securityContext.allowPrivilegeEscalation | bool | `false` | Forbid a process from gaining more privileges than its parent. |
-| global.securityContext.readOnlyRootFilesystem | bool | `true` | Mount the root filesystem read-only. The image writes only to `/tmp`. |
-| global.securityContext.capabilities.drop | list | `["ALL"]` | Linux capabilities dropped from every container. |
-| global.resources | object | `{"limits":{"ephemeral-storage":"256Mi","memory":"128Mi"},"requests":{"cpu":"10m","ephemeral-storage":"64Mi","memory":"32Mi"}}` | Compute resources. CPU is deliberately left unlimited: it is compressible, and a CPU limit only buys throttling. |
-| global.resources.requests.cpu | string | `"10m"` | CPU request. |
-| global.resources.requests.memory | string | `"32Mi"` | Memory request. |
-| global.resources.requests.ephemeral-storage | string | `"64Mi"` | Ephemeral storage request. |
-| global.resources.limits.memory | string | `"128Mi"` | Memory limit. |
-| global.resources.limits.ephemeral-storage | string | `"256Mi"` | Ephemeral storage limit. |
-| global.nodeSelector | object | `{}` | Node labels a pod must match to be scheduled. |
-| global.tolerations | list | `[]` | Taints a pod tolerates. |
-| global.affinity | object | `{}` | Affinity and anti-affinity rules. |
-| global.topologySpreadConstraints | list | `[]` | Constraints spreading pods across failure domains. |
-| global.extraEnv | list | `[]` | Extra environment variables injected into every container. |
-| global.extraVolumes | list | `[]` | Extra volumes added to every pod. |
-| global.extraVolumeMounts | list | `[]` | Extra volume mounts added to every container. |
-| global.extraPodLabels | object | `{}` | Extra labels merged into every pod template. |
-| global.extraPodAnnotations | object | `{}` | Extra annotations merged into every pod template. |
-| website | object | `{"containerPort":8080,"healthPath":"/healthz","image":{"repository":"therealm-tech/websiste","tag":null},"livenessProbe":{"failureThreshold":3,"initialDelaySeconds":5,"periodSeconds":10,"timeoutSeconds":3},"podDisruptionBudget":{"enabled":true,"maxUnavailable":1,"minAvailable":null},"readinessProbe":{"failureThreshold":3,"initialDelaySeconds":2,"periodSeconds":5,"timeoutSeconds":3},"replicaCount":2,"service":{"annotations":{},"port":80,"type":"ClusterIP"},"serviceAccount":{"annotations":{},"create":true,"name":null},"tmpVolume":{"sizeLimit":"256Mi"}}` | The website itself: nginx serving the pre-built static bundle. Any `global` key repeated here overrides the shared default for this component. |
+| nameOverride | string | `nil` | Replaces the chart name in the names of the rendered objects. |
+| fullnameOverride | string | `nil` | Replaces the whole generated name of the rendered objects. |
+| website | object | `{"affinity":{},"containerPort":8080,"extraEnv":[],"extraPodAnnotations":{},"extraPodLabels":{},"extraVolumeMounts":[],"extraVolumes":[],"healthPath":"/healthz","image":{"pullPolicy":"IfNotPresent","registry":"ghcr.io","repository":"therealm-tech/websiste","tag":null},"imagePullSecrets":[],"livenessProbe":{"failureThreshold":3,"initialDelaySeconds":5,"periodSeconds":10,"timeoutSeconds":3},"nodeSelector":{},"podDisruptionBudget":{"enabled":true,"maxUnavailable":1,"minAvailable":null},"podSecurityContext":{"fsGroup":65532,"runAsGroup":65532,"runAsNonRoot":true,"runAsUser":65532,"seccompProfile":{"type":"RuntimeDefault"}},"readinessProbe":{"failureThreshold":3,"initialDelaySeconds":2,"periodSeconds":5,"timeoutSeconds":3},"replicaCount":2,"resources":{"limits":{"ephemeral-storage":"256Mi","memory":"128Mi"},"requests":{"cpu":"10m","ephemeral-storage":"64Mi","memory":"32Mi"}},"revisionHistoryLimit":3,"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"service":{"annotations":{},"port":80,"type":"ClusterIP"},"serviceAccount":{"annotations":{},"create":true,"name":null},"tmpVolume":{"sizeLimit":"256Mi"},"tolerations":[],"topologySpreadConstraints":[]}` | The website itself: nginx serving the pre-built static bundle. |
 | website.replicaCount | int | `2` | Number of replicas. |
-| website.image.repository | string | `"therealm-tech/websiste"` | Image repository, appended to `global.image.registry`. |
+| website.imagePullSecrets | list | `[]` | Secrets used to pull the image. Each entry is `{name: <secret>}`. |
+| website.revisionHistoryLimit | int | `3` | Number of old ReplicaSets the Deployment keeps for rollback. Kubernetes defaults to 10, which piles up stale objects nobody rolls back to. |
+| website.image.registry | string | `"ghcr.io"` | Registry the image is pulled from. |
+| website.image.repository | string | `"therealm-tech/websiste"` | Image repository, appended to `website.image.registry`. |
+| website.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | website.image.tag | string | `nil` | Image tag. Unset → `.Chart.AppVersion`. |
 | website.serviceAccount.create | bool | `true` | Create a dedicated ServiceAccount for this component. |
 | website.serviceAccount.name | string | `nil` | Name of the ServiceAccount. Unset → generated from the release. |
@@ -114,6 +87,31 @@ The chart creates only the `Ingress`, never the controller or the
 | website.podDisruptionBudget.enabled | bool | `true` | Create a PodDisruptionBudget so a node drain cannot take every replica. |
 | website.podDisruptionBudget.minAvailable | string | `nil` | Minimum available pods during a voluntary disruption. Mutually exclusive with `maxUnavailable`. |
 | website.podDisruptionBudget.maxUnavailable | string | `1` | Maximum unavailable pods during a voluntary disruption. |
+| website.podSecurityContext | object | `{"fsGroup":65532,"runAsGroup":65532,"runAsNonRoot":true,"runAsUser":65532,"seccompProfile":{"type":"RuntimeDefault"}}` | Pod-level security context. Restricted Pod Security Standards profile; the UID matches the `USER` baked into the image. |
+| website.podSecurityContext.runAsNonRoot | bool | `true` | Refuse to start if the image would run as root. |
+| website.podSecurityContext.runAsUser | int | `65532` | UID the container runs as. Must be > 10000 and match the image. |
+| website.podSecurityContext.runAsGroup | int | `65532` | GID the container runs as. |
+| website.podSecurityContext.fsGroup | int | `65532` | Group applied to mounted volumes. |
+| website.podSecurityContext.seccompProfile.type | string | `"RuntimeDefault"` | Seccomp profile applied to the container. |
+| website.securityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true}` | Container-level security context. |
+| website.securityContext.allowPrivilegeEscalation | bool | `false` | Forbid a process from gaining more privileges than its parent. |
+| website.securityContext.readOnlyRootFilesystem | bool | `true` | Mount the root filesystem read-only. The image writes only to `/tmp`. |
+| website.securityContext.capabilities.drop | list | `["ALL"]` | Linux capabilities dropped from the container. |
+| website.resources | object | `{"limits":{"ephemeral-storage":"256Mi","memory":"128Mi"},"requests":{"cpu":"10m","ephemeral-storage":"64Mi","memory":"32Mi"}}` | Compute resources. CPU is deliberately left unlimited: it is compressible, and a CPU limit only buys throttling. |
+| website.resources.requests.cpu | string | `"10m"` | CPU request. |
+| website.resources.requests.memory | string | `"32Mi"` | Memory request. |
+| website.resources.requests.ephemeral-storage | string | `"64Mi"` | Ephemeral storage request. |
+| website.resources.limits.memory | string | `"128Mi"` | Memory limit. |
+| website.resources.limits.ephemeral-storage | string | `"256Mi"` | Ephemeral storage limit. |
+| website.nodeSelector | object | `{}` | Node labels a pod must match to be scheduled. |
+| website.tolerations | list | `[]` | Taints a pod tolerates. |
+| website.affinity | object | `{}` | Affinity and anti-affinity rules. |
+| website.topologySpreadConstraints | list | `[]` | Constraints spreading pods across failure domains. |
+| website.extraEnv | list | `[]` | Extra environment variables injected into the container. |
+| website.extraVolumes | list | `[]` | Extra volumes added to every pod. |
+| website.extraVolumeMounts | list | `[]` | Extra volume mounts added to the container. |
+| website.extraPodLabels | object | `{}` | Extra labels merged into every pod template. |
+| website.extraPodAnnotations | object | `{}` | Extra annotations merged into every pod template. |
 | ingress | object | `{"annotations":{},"className":null,"enabled":false,"hosts":[],"tls":[]}` | Routing. The chart creates only the Ingress; the controller behind it is cluster infrastructure owned elsewhere. |
 | ingress.enabled | bool | `false` | Create an Ingress. |
 | ingress.className | string | `nil` | IngressClass routing this Ingress. |

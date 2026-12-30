@@ -33,15 +33,6 @@ app.kubernetes.io/part-of: {{ include "therealm-website.name" . }}
 {{- end }}
 
 {{/*
-Resolved values for the website component: the shared `global` defaults with
-the component's own block merged over the top, so any global key can be
-overridden per component without moving it out of `global`.
-*/}}
-{{- define "therealm-website.website.values" -}}
-{{- toYaml (mergeOverwrite (deepCopy .Values.global) (deepCopy .Values.website)) -}}
-{{- end }}
-
-{{/*
 Component-qualified name. The suffix is skipped when the release already ends
 in it, so the common single-component install is not named `…-website-website`.
 */}}
@@ -66,7 +57,7 @@ app.kubernetes.io/component: website
 {{- end }}
 
 {{- define "therealm-website.website.serviceAccountName" -}}
-{{- $website := fromYaml (include "therealm-website.website.values" .) -}}
+{{- $website := .Values.website -}}
 {{- if $website.serviceAccount.create -}}
 {{- default (include "therealm-website.website.fullname" .) $website.serviceAccount.name -}}
 {{- else -}}
@@ -79,6 +70,6 @@ Fully-qualified image reference. The tag falls back to the chart's appVersion
 so a chart release pins the app release it was tested against.
 */}}
 {{- define "therealm-website.website.image" -}}
-{{- $website := fromYaml (include "therealm-website.website.values" .) -}}
+{{- $website := .Values.website -}}
 {{- printf "%s/%s:%s" $website.image.registry $website.image.repository (default .Chart.AppVersion $website.image.tag) -}}
 {{- end }}
