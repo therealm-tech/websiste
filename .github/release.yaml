@@ -6,20 +6,30 @@ changelog:
     - title: Breaking changes
       labels:
         - breaking
-    - title: Features
-      labels:
-        - feature
-        - enhancement
-    - title: Fixes
-      labels:
-        - bug
-        - fix
     - title: Security
       labels:
         - security
+    - title: Deprecations
+      labels:
+        - deprecation
+    - title: Features
+      labels:
+        - feature
+    - title: Performance
+      labels:
+        - performance
+    - title: Fixes
+      labels:
+        - fix
+    - title: Documentation
+      labels:
+        - documentation
     - title: Dependencies
       labels:
         - dependencies
+    - title: Maintenance
+      labels:
+        - chore
     - title: Other changes
       labels:
         - "*"

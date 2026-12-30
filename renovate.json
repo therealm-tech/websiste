@@ -23,6 +23,22 @@
       "matchStrings": [
         "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+) versioning=(?<versioning>\\S+)\\s+ARG \\w+=(?<currentValue>\\S+)"
       ]
+    },
+    {
+      "description": "Tool versions in a workflow's `env`, e.g. `# renovate: datasource=github-releases depName=aquasecurity/trivy` followed by `TRIVY_VERSION: v0.77.0`",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+\\w+: (?<currentValue>\\S+)"
+      ]
+    },
+    {
+      "description": "Runner images in a workflow's matrix, which the github-actions manager does not read, e.g. `runner: ubuntu-26.04-arm` in build.yaml",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": ["runner: (?<depName>ubuntu)-(?<currentValue>\\d+\\.\\d+)"],
+      "datasourceTemplate": "github-runners",
+      "versioningTemplate": "docker"
     }
   ],
   "packageRules": [
@@ -57,6 +73,16 @@
       "description": "vite, its React plugin and vitest accept only certain majors of each other",
       "matchPackageNames": ["vite", "@vitejs/*", "vitest", "@vitest/*"],
       "groupName": "vite"
+    },
+    {
+      "description": "Every runner image moves together, from a `runs-on` or from a matrix",
+      "matchDatasources": ["github-runners"],
+      "groupName": "runners"
+    },
+    {
+      "description": "mise.toml and the workflows stay on one Trivy",
+      "matchDepNames": ["trivy", "aquasecurity/trivy"],
+      "groupName": "trivy"
     }
   ]
 }

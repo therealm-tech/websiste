@@ -20,25 +20,29 @@ concurrency:
 permissions:
   contents: read
 
+cache-mode: none
+
 env:
-  HELM_VERSION: v4.2.4
   REGISTRY: ghcr.io/${{ github.repository_owner }}/charts
 
 jobs:
   publish:
     name: publish
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
       packages: write
     steps:
       - name: check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-
-      - name: set up Helm
-        uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310  # v5.0.1
         with:
-          version: ${{ env.HELM_VERSION }}
+          persist-credentials: false
+
+      - name: install the tools
+        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7  # v5.8.0
+        with:
+          cache: false
+          install_args: helm
 
       # appVersion stays whatever Chart.yaml says: the application image the
       # chart targets moves independently of the chart's own version.
@@ -63,18 +67,21 @@ jobs:
           INPUT_VERSION: ${{ inputs.version }}
 
       - name: log in to GHCR
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "${{ secrets.GITHUB_TOKEN }}" \
-            | helm registry login ghcr.io --username "${{ github.actor }}" --password-stdin
+          helm registry login ghcr.io \
+            --username "$GITHUB_ACTOR" --password-stdin <<< "$GITHUB_TOKEN"
 
       - name: package the chart
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           helm package charts/therealm-website \
-            --version "${{ steps.version.outputs.version }}" \
+            --version "$VERSION" \
             --destination dist
 
       - name: push the chart
-        run: |
-          helm push \
-            "dist/therealm-website-${{ steps.version.outputs.version }}.tgz" \
-            "oci://${REGISTRY}"
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: helm push "dist/therealm-website-${VERSION}.tgz" "oci://${REGISTRY}"

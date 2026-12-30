@@ -1,0 +1,52 @@
+name: coverage
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  coverage:
+    name: coverage
+    runs-on: ubuntu-26.04
+    steps:
+      - name: check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: install the tools
+        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7  # v5.8.0
+        with:
+          cache: false
+          install_args: node task
+
+      - name: install the Node.js dependencies
+        run: npm ci
+
+      - name: measure the coverage
+        run: task coverage
+
+      - name: write the summary to the job summary
+        run: |
+          {
+            echo '## Test coverage'
+            echo '```text'
+            task --silent coverage:summary
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: upload the HTML report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: coverage-html
+          path: coverage
+          if-no-files-found: error

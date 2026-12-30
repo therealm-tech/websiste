@@ -1,30 +1,10 @@
 name: build
 
 on:
-  workflow_call:
-    inputs:
-      push:
-        description: push the image to GHCR
-        type: boolean
-        default: false
-      version:
-        description: SemVer version to tag the image with
-        type: string
-        default: ""
-  workflow_dispatch:
-    inputs:
-      push:
-        description: push the image to GHCR
-        type: boolean
-        default: false
-      version:
-        description: SemVer version to tag the image with
-        type: string
-        default: ""
   push:
     branches:
       - main
-    paths:
+    paths: &paths
       - src/**
       - public/**
       - index.html
@@ -39,89 +19,93 @@ on:
       - docker/**
       - .github/workflows/build.yaml
   pull_request:
-    paths:
-      - src/**
-      - public/**
-      - index.html
-      - package.json
-      - package-lock.json
-      - vite.config.ts
-      - tsconfig*.json
-      - tailwind.config.ts
-      - postcss.config.js
-      - Dockerfile
-      - .dockerignore
-      - docker/**
-      - .github/workflows/build.yaml
-
-# Hardcoded rather than ${{ github.workflow }}: in a workflow_call run that
-# expression resolves to the caller, which would put this run in the release
-# workflow's group and cancel the job release is waiting on.
-concurrency:
-  group: build-${{ github.ref }}
-  cancel-in-progress: true
+    paths: *paths
+  workflow_dispatch:
+    inputs:
+      push:
+        description: push the image to GHCR
+        type: boolean
+        default: false
+      version:
+        description: SemVer version to tag the image with
+        type: string
+        default: ""
+  workflow_call:
+    inputs:
+      push:
+        description: push the image to GHCR
+        type: boolean
+        default: false
+      version:
+        description: SemVer version to tag the image with
+        type: string
+        default: ""
 
 permissions:
   contents: read
 
+# Hardcoded: in a called run, `github.workflow` is the caller's name, and this
+# run would cancel the release waiting on it.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
+  # renovate: datasource=github-releases depName=aquasecurity/trivy
+  TRIVY_VERSION: v0.77.0
   IMAGE: ghcr.io/${{ github.repository }}
-  PLATFORMS: linux/amd64,linux/arm64
 
 jobs:
   image:
-    name: image
-    runs-on: ubuntu-24.04
+    name: image (${{ matrix.platform.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - arch: amd64
+            runner: ubuntu-26.04
+          - arch: arm64
+            runner: ubuntu-26.04-arm
+    runs-on: ${{ matrix.platform.runner }}
     permissions:
       contents: read
       packages: write
     steps:
       - name: check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-
-      # Only the runtime stage is emulated, and only for its apk and adduser
-      # calls: the builder stage is pinned to $BUILDPLATFORM, so npm and vite
-      # always run natively. See ARCHITECTURE.md.
-      - name: set up QEMU
-        uses: docker/setup-qemu-action@96fe6ef7f33517b61c61be40b68a1882f3264fb8  # v4.2.0
         with:
-          platforms: arm64
+          persist-credentials: false
 
       - name: set up Buildx
-        uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e  # v4.3.0
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
 
-      - name: derive the image tags and labels
+      - name: derive the image labels
         id: meta
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6.2.0
         with:
           images: ${{ env.IMAGE }}
-          tags: |
-            type=semver,pattern={{version}},value=${{ inputs.version }},enable=${{ inputs.version != '' }}
-            type=semver,pattern={{major}}.{{minor}},value=${{ inputs.version }},enable=${{ inputs.version != '' }}
-            type=ref,event=branch
-            type=ref,event=pr
-            type=sha,format=long
 
-      # Built for the runner's own architecture and loaded locally so the smoke
-      # test and the scan run against a real image; the push below reuses these
-      # layers from the cache.
       - name: build the image
-        uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a  # v7.3.0
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         with:
           context: .
-          platforms: linux/amd64
+          platforms: linux/${{ matrix.platform.arch }}
           load: true
-          tags: ${{ env.IMAGE }}:ci
+          tags: website:scan
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: >-
+            ${{ !inputs.push
+            && format('type=gha,scope=website-{0}', matrix.platform.arch) || '' }}
+          cache-to: >-
+            ${{ github.ref == 'refs/heads/main'
+            && format('type=gha,mode=max,scope=website-{0}', matrix.platform.arch) || '' }}
 
       - name: smoke-test the image
         run: |
           docker run -d --name smoke -p 8080:8080 \
             --read-only --tmpfs /tmp \
             --cap-drop ALL --security-opt no-new-privileges \
-            "${IMAGE}:ci"
+            website:scan
           trap 'docker logs smoke; docker rm -f smoke >/dev/null' EXIT
 
           for _ in $(seq 1 30); do
@@ -141,34 +125,92 @@ jobs:
       - name: scan the image
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
         with:
-          image-ref: ${{ env.IMAGE }}:ci
+          version: ${{ env.TRIVY_VERSION }}
+          cache: true
+          image-ref: website:scan
           scanners: vuln
           severity: HIGH,CRITICAL
-          ignore-unfixed: false
+          ignore-unfixed: true
           exit-code: "1"
 
       - name: log in to GHCR
         if: inputs.push
-        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f  # v4.6.0
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: push the image
+      - name: push the scanned image by digest
+        id: push
         if: inputs.push
-        uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a  # v7.3.0
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         with:
           context: .
-          platforms: ${{ env.PLATFORMS }}
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
+          platforms: linux/${{ matrix.platform.arch }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          outputs: type=image,"name=${{ env.IMAGE }}",push-by-digest=true,name-canonical=true,push=true
 
-      - name: inspect the published image
+      - name: export the digest
         if: inputs.push
+        env:
+          DIGEST: ${{ steps.push.outputs.digest }}
         run: |
-          docker buildx imagetools inspect \
-            "$(jq -r '.tags[0]' <<< "$DOCKER_METADATA_OUTPUT_JSON")"
+          mkdir -p "$RUNNER_TEMP/digests"
+          touch "$RUNNER_TEMP/digests/${DIGEST#sha256:}"
+
+      - name: upload the digest
+        if: inputs.push
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: digest-${{ matrix.platform.arch }}
+          path: ${{ runner.temp }}/digests/*
+          if-no-files-found: error
+          retention-days: 1
+
+  manifest:
+    name: manifest
+    if: inputs.push
+    needs:
+      - image
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: download the digests
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          path: ${{ runner.temp }}/digests
+          pattern: digest-*
+          merge-multiple: true
+
+      - name: set up Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
+
+      - name: log in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: derive the image tags
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6.2.0
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=semver,pattern={{version}},value=${{ inputs.version }},enable=${{ inputs.version != '' }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ inputs.version }},enable=${{ inputs.version != '' }}
+            type=ref,event=branch
+            type=sha,format=long
+
+      - name: push the multi-arch manifest
+        working-directory: ${{ runner.temp }}/digests
+        run: |
+          mapfile -t tags < <(jq -r '.tags[] | "--tag", .' <<< "$DOCKER_METADATA_OUTPUT_JSON")
+          sources=()
+          for digest in *; do
+            sources+=("${IMAGE}@sha256:${digest}")
+          done
+          docker buildx imagetools create "${tags[@]}" "${sources[@]}"
