@@ -42,6 +42,13 @@ const projects = [
     logo: "/images/ferriskey-logo.svg",
     website: "https://ferriskey.rs/",
     github: "https://github.com/ferriskey/ferriskey"
+  },
+  {
+    key: "pollen",
+    name: "pollen",
+    logo: "/images/pollen-logo.svg",
+    website: "https://groupbees.github.io/pollen/",
+    github: "https://github.com/groupbees/pollen"
   }
 ] as const;
 
@@ -136,7 +143,7 @@ const Community = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {projects.map((project) => (
               <div
                 key={project.key}

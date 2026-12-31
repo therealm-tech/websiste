@@ -13,7 +13,7 @@ describe('<Community />', () => {
       .getAllByRole('heading', { level: 4 })
       .map((heading) => heading.textContent);
 
-    expect(headings).toEqual(['oas2mcp', 'FerrisKey']);
+    expect(headings).toEqual(['oas2mcp', 'FerrisKey', 'pollen']);
   });
 
   it('points each project at its repository', () => {
@@ -25,7 +25,8 @@ describe('<Community />', () => {
 
     expect(repositories).toEqual([
       'https://github.com/therealm-tech/oas2mcp',
-      'https://github.com/ferriskey/ferriskey'
+      'https://github.com/ferriskey/ferriskey',
+      'https://github.com/groupbees/pollen'
     ]);
   });
 
@@ -36,7 +37,11 @@ describe('<Community />', () => {
       .getAllByRole('link', { name: 'Visit project' })
       .map((link) => link.getAttribute('href'));
 
-    expect(websites).toEqual(['https://oas2mcp.therealm.tech/', 'https://ferriskey.rs/']);
+    expect(websites).toEqual([
+      'https://oas2mcp.therealm.tech/',
+      'https://ferriskey.rs/',
+      'https://groupbees.github.io/pollen/'
+    ]);
   });
 
   it('shows each sponsored conference with its logo and its website', () => {
@@ -63,7 +68,8 @@ describe('<Community />', () => {
 
     expect([...region.querySelectorAll('img')].map((logo) => logo.getAttribute('src'))).toEqual([
       '/images/oas2mcp-logo.svg',
-      '/images/ferriskey-logo.svg'
+      '/images/ferriskey-logo.svg',
+      '/images/pollen-logo.svg'
     ]);
   });
 

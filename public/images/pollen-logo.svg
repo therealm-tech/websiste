@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="394" height="348" viewBox="34 0 394 348" role="img" aria-label="pollen">
+<defs>
+  <linearGradient id="pl-p" gradientUnits="userSpaceOnUse" x1="70" y1="330" x2="300" y2="60">
+    <stop offset="0" stop-color="#1EC8F5"/><stop offset=".5" stop-color="#2F6BF6"/><stop offset="1" stop-color="#3B2FD8"/>
+  </linearGradient>
+  <linearGradient id="pl-leaf" gradientUnits="userSpaceOnUse" x1="160" y1="250" x2="262" y2="110">
+    <stop offset="0" stop-color="#3D3BE6"/><stop offset="1" stop-color="#A452FA"/>
+  </linearGradient>
+</defs>
+<path d="M100 314V178A104 104 0 1 1 204 282" fill="none" stroke="url(#pl-p)" stroke-width="66" stroke-linecap="round"/>
+<path d="M156 250C156 172 196 124 260 116C260 192 226 246 156 250Z" fill="url(#pl-leaf)"/>
+<circle cx="350" cy="64" r="15" fill="#20C5F4"/>
+<circle cx="392" cy="96" r="14" fill="#4D63F6"/>
+<circle cx="410" cy="24" r="17" fill="#9A4CF8"/>
+<circle cx="362" cy="138" r="13" fill="#4B4FEF"/>
+</svg>
