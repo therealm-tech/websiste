@@ -1,7 +1,6 @@
 import {
   BookOpen,
   FolderGit2,
-  Github,
   Layers,
   LayoutGrid,
   Pin,
@@ -9,6 +8,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Github } from "@/components/BrandIcons";
 import { Button } from "@/components/ui/button";
 
 const rules = [
