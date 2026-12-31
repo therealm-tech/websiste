@@ -226,10 +226,9 @@ configuration for no change in what is actually enforced.
   community section's content; the image's runtime contract is asserted by a smoke test
   in CI. Nothing checks that a page *looks* right — a layout that collapses on
   a narrow viewport fails no test here.
-- **The busybox pin has no bot behind it.** It is annotated for Renovate,
-  which is not configured, so it needs deleting by hand once the upstream
-  image catches up — and it will break the build when Alpine drops that exact
-  version from the repository.
+- **The busybox pin can break the image build.** Alpine serves only the
+  current version of a package, so the build fails from the day that version
+  is replaced until the pin follows.
 - **The client bundle is a single ~480 kB chunk.** There is one real route, so
   there is nothing to split it along yet; the ceiling arrives when the site
   gains pages that do not share a dependency graph.

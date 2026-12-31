@@ -109,6 +109,7 @@ same pull request and say why.
 | `quality.yaml` | every push and PR, unfiltered | the pre-commit hooks and the test suite | `task lint` and `task test` |
 | `build.yaml` | PR and `main`, when app or image inputs change; `workflow_dispatch`; called by `release.yaml` | builds the image, smoke-tests it, scans it with Trivy, and pushes only when asked | `task image` |
 | `release.yaml` | a `v*` tag | calls `build.yaml` with `push: true`, then creates the GitHub release | — |
+| `renovate.yaml` | daily; `workflow_dispatch` | opens the dependency update pull requests | — |
 | `chart.yaml` | a `chart-*` tag; `workflow_dispatch` | packages the chart at the tag's version and pushes it to GHCR as an OCI artifact | `helm package charts/therealm-website --version <v>` |
 
 `quality` and `build` both block a merge. `release` and `chart` have no local
@@ -126,15 +127,15 @@ command in the README.
 smoke-tested and scanned, because that is the one the runner can execute
 natively.
 
-The pipeline needs no configured secrets. It authenticates to GHCR with the
-automatic `GITHUB_TOKEN`, which is why the push jobs request
-`packages: write`. Pull requests from forks cannot push and will skip that
-step.
+The workflows authenticate to GHCR with the automatic `GITHUB_TOKEN`, which is
+why the push jobs request `packages: write`. The one configured secret is
+`RENOVATE_TOKEN`: Renovate opens its pull requests with it, because one opened
+with `GITHUB_TOKEN` would trigger no workflow.
 
-Actions are pinned by commit SHA with the tag in a trailing comment.
-`.github/dependabot.yaml` bumps the actions, the npm dependencies and the
-Dockerfile base images weekly; the apk pin in the runtime stage has no bot
-behind it and is updated by hand.
+Renovate updates every pinned version, from [renovate.json](renovate.json).
+Read the release notes before merging one of its pull requests; none merges by
+itself. Run the `renovate` workflow by hand with `dryRun` and the `debug` log
+level to see what a configuration change would do.
 
 ## Submitting a change
 
