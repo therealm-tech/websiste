@@ -121,10 +121,6 @@ image's `/usr/share/nginx/html` leaves its default `50x.html` in the served
 tree. Owning the directory outright means the image serves exactly what was
 built and nothing else.
 
-**npm is the package manager.** `npm ci` fails loudly when `package-lock.json`
-and `package.json` disagree, which is the property that makes an image build
-reproducible, and the lockfile is reviewable in a diff.
-
 **The builder stage is pinned to `$BUILDPLATFORM`.** `dist/` is a pile of
 JavaScript, CSS and images — byte-identical whatever architecture produced it.
 Pinning the builder to the host architecture means npm and Vite always run
@@ -159,25 +155,6 @@ application release, or the reverse. The image tag defaults to `appVersion`,
 which means a chart release pins the application build it targets while
 remaining overridable at install time.
 
-**The version is written in two places, and one tool writes both.** The tag is
-what CI publishes from, but `package.json` and `Chart.yaml` carry the same
-number so the repository is not lying about what it is — an npm project whose
-version is permanently `0.0.0` misleads every tool that reads it.
-`scripts/release.sh` is the only supported way to cut a release precisely
-because it edits the file and creates the tag in one step, and the `release`
-and `chart` workflows refuse to publish when the two disagree. Hand-tagging is
-what the guard exists to catch.
-
-**Two Trivy checks are refused chart-wide, and one is configured rather than
-silenced.** `KSV-0011` wants a CPU limit, which buys throttling rather than
-protection on a compressible resource. `KSV-0110` wants `metadata.namespace`
-in the templates, which defeats `helm install --namespace`. Both sit in
-`.trivyignore` with their reasoning. `KSV-0125` — untrusted registry — is a
-real finding and is fixed instead: the check trusts only Azure, ECR and GCR by
-default, so `.trivy/data/` declares GHCR as this project's registry. Setting
-that list replaces the defaults rather than extending them, which is the
-intent: images come from GHCR and nowhere else.
-
 **The palette is the mark's own colour, darkened where text sits on it.** The
 brand mark is `#1AA5D8` — `hsl(196 79% 47%)` — and every token in the ramp
 carries that hue and saturation, so nothing on the page reads as a second
@@ -207,20 +184,16 @@ primary and text on it goes dark.
 ## Limitations
 
 - **The test suite covers logic, not appearance.** Vitest and Testing Library
-  assert the translation catalogues, the language and theme switches, and the
-  content of the deployment and community sections; the image's runtime contract is asserted by a smoke test
-  in CI. Nothing checks that a page *looks* right — a layout that collapses on
-  a narrow viewport fails no test here.
+  assert the translation catalogues, the language and theme switches, the
+  mobile menu and the content of the deployment and community sections; a smoke
+  test covers the image's runtime contract. Nothing checks that a page *looks*
+  right — a layout that collapses on a narrow viewport fails no test here.
 - **The busybox pin can break the image build.** Alpine serves only the
   current version of a package, so the build fails from the day that version
   is replaced until the pin follows.
-- **The client bundle is a single ~480 kB chunk.** There is one real route, so
-  there is nothing to split it along yet; the ceiling arrives when the site
-  gains pages that do not share a dependency graph.
-- **The chart has never been applied to a cluster.** It renders, validates
-  against the Kubernetes schemas and passes the KSV checks, and its pod spec is
-  asserted against the image's runtime contract — but nothing here has watched
-  a pod reach `Ready`. The first real install is still the first real test.
+- **The client bundle is a single chunk.** The site has one real route, so
+  there is nothing to split it along; every page added weighs on the first
+  load of all the others.
 - **The link preview is rendered by hand.** `public/images/og-card.png` comes
   from `scripts/og-card.html` through a `playwright screenshot` command
   written in that file's header. Nothing re-renders it, so editing the source
