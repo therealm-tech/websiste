@@ -105,7 +105,7 @@ site needs the SPA fallback, per-location cache headers and gzip, which nginx
 expresses in a dozen lines that any reviewer already reads fluently. Alpine
 also keeps a shell, so the container's health check uses the busybox `wget`
 that is already present instead of adding a binary purely to probe itself.
-The cost is a 69 MB image where `scratch` would be a few megabytes; the
+The cost is an image of tens of megabytes where `scratch` would be a few; the
 vulnerability surface, which is what the size rule is really about, is zero
 HIGH or CRITICAL findings.
 
@@ -142,10 +142,12 @@ changes and which points at those hashed bundles; caching it would leave a
 deploy invisible until browser caches expired. Getting this pair backwards is
 the classic way to ship an SPA that silently serves stale code.
 
-**The runtime stage upgrades openssl explicitly.** The pinned nginx base image
-ships a version of `libcrypto3`/`libssl3` that Trivy reports as HIGH, and
-Alpine already carries the fix, so the Dockerfile installs it rather than
-suppressing the finding.
+**The runtime stage starts from the `slim` nginx image and upgrades busybox
+explicitly.** The slim variant leaves out the XSLT, image-filter and GeoIP
+modules, none of which a static site uses, and with them libraries such as
+libxml2 whose vulnerabilities would otherwise be ours to patch. The pinned
+base ships a busybox that Trivy reports as HIGH, and Alpine carries the fix,
+so the Dockerfile installs it rather than suppressing the finding.
 
 **The chart's pod spec restates the image's contract rather than deriving
 it.** `containerPort`, `runAsUser` and the `/tmp` mount are values in
@@ -224,7 +226,7 @@ configuration for no change in what is actually enforced.
   community section's content; the image's runtime contract is asserted by a smoke test
   in CI. Nothing checks that a page *looks* right — a layout that collapses on
   a narrow viewport fails no test here.
-- **The openssl pin has no bot behind it.** It is annotated for Renovate,
+- **The busybox pin has no bot behind it.** It is annotated for Renovate,
   which is not configured, so it needs deleting by hand once the upstream
   image catches up — and it will break the build when Alpine drops that exact
   version from the repository.
