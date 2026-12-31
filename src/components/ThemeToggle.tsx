@@ -23,7 +23,11 @@ const ThemeToggle = () => {
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={t(isDark ? "header.themeLight" : "header.themeDark")}
     >
-      {mounted && isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+      {mounted && isDark ? (
+        <Sun className="h-5 w-5" />
+      ) : (
+        <Moon className="h-5 w-5" />
+      )}
     </Button>
   );
 };

@@ -103,7 +103,7 @@ These are the ones whose failure needs explaining:
 | `trivy-config-chart` | rendered-chart misconfiguration (`KSV-xxxx`) | fix at the source |
 | `zizmor` | workflow syntax and security | fix at the source |
 | `tsc` | type errors | fix the type; run it alone with `npm run typecheck` |
-| `eslint` | lint errors in `.ts` and `.tsx` files | `npx eslint --fix` handles most |
+| `biome` | format and lint of the code, JSON and CSS | stage what the hook rewrote, fix the rest at the source |
 
 `--no-verify` and `SKIP=` are not the fix. A red hook is a real finding; if a
 rule is genuinely wrong for this repository, change the configuration in the

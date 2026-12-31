@@ -1,7 +1,7 @@
-import { Button } from "@/components/ui/button";
-import { Linkedin, Github, Menu, X } from "lucide-react";
-import { useTranslation } from "react-i18next";
+import { Github, Linkedin, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Button } from "@/components/ui/button";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeToggle from "./ThemeToggle";
 
@@ -10,12 +10,16 @@ const navItems = [
   { href: "#deployment", key: "header.deployment" },
   { href: "#values", key: "header.values" },
   { href: "#human-interaction", key: "header.humanInteraction" },
-  { href: "#community", key: "header.community" }
+  { href: "#community", key: "header.community" },
 ];
 
 const socialLinks = [
-  { href: "https://www.linkedin.com/company/therealm-tech", label: "LinkedIn", icon: Linkedin },
-  { href: "https://github.com/therealm-tech", label: "GitHub", icon: Github }
+  {
+    href: "https://www.linkedin.com/company/therealm-tech",
+    label: "LinkedIn",
+    icon: Linkedin,
+  },
+  { href: "https://github.com/therealm-tech", label: "GitHub", icon: Github },
 ];
 
 const Header = () => {
@@ -27,12 +31,16 @@ const Header = () => {
       className={`fixed top-0 left-0 right-0 z-50 border-b border-border backdrop-blur-sm ${
         // The open panel sits over page content, and a translucent one lets the
         // hero text read straight through the menu.
-        isMobileMenuOpen ? 'bg-background' : 'bg-background/95'
+        isMobileMenuOpen ? "bg-background" : "bg-background/95"
       }`}
     >
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
-          <a href="#top" className="flex items-center space-x-3" aria-label="THEREALM">
+          <a
+            href="#top"
+            className="flex items-center space-x-3"
+            aria-label="THEREALM"
+          >
             <img src="/images/therealm-mark.svg" alt="" className="h-8 w-8" />
             <span className="text-xl font-bold gradient-text">THEREALM</span>
           </a>
@@ -71,11 +79,9 @@ const Header = () => {
                 <LanguageSwitcher />
               </div>
 
-              <a href="#contact" className="shrink-0">
-                <Button variant="cta" size="sm">
-                  {t('header.contactUs')}
-                </Button>
-              </a>
+              <Button asChild variant="cta" size="sm" className="shrink-0">
+                <a href="#contact">{t("header.contactUs")}</a>
+              </Button>
             </div>
           </nav>
 
@@ -87,15 +93,22 @@ const Header = () => {
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu"
-            aria-label={t('header.menu')}
+            aria-label={t("header.menu")}
           >
-            {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {isMobileMenuOpen ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <Menu className="h-6 w-6" />
+            )}
           </Button>
         </div>
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <nav id="mobile-menu" className="xl:hidden mt-4 pt-4 border-t border-border">
+          <nav
+            id="mobile-menu"
+            className="xl:hidden mt-4 pt-4 border-t border-border"
+          >
             <div className="flex flex-col space-y-4">
               {navItems.map((item) => (
                 <a
@@ -126,11 +139,15 @@ const Header = () => {
                 <LanguageSwitcher />
               </div>
 
-              <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>
-                <Button variant="cta" size="sm" className="w-full">
-                  {t('header.contactUs')}
-                </Button>
-              </a>
+              <Button
+                asChild
+                variant="cta"
+                size="sm"
+                className="w-full"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <a href="#contact">{t("header.contactUs")}</a>
+              </Button>
             </div>
           </nav>
         )}

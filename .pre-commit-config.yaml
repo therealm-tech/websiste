@@ -121,8 +121,8 @@ repos:
         pass_filenames: false
         files: (\.(ts|tsx)|^tsconfig(\..*)?\.json|^package-lock\.json)$
 
-      - id: eslint
-        name: eslint
-        entry: npx eslint
+      - id: biome
+        name: biome
+        entry: npx biome check --write --error-on-warnings --no-errors-on-unmatched
         language: system
-        files: \.(ts|tsx)$
+        files: \.(ts|tsx|js|json|css)$

@@ -1,14 +1,28 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Mic, Calendar, Award, MapPin, Github, Code, ExternalLink } from "lucide-react";
+import {
+  Award,
+  Calendar,
+  Code,
+  ExternalLink,
+  Github,
+  MapPin,
+  Mic,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 const activityIcons = [Mic, Award, Calendar, MapPin] as const;
 const activityKeys = [
   "educationalSpeaking",
   "conferenceSponsorship",
   "meetupOrganization",
-  "localEcosystem"
+  "localEcosystem",
 ] as const;
 
 const conferences = [
@@ -16,14 +30,14 @@ const conferences = [
     key: "sunnytech",
     name: "SunnyTech",
     logo: "/images/sunnytech-logo.svg",
-    website: "https://sunny-tech.io/"
+    website: "https://sunny-tech.io/",
   },
   {
     key: "polycloud",
     name: "Polycloud",
     logo: "/images/polycloud-logo.svg",
-    website: "https://polycloud.fr/"
-  }
+    website: "https://polycloud.fr/",
+  },
 ] as const;
 
 // `logo` is each project's own mark, under public/images. A project without
@@ -34,22 +48,22 @@ const projects = [
     name: "oas2mcp",
     logo: "/images/oas2mcp-logo.svg",
     website: "https://oas2mcp.therealm.tech/",
-    github: "https://github.com/therealm-tech/oas2mcp"
+    github: "https://github.com/therealm-tech/oas2mcp",
   },
   {
     key: "ferriskey",
     name: "FerrisKey",
     logo: "/images/ferriskey-logo.svg",
     website: "https://ferriskey.rs/",
-    github: "https://github.com/ferriskey/ferriskey"
+    github: "https://github.com/ferriskey/ferriskey",
   },
   {
     key: "pollen",
     name: "pollen",
     logo: "/images/pollen-logo.svg",
     website: "https://groupbees.github.io/pollen/",
-    github: "https://github.com/groupbees/pollen"
-  }
+    github: "https://github.com/groupbees/pollen",
+  },
 ] as const;
 
 const ProjectLogo = ({ project }: { project: (typeof projects)[number] }) => {
@@ -61,7 +75,9 @@ const ProjectLogo = ({ project }: { project: (typeof projects)[number] }) => {
     );
   }
 
-  return <img src={project.logo} alt="" className="max-h-20 w-auto max-w-[8rem]" />;
+  return (
+    <img src={project.logo} alt="" className="max-h-20 w-auto max-w-[8rem]" />
+  );
 };
 
 const Community = () => {
@@ -72,10 +88,10 @@ const Community = () => {
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            {t('community.title')}
+            {t("community.title")}
           </h2>
           <p className="text-xl text-foreground/80 max-w-3xl mx-auto">
-            {t('community.description')}
+            {t("community.description")}
           </p>
         </div>
 
@@ -89,7 +105,9 @@ const Community = () => {
                     <div className="p-3 rounded-lg bg-accent/10 shrink-0">
                       <Icon className="h-6 w-6 text-accent" />
                     </div>
-                    <CardTitle className="text-xl">{t(`community.activities.${key}.title`)}</CardTitle>
+                    <CardTitle className="text-xl">
+                      {t(`community.activities.${key}.title`)}
+                    </CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
@@ -102,11 +120,16 @@ const Community = () => {
           })}
         </div>
 
-        <section aria-labelledby="conferences-title" className="bg-card rounded-2xl p-8 elegant-shadow">
+        <section
+          aria-labelledby="conferences-title"
+          className="bg-card rounded-2xl p-8 elegant-shadow"
+        >
           <div className="text-center mb-8">
-            <h3 id="conferences-title" className="text-2xl font-bold mb-4">{t('community.partnerships.title')}</h3>
+            <h3 id="conferences-title" className="text-2xl font-bold mb-4">
+              {t("community.partnerships.title")}
+            </h3>
             <p className="text-foreground/80">
-              {t('community.partnerships.description')}
+              {t("community.partnerships.description")}
             </p>
           </div>
 
@@ -120,7 +143,9 @@ const Community = () => {
                 <div className="mb-6 rounded-lg bg-white p-4">
                   <img src={logo} alt="" className="h-24 w-auto" />
                 </div>
-                <h4 className="text-2xl font-semibold mb-4 text-primary">{name}</h4>
+                <h4 className="text-2xl font-semibold mb-4 text-primary">
+                  {name}
+                </h4>
                 <p className="text-foreground/80 mb-6">
                   {t(`community.partnerships.${key}.description`)}
                 </p>
@@ -135,11 +160,16 @@ const Community = () => {
           </div>
         </section>
 
-        <section aria-labelledby="open-source-title" className="bg-card rounded-2xl p-8 elegant-shadow mt-12">
+        <section
+          aria-labelledby="open-source-title"
+          className="bg-card rounded-2xl p-8 elegant-shadow mt-12"
+        >
           <div className="text-center mb-8">
-            <h3 id="open-source-title" className="text-2xl font-bold mb-4">{t('community.opensource.title')}</h3>
+            <h3 id="open-source-title" className="text-2xl font-bold mb-4">
+              {t("community.opensource.title")}
+            </h3>
             <p className="text-foreground/80">
-              {t('community.opensource.description')}
+              {t("community.opensource.description")}
             </p>
           </div>
 
@@ -153,7 +183,9 @@ const Community = () => {
                   <ProjectLogo project={project} />
                 </div>
 
-                <h4 className="text-2xl font-semibold mb-4 text-primary">{project.name}</h4>
+                <h4 className="text-2xl font-semibold mb-4 text-primary">
+                  {project.name}
+                </h4>
                 <p className="text-foreground/80 mb-6 flex-grow">
                   {t(`community.opensource.${project.key}.description`)}
                 </p>
@@ -161,16 +193,24 @@ const Community = () => {
                 <div className="flex flex-wrap items-center justify-center gap-3 mt-auto">
                   {"website" in project && (
                     <Button variant="outline" size="sm" asChild>
-                      <a href={project.website} target="_blank" rel="noopener noreferrer">
+                      <a
+                        href={project.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         <ExternalLink className="mr-2 h-4 w-4" />
-                        {t('community.opensource.visitProject')}
+                        {t("community.opensource.visitProject")}
                       </a>
                     </Button>
                   )}
                   <Button variant="outline" size="sm" asChild>
-                    <a href={project.github} target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       <Github className="mr-2 h-4 w-4" />
-                      {t('community.opensource.viewGithub')}
+                      {t("community.opensource.viewGithub")}
                     </a>
                   </Button>
                 </div>

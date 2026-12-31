@@ -36,7 +36,9 @@
       "description": "Runner images in a workflow's matrix, which the github-actions manager does not read, e.g. `runner: ubuntu-26.04-arm` in build.yaml",
       "customType": "regex",
       "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
-      "matchStrings": ["runner: (?<depName>ubuntu)-(?<currentValue>\\d+\\.\\d+)"],
+      "matchStrings": [
+        "runner: (?<depName>ubuntu)-(?<currentValue>\\d+\\.\\d+)"
+      ],
       "datasourceTemplate": "github-runners",
       "versioningTemplate": "docker"
     }

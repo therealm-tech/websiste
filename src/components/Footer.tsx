@@ -1,4 +1,4 @@
-import { Linkedin, Github } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 const communityLinks = [
@@ -7,8 +7,11 @@ const communityLinks = [
   { label: "oas2mcp", href: "https://github.com/therealm-tech/oas2mcp" },
   { label: "FerrisKey", href: "https://ferriskey.rs/" },
   { label: "pollen", href: "https://groupbees.github.io/pollen/" },
-  { label: "Layout Spec", href: "https://github.com/therealm-tech/layout-spec" },
-  { label: "trlctl", href: "https://trlctl.therealm.tech" }
+  {
+    label: "Layout Spec",
+    href: "https://github.com/therealm-tech/layout-spec",
+  },
+  { label: "trlctl", href: "https://trlctl.therealm.tech" },
 ];
 
 const Footer = () => {
@@ -25,27 +28,53 @@ const Footer = () => {
               <span className="text-xl font-bold gradient-text">THEREALM</span>
             </div>
             <p className="text-foreground/80 mb-4 max-w-md">
-              {t('footer.tagline')}
+              {t("footer.tagline")}
             </p>
-            <p className="text-sm text-foreground/60">
-              {t('footer.location')}
-            </p>
+            <p className="text-sm text-foreground/60">{t("footer.location")}</p>
           </div>
 
           {/* Services */}
           <div>
-            <h2 className="font-semibold mb-4">{t('footer.services')}</h2>
+            <h2 className="font-semibold mb-4">{t("footer.services")}</h2>
             <ul className="space-y-2 text-sm text-foreground/80">
-              <li><a href="#services" className="hover:text-primary transition-colors">{t('footer.servicesList.infrastructure')}</a></li>
-              <li><a href="#services" className="hover:text-primary transition-colors">{t('footer.servicesList.cicdOptimization')}</a></li>
-              <li><a href="#services" className="hover:text-primary transition-colors">{t('footer.servicesList.observability')}</a></li>
-              <li><a href="#services" className="hover:text-primary transition-colors">{t('footer.servicesList.costOptimization')}</a></li>
+              <li>
+                <a
+                  href="#services"
+                  className="hover:text-primary transition-colors"
+                >
+                  {t("footer.servicesList.infrastructure")}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#services"
+                  className="hover:text-primary transition-colors"
+                >
+                  {t("footer.servicesList.cicdOptimization")}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#services"
+                  className="hover:text-primary transition-colors"
+                >
+                  {t("footer.servicesList.observability")}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#services"
+                  className="hover:text-primary transition-colors"
+                >
+                  {t("footer.servicesList.costOptimization")}
+                </a>
+              </li>
             </ul>
           </div>
 
           {/* Community */}
           <div>
-            <h2 className="font-semibold mb-4">{t('footer.community')}</h2>
+            <h2 className="font-semibold mb-4">{t("footer.community")}</h2>
             <ul className="space-y-2 text-sm text-foreground/80">
               {communityLinks.map((link) => (
                 <li key={link.href}>
@@ -65,7 +94,8 @@ const Footer = () => {
 
         <div className="border-t border-border mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-sm text-foreground/60">
-            © {new Date().getFullYear()} THEREALM. {t('footer.allRightsReserved')}
+            © {new Date().getFullYear()} THEREALM.{" "}
+            {t("footer.allRightsReserved")}
           </p>
           <div className="flex items-center space-x-4 mt-4 md:mt-0">
             <a
