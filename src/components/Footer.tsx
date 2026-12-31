@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 const communityLinks = [
   { label: "SunnyTech", href: "https://sunny-tech.io/" },
+  { label: "Polycloud", href: "https://polycloud.fr/" },
   { label: "oas2mcp", href: "https://github.com/therealm-tech/oas2mcp" },
   { label: "FerrisKey", href: "https://ferriskey.rs/" },
   { label: "Layout Spec", href: "https://github.com/therealm-tech/layout-spec" },

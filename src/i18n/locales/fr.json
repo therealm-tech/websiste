@@ -158,6 +158,10 @@
       "sunnytech": {
         "description": "Nous sommes sponsor de SunnyTech, la grande conférence tech de Montpellier, tournée vers l'innovation et des pratiques d'ingénierie durables.",
         "visitWebsite": "Voir SunnyTech"
+      },
+      "polycloud": {
+        "description": "Nous sommes sponsor de Polycloud, la conférence gratuite sur le cloud et le DevOps, organisée par les étudiants de Polytech Montpellier.",
+        "visitWebsite": "Voir Polycloud"
       }
     },
     "opensource": {

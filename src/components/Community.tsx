@@ -11,6 +11,21 @@ const activityKeys = [
   "localEcosystem"
 ] as const;
 
+const conferences = [
+  {
+    key: "sunnytech",
+    name: "SunnyTech",
+    logo: "/images/sunnytech-logo.svg",
+    website: "https://sunny-tech.io/"
+  },
+  {
+    key: "polycloud",
+    name: "Polycloud",
+    logo: "/images/polycloud-logo.svg",
+    website: "https://polycloud.fr/"
+  }
+] as const;
+
 // `logo` is each project's own mark, under public/images. A project without
 // one falls back to the generic icon rather than to a blank square.
 const projects = [
@@ -18,6 +33,7 @@ const projects = [
     key: "oas2mcp",
     name: "oas2mcp",
     logo: "/images/oas2mcp-logo.svg",
+    website: "https://oas2mcp.therealm.tech/",
     github: "https://github.com/therealm-tech/oas2mcp"
   },
   {
@@ -87,17 +103,28 @@ const Community = () => {
             </p>
           </div>
 
-          <div className="max-w-2xl mx-auto text-center p-6 rounded-lg bg-primary/5 border border-primary/10">
-            <h4 className="text-xl font-semibold mb-2 text-primary">SunnyTech</h4>
-            <p className="text-foreground/80 mb-4">
-              {t('community.partnerships.sunnytech.description')}
-            </p>
-            <Button variant="outline" size="sm" asChild>
-              <a href="https://sunny-tech.io/" target="_blank" rel="noopener noreferrer">
-                <ExternalLink className="mr-2 h-4 w-4" />
-                {t('community.partnerships.sunnytech.visitWebsite')}
-              </a>
-            </Button>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {conferences.map(({ key, name, logo, website }) => (
+              <div
+                key={key}
+                className="flex flex-col items-center text-center p-4 md:p-8 rounded-lg bg-primary/5 border border-primary/10"
+              >
+                {/* The logos keep their own colours, unreadable on the dark theme without a white plate. */}
+                <div className="mb-6 rounded-lg bg-white p-4">
+                  <img src={logo} alt="" className="h-24 w-auto" />
+                </div>
+                <h4 className="text-2xl font-semibold mb-4 text-primary">{name}</h4>
+                <p className="text-foreground/80 mb-6">
+                  {t(`community.partnerships.${key}.description`)}
+                </p>
+                <Button variant="outline" size="sm" className="mt-auto" asChild>
+                  <a href={website} target="_blank" rel="noopener noreferrer">
+                    <ExternalLink className="mr-2 h-4 w-4" />
+                    {t(`community.partnerships.${key}.visitWebsite`)}
+                  </a>
+                </Button>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -113,7 +140,7 @@ const Community = () => {
             {projects.map((project) => (
               <div
                 key={project.key}
-                className="flex flex-col h-full text-center p-8 rounded-lg bg-gradient-to-br from-primary/5 to-accent/5 border border-primary/10"
+                className="flex flex-col h-full text-center p-4 md:p-8 rounded-lg bg-gradient-to-br from-primary/5 to-accent/5 border border-primary/10"
               >
                 <div className="flex h-20 items-center justify-center mb-6">
                   <ProjectLogo project={project} />
