@@ -119,6 +119,7 @@ same pull request and say why.
 | [`build.yaml`](.github/workflows/build.yaml) | build, smoke test and scan of the image on amd64 and arm64 | `task image` |
 | [`release.yaml`](.github/workflows/release.yaml) | publishes the image and the release notes from a `v*` tag | — |
 | [`chart.yaml`](.github/workflows/chart.yaml) | publishes the chart from a `chart-*` tag | `helm package charts/therealm-website` |
+| [`scorecard.yaml`](.github/workflows/scorecard.yaml) | grades the supply-chain practices with OpenSSF Scorecard | — |
 | [`renovate.yaml`](.github/workflows/renovate.yaml) | opens the dependency update pull requests | — |
 
 The jobs of `quality` and `security` are the ones a merge needs. `security` can
@@ -126,6 +127,10 @@ turn red with no change of yours, when a new CVE is published against a
 dependency. `coverage` is a report: its summary is on the run's page and its
 HTML version among the artifacts. `build` runs only when an input of the image
 changes, so it is never required, but a red one is a broken image.
+
+The scans of `security`, `build` and `scorecard` report to the repository's Security
+tab, next to CodeQL, which GitHub runs without a workflow file. A finding is
+fixed at the source, never dismissed there.
 
 The smoke test of `build` starts the image with a read-only root filesystem and
 no capabilities, then checks the runtime contract documented in the

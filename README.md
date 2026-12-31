@@ -1,5 +1,7 @@
 # websiste
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/therealm-tech/websiste/badge)](https://scorecard.dev/viewer/?uri=github.com/therealm-tech/websiste)
+
 The THEREALM marketing site: a static single-page app served by nginx and
 packaged as a container image for Kubernetes.
 

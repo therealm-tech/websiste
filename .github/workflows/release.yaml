@@ -48,6 +48,7 @@ jobs:
     permissions:
       contents: read
       packages: write
+      security-events: write
     uses: $/.github/workflows/build.yaml
     with:
       push: true
