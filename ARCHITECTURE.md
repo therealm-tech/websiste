@@ -187,10 +187,6 @@ theme puts text on `27%` and `35%` and keeps the mark's own value for surfaces
 that carry none. The dark theme inverts the relationship — `47%` becomes the
 primary and text on it goes dark.
 
-**eslint stays; Biome is not adopted.** The project has a working flat eslint
-config and no accumulated lint debt. Replacing the linter would churn
-configuration for no change in what is actually enforced.
-
 ## Invariants and constraints
 
 - **Every writable nginx path is redirected to `/tmp`** — the pid file and all

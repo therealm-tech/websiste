@@ -1,12 +1,12 @@
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import Services from "@/components/Services";
-import Deployment from "@/components/Deployment";
-import Values from "@/components/Values";
-import HumanInteraction from "@/components/HumanInteraction";
 import Community from "@/components/Community";
 import Contact from "@/components/Contact";
+import Deployment from "@/components/Deployment";
 import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import Hero from "@/components/Hero";
+import HumanInteraction from "@/components/HumanInteraction";
+import Services from "@/components/Services";
+import Values from "@/components/Values";
 
 const Index = () => {
   return (

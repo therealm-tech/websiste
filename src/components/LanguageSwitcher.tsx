@@ -1,16 +1,18 @@
 import { Button } from "@/components/ui/button";
-import { useLanguage } from "@/contexts/LanguageContext";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const LanguageSwitcher = () => {
   const { currentLanguage, changeLanguage, availableLanguages } = useLanguage();
 
-  const currentLang = availableLanguages.find(lang => lang.code === currentLanguage);
+  const currentLang = availableLanguages.find(
+    (lang) => lang.code === currentLanguage,
+  );
 
   return (
     <DropdownMenu>
@@ -22,10 +24,15 @@ const LanguageSwitcher = () => {
           aria-label={currentLang?.name}
         >
           <span aria-hidden="true">{currentLang?.flag}</span>
-          <span className="hidden truncate text-left sm:block">{currentLang?.name}</span>
+          <span className="hidden truncate text-left sm:block">
+            {currentLang?.name}
+          </span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="z-[100] bg-popover border shadow-lg">
+      <DropdownMenuContent
+        align="end"
+        className="z-[100] bg-popover border shadow-lg"
+      >
         {availableLanguages.map((language) => (
           <DropdownMenuItem
             key={language.code}

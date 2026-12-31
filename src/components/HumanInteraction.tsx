@@ -1,32 +1,48 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Heart, Users, MessageCircle, Coffee, Handshake, Brain } from "lucide-react";
+import {
+  Brain,
+  Coffee,
+  Handshake,
+  Heart,
+  MessageCircle,
+  Users,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 const principles = [
   { key: "empathy", icon: Heart },
   { key: "communication", icon: MessageCircle },
   { key: "collaboration", icon: Handshake },
-  { key: "creativity", icon: Brain }
+  { key: "creativity", icon: Brain },
 ] as const;
 
 const approach = [
   { key: "humansWithAi", icon: Coffee },
   { key: "teamWork", icon: Users },
-  { key: "empathyFirst", icon: Heart }
+  { key: "empathyFirst", icon: Heart },
 ] as const;
 
 const HumanInteraction = () => {
   const { t } = useTranslation();
 
   return (
-    <section id="human-interaction" className="py-20 bg-gradient-section section-separator">
+    <section
+      id="human-interaction"
+      className="py-20 bg-gradient-section section-separator"
+    >
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            {t('humanInteraction.title')}
+            {t("humanInteraction.title")}
           </h2>
           <p className="text-xl text-foreground/80 max-w-4xl mx-auto mb-8">
-            {t('humanInteraction.description')}
+            {t("humanInteraction.description")}
           </p>
           <div className="bg-primary/5 border border-primary/10 rounded-2xl p-8 max-w-5xl mx-auto">
             <div className="flex items-center justify-center mb-6">
@@ -35,10 +51,10 @@ const HumanInteraction = () => {
               </div>
             </div>
             <h3 className="text-2xl font-bold text-primary mb-4">
-              {t('humanInteraction.aiEra.title')}
+              {t("humanInteraction.aiEra.title")}
             </h3>
             <p className="text-lg text-foreground/90">
-              {t('humanInteraction.aiEra.description')}
+              {t("humanInteraction.aiEra.description")}
             </p>
           </div>
         </div>
@@ -51,7 +67,9 @@ const HumanInteraction = () => {
                   <div className="p-3 rounded-lg bg-primary/10 shrink-0">
                     <Icon className="h-6 w-6 text-primary" />
                   </div>
-                  <CardTitle className="text-xl">{t(`humanInteraction.principles.${key}.title`)}</CardTitle>
+                  <CardTitle className="text-xl">
+                    {t(`humanInteraction.principles.${key}.title`)}
+                  </CardTitle>
                 </div>
               </CardHeader>
               <CardContent>
@@ -66,9 +84,11 @@ const HumanInteraction = () => {
         {/* Human-Centred Tech Approach */}
         <div className="bg-card rounded-2xl p-8 elegant-shadow">
           <div className="text-center mb-8">
-            <h3 className="text-2xl font-bold mb-4">{t('humanInteraction.approach.title')}</h3>
+            <h3 className="text-2xl font-bold mb-4">
+              {t("humanInteraction.approach.title")}
+            </h3>
             <p className="text-foreground/80 max-w-3xl mx-auto">
-              {t('humanInteraction.approach.description')}
+              {t("humanInteraction.approach.description")}
             </p>
           </div>
 

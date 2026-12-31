@@ -1,6 +1,6 @@
-import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
-import { afterEach } from 'vitest';
+import "@testing-library/jest-dom/vitest";
+import { cleanup } from "@testing-library/react";
+import { afterEach } from "vitest";
 
 // Node ≥ 22 ships its own experimental `localStorage` global, inert unless the
 // process was started with `--localstorage-file`. It wins over the one jsdom
@@ -8,7 +8,7 @@ import { afterEach } from 'vitest';
 // `sessionStorage` works — the app's language persistence would silently take
 // its "storage unavailable" branch in every test. jsdom's own implementation
 // is unreachable from here, so the environment gets a plain in-memory one.
-if (typeof window.localStorage === 'undefined') {
+if (typeof window.localStorage === "undefined") {
   const entries = new Map<string, string>();
 
   const storage: Storage = {
@@ -25,16 +25,19 @@ if (typeof window.localStorage === 'undefined') {
     },
     clear: () => {
       entries.clear();
-    }
+    },
   };
 
-  Object.defineProperty(window, 'localStorage', { value: storage, configurable: true });
+  Object.defineProperty(window, "localStorage", {
+    value: storage,
+    configurable: true,
+  });
 }
 
 // jsdom implements no media queries at all, and next-themes asks it for the
 // system colour scheme on mount.
-if (typeof window.matchMedia === 'undefined') {
-  Object.defineProperty(window, 'matchMedia', {
+if (typeof window.matchMedia === "undefined") {
+  Object.defineProperty(window, "matchMedia", {
     configurable: true,
     value: (query: string): MediaQueryList => ({
       matches: false,
@@ -44,8 +47,8 @@ if (typeof window.matchMedia === 'undefined') {
       removeListener: () => undefined,
       addEventListener: () => undefined,
       removeEventListener: () => undefined,
-      dispatchEvent: () => false
-    })
+      dispatchEvent: () => false,
+    }),
   });
 }
 
