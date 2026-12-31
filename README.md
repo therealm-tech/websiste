@@ -122,6 +122,23 @@ helm install therealm-website oci://ghcr.io/therealm-tech/charts/therealm-websit
   --set 'ingress.hosts[0].paths[0].pathType=Prefix'
 ```
 
+The image and the chart carry a provenance attestation, which proves this
+repository's CI built them. With the [GitHub CLI](https://cli.github.com),
+check the image, by the version you deploy:
+
+```sh
+gh attestation verify oci://ghcr.io/therealm-tech/websiste:<version> --repo therealm-tech/websiste
+```
+
+and the chart:
+
+```sh
+gh attestation verify oci://ghcr.io/therealm-tech/charts/therealm-website:<version> --repo therealm-tech/websiste
+```
+
+Each release page also has the image's SBOM, in CycloneDX, and its attestation
+as a Sigstore bundle.
+
 Every value is documented in the chart's own
 [README](charts/therealm-website/README.md).
 
