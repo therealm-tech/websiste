@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: "3"
+
+set:
+  - errexit
+  - nounset
+  - pipefail
+
+tasks:
+  default:
+    cmds:
+      - task --list
+    silent: true
+
+  setup:
+    desc: Install the project dependencies and the git hooks
+    cmds:
+      - npm install --no-audit --no-fund
+      - pre-commit install
+
+  run:
+    desc: Serve the site locally with hot reload
+    cmds:
+      - npm run dev -- {{.CLI_ARGS}}
+
+  build:
+    desc: Build the site into dist/
+    cmds:
+      - npm run build
+
+  image:
+    desc: Build the container image
+    cmds:
+      - docker build --tag therealm-website:local .
+
+  lint:
+    desc: Run every pre-commit hook on the whole repository
+    cmds:
+      - pre-commit run --all-files {{.CLI_ARGS}}
+
+  test:
+    desc: Run the test suite
+    cmds:
+      - npm test -- {{.CLI_ARGS}}

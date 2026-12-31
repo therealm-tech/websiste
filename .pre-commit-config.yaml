@@ -1,10 +1,16 @@
+default_install_hook_types:
+  - pre-commit
+  - commit-msg
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v6.0.0
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
       - id: check-yaml
+        args:
+          - --allow-multiple-documents
         # A Helm template is Go templating, not YAML, until it is rendered.
         # `helm lint` covers these instead.
         exclude: ^charts/[^/]+/templates/
@@ -12,12 +18,14 @@ repos:
         # tsconfig.*.json are JSONC by design — TypeScript allows comments
         # there, and check-json has no JSONC mode.
         exclude: ^tsconfig(\..*)?\.json$
+      - id: check-toml
       - id: check-added-large-files
+        exclude: ^package-lock\.json$
       - id: check-merge-conflict
       - id: detect-private-key
 
   - repo: https://github.com/adrienverge/yamllint
-    rev: v1.38.0
+    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530  # frozen: v1.38.0
     hooks:
       - id: yamllint
         # Warning-level rules are printed and then ignored without this.
@@ -25,20 +33,42 @@ repos:
           - --strict
         exclude: ^charts/[^/]+/templates/
 
-  - repo: https://github.com/hadolint/hadolint
-    rev: v2.15.1
+  - repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: 5cd68003238a7d47422b94d96a5fa492667cc92c  # frozen: 0.40.0
     hooks:
-      - id: hadolint
+      - id: check-taskfile
 
   - repo: https://github.com/rhysd/actionlint
-    rev: v1.7.12
+    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca  # frozen: v1.7.12
     hooks:
       # The `actionlint` id is language: golang; `actionlint-docker` is not.
       - id: actionlint
 
   - repo: local
     hooks:
-      # koalaman/shellcheck-precommit ships a docker_image hook only.
+      - id: no-co-authors
+        name: no co-authors in commit message
+        entry: '^\s*co-authored-by:|\bgenerated with\b'
+        language: pygrep
+        args:
+          - --ignore-case
+        stages:
+          - commit-msg
+
+      - id: mise-fmt
+        name: mise fmt
+        entry: mise fmt
+        language: system
+        files: ^mise\.toml$
+        pass_filenames: false
+
+      - id: hadolint
+        name: hadolint
+        entry: hadolint
+        language: system
+        types:
+          - dockerfile
+
       - id: shellcheck
         name: shellcheck
         entry: shellcheck
@@ -76,23 +106,14 @@ repos:
         files: ^(charts/|\.trivy/|\.trivyignore)
 
       - id: tsc
-        name: tsc --noEmit
-        entry: npx tsc --noEmit
+        name: tsc
+        entry: npm run typecheck
         language: system
         pass_filenames: false
-        files: \.(ts|tsx)$
+        files: (\.(ts|tsx)|^tsconfig(\..*)?\.json|^package-lock\.json)$
 
       - id: eslint
         name: eslint
         entry: npx eslint
         language: system
         files: \.(ts|tsx)$
-
-      # The suite is a second of jsdom; running all of it is simpler than
-      # working out which tests a given file could have broken.
-      - id: vitest
-        name: vitest
-        entry: npx vitest run
-        language: system
-        pass_filenames: false
-        files: \.(ts|tsx|json)$
