@@ -4,26 +4,20 @@ import '@/i18n/config';
 import Deployment from './Deployment';
 
 describe('<Deployment />', () => {
-  it('presents the practices before the tools that back them', () => {
+  it('explains the layout before the projects that apply it', () => {
     render(<Deployment />);
 
     const headings = screen
       .getAllByRole('heading', { level: 3 })
       .map((heading) => heading.textContent);
 
-    expect(headings).toEqual([
-      'Separate What, How and Where',
-      'Pin Versions per Cluster',
-      'Check Before the Merge',
-      'See What Really Changes',
-      'Practices Backed by Open Source Tools'
-    ]);
+    expect(headings).toEqual(['What?', 'How?', 'Where?', 'Two Open Source Projects to Apply It']);
   });
 
   it('points each tool at its documentation and its repository', () => {
     render(<Deployment />);
 
-    const tools = within(screen.getByRole('region', { name: /Open Source Tools/ }));
+    const tools = within(screen.getByRole('region', { name: /Open Source Projects/ }));
     const links = tools.getAllByRole('link').map((link) => link.getAttribute('href'));
 
     expect(links).toEqual([

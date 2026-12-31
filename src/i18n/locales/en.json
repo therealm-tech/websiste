@@ -37,55 +37,68 @@
     "infrastructureManagement": {
       "title": "Infrastructure Management",
       "description": "End-to-end infrastructure that stays resilient, secure and ready to scale with you.",
-      "features": ["Cloud & On-Premise", "High Availability", "Security Hardening", "Performance Monitoring"]
+      "features": [
+        "Cloud & On-Premise",
+        "High Availability",
+        "Security Hardening",
+        "Performance Monitoring"
+      ]
     },
     "cicdOptimization": {
       "title": "CI/CD Optimisation",
       "description": "Lightning-fast delivery pipelines with intelligent caching and energy-conscious practices.",
-      "features": ["Pipeline Acceleration", "Smart Caching", "Energy Efficiency", "Developer Productivity"]
+      "features": [
+        "Pipeline Acceleration",
+        "Smart Caching",
+        "Energy Efficiency",
+        "Developer Productivity"
+      ]
     },
     "observability": {
       "title": "Observability & Monitoring",
       "description": "Full visibility into your systems, with monitoring and alerting that surface problems before your users do.",
-      "features": ["Real-time Monitoring", "Custom Dashboards", "Intelligent Alerting", "Performance Analytics"]
+      "features": [
+        "Real-time Monitoring",
+        "Custom Dashboards",
+        "Intelligent Alerting",
+        "Performance Analytics"
+      ]
     },
     "costOptimization": {
       "title": "Cost Optimisation",
       "description": "Cut infrastructure spend without giving up performance or reliability.",
-      "features": ["Resource Right-sizing", "Cost Analysis", "Automated Scaling", "Budget Management"]
+      "features": [
+        "Resource Right-sizing",
+        "Cost Analysis",
+        "Automated Scaling",
+        "Budget Management"
+      ]
     }
   },
   "deployment": {
-    "title": "Know What You Deploy Before You Deploy It",
-    "description": "In GitOps, where a file sits decides what gets deployed, and where. A file one level off looks fine in review: the mistake only surfaces after the merge. Here is how we avoid it.",
-    "practices": {
-      "separate": {
-        "title": "Separate What, How and Where",
-        "description": "A catalogue of applications, settings per environment, deployments per cluster. Every file has a place, and every place a meaning."
+    "title": "A GitOps Repository Where Every File Has Its Place",
+    "description": "In GitOps, a Git repository describes everything that should run on your Kubernetes clusters. Without rules for organising it, it soon gets hard to tell what is deployed, and where. Our layout is that set of rules: one shared way to organise the repository, which separates three questions.",
+    "layout": {
+      "what": {
+        "title": "What?",
+        "description": "The catalogue: the applications you can deploy, with their default settings."
       },
-      "pin": {
-        "title": "Pin Versions per Cluster",
-        "description": "Each cluster states which revision of the catalogue it reads. You move one forward without touching the others."
+      "how": {
+        "title": "How?",
+        "description": "The environments: what differs from the catalogue, in production or staging for example."
       },
-      "check": {
-        "title": "Check Before the Merge",
-        "description": "A broken rule fails the pull request, naming the file at fault and the rule it breaks. Reviewers no longer have to keep it all in their heads."
-      },
-      "compare": {
-        "title": "See What Really Changes",
-        "description": "Compare the manifests generated before and after a change, and know which images are deployed on which cluster."
+      "where": {
+        "title": "Where?",
+        "description": "The clusters: the applications each one runs. An application is deployed only where it is declared."
       }
     },
     "tools": {
-      "title": "Practices Backed by Open Source Tools",
+      "title": "Two Open Source Projects to Apply It",
       "layoutSpec": {
-        "description": "Our convention for organising a GitOps repository, in writing. With Argo CD, a Helm chart deploys any repository that follows it.",
-        "what": "What",
-        "how": "How",
-        "where": "Where"
+        "description": "The layout, in writing: where each file goes, and what it means. It comes with a Helm chart that deploys your repository with Argo CD."
       },
       "trlctl": {
-        "description": "The command line that enforces the convention: it creates the repository's skeleton, validates it, documents it and generates what each cluster will receive."
+        "description": "The layout's command-line tool. It prepares the repository for a new cluster, catches mistakes before the merge and shows what each cluster will receive."
       },
       "readSpec": "Read the spec",
       "readDocs": "Read the docs",

@@ -37,55 +37,68 @@
     "infrastructureManagement": {
       "title": "Gestion d'infrastructure",
       "description": "Une infrastructure de bout en bout, qui reste résiliente, sûre et prête à grandir avec vous.",
-      "features": ["Cloud et on-premise", "Haute disponibilité", "Durcissement de la sécurité", "Supervision des performances"]
+      "features": [
+        "Cloud et on-premise",
+        "Haute disponibilité",
+        "Durcissement de la sécurité",
+        "Supervision des performances"
+      ]
     },
     "cicdOptimization": {
       "title": "Optimisation de la CI/CD",
       "description": "Des chaînes de livraison rapides, avec un cache intelligent et des pratiques sobres en énergie.",
-      "features": ["Accélération des pipelines", "Cache intelligent", "Efficacité énergétique", "Productivité des équipes"]
+      "features": [
+        "Accélération des pipelines",
+        "Cache intelligent",
+        "Efficacité énergétique",
+        "Productivité des équipes"
+      ]
     },
     "observability": {
       "title": "Observabilité et supervision",
       "description": "Une visibilité complète sur vos systèmes, avec des alertes qui détectent les problèmes avant vos utilisateurs.",
-      "features": ["Supervision en temps réel", "Tableaux de bord sur mesure", "Alertes intelligentes", "Analyse des performances"]
+      "features": [
+        "Supervision en temps réel",
+        "Tableaux de bord sur mesure",
+        "Alertes intelligentes",
+        "Analyse des performances"
+      ]
     },
     "costOptimization": {
       "title": "Optimisation des coûts",
       "description": "Réduire la facture de votre infrastructure sans rien céder sur la performance ni la fiabilité.",
-      "features": ["Dimensionnement des ressources", "Analyse des coûts", "Mise à l'échelle automatique", "Maîtrise du budget"]
+      "features": [
+        "Dimensionnement des ressources",
+        "Analyse des coûts",
+        "Mise à l'échelle automatique",
+        "Maîtrise du budget"
+      ]
     }
   },
   "deployment": {
-    "title": "Savoir ce qu'on déploie, avant de le déployer",
-    "description": "En GitOps, la place d'un fichier décide de ce qui est déployé, et où. Un fichier rangé un cran trop haut passe la relecture sans bruit : l'erreur n'apparaît qu'après le merge. Voici comment nous l'évitons.",
-    "practices": {
-      "separate": {
-        "title": "Séparer le quoi, le comment et le où",
-        "description": "Un catalogue d'applications, des réglages par environnement, des déploiements par cluster. Chaque fichier a une place, et chaque place un sens."
+    "title": "Un dépôt GitOps où chaque fichier a sa place",
+    "description": "En GitOps, un dépôt Git décrit tout ce qui doit tourner sur vos clusters Kubernetes. Sans règle de rangement, il devient vite difficile de savoir ce qui est déployé, et où. Notre layout est cette règle : une organisation de dépôt commune, qui sépare trois questions.",
+    "layout": {
+      "what": {
+        "title": "Quoi ?",
+        "description": "Le catalogue : les applications que vous pouvez déployer, avec leurs réglages par défaut."
       },
-      "pin": {
-        "title": "Figer les versions par cluster",
-        "description": "Chaque cluster déclare la révision du catalogue qu'il lit. Vous en faites évoluer un sans toucher aux autres."
+      "how": {
+        "title": "Comment ?",
+        "description": "Les environnements : ce qui change par rapport au catalogue, en production ou en recette par exemple."
       },
-      "check": {
-        "title": "Contrôler avant le merge",
-        "description": "Une règle enfreinte fait échouer la pull request, avec le fichier en cause et la règle concernée. Les relecteurs n'ont plus à tout garder en tête."
-      },
-      "compare": {
-        "title": "Voir ce qui change vraiment",
-        "description": "Comparer les manifestes générés avant et après une modification, et savoir quelles images sont déployées sur quel cluster."
+      "where": {
+        "title": "Où ?",
+        "description": "Les clusters : les applications que chacun fait tourner. Une application n'est déployée que là où elle est déclarée."
       }
     },
     "tools": {
-      "title": "Des pratiques outillées, en open source",
+      "title": "Deux projets open source pour l'appliquer",
       "layoutSpec": {
-        "description": "Notre convention pour organiser un dépôt GitOps, écrite noir sur blanc. Un chart Helm déploie avec Argo CD tout dépôt qui la suit.",
-        "what": "Le quoi",
-        "how": "Le comment",
-        "where": "Le où"
+        "description": "Le layout, écrit noir sur blanc : où ranger chaque fichier, et ce qu'il signifie. Un chart Helm l'accompagne pour déployer votre dépôt avec Argo CD."
       },
       "trlctl": {
-        "description": "La ligne de commande qui fait respecter la convention : elle crée le squelette du dépôt, le valide, le documente et génère ce que chaque cluster va recevoir."
+        "description": "L'outil en ligne de commande du layout. Il prépare le dépôt pour un nouveau cluster, repère les erreurs avant le merge et montre ce que chaque cluster va recevoir."
       },
       "readSpec": "Lire la spec",
       "readDocs": "Lire la doc",
