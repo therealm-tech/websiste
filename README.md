@@ -7,9 +7,9 @@ packaged as a container image for Kubernetes.
 
 A bilingual (EN/FR) single-page marketing site, in a light and a dark theme,
 built with Vite, React, TypeScript and Tailwind / shadcn-ui. Both preferences
-follow the reader's browser by default and are remembered on their machine. It is entirely static — there is no
-backend, no database and no runtime configuration; the app is compiled to
-files at build time and nginx serves them.
+follow the reader's browser by default and are remembered on their machine. It
+is entirely static: the app is compiled to files at build time and nginx serves
+them.
 
 The repository also carries everything needed to ship it: a `Dockerfile`
 producing a non-root, read-only-filesystem image, a Helm chart to deploy it,
@@ -103,20 +103,6 @@ Scan it before pushing:
 ```sh
 trivy image --severity HIGH,CRITICAL --exit-code 1 therealm-website:local
 ```
-
-### Testing
-
-```sh
-task test
-```
-
-[CONTRIBUTING.md](CONTRIBUTING.md#running-the-tests) covers running part of the
-suite, and the other checks.
-
-The suite covers the parts with logic in them: the two translation catalogues
-staying in step, the language and theme switches persisting, and the deployment
-and community sections rendering the tools and projects they claim to. The
-rendered page itself is not snapshotted — see [ARCHITECTURE.md](ARCHITECTURE.md#limitations).
 
 ### Deployment
 

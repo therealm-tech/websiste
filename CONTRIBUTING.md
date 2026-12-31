@@ -100,7 +100,7 @@ These are the ones whose failure needs explaining:
 | `detect-private-key` | no key material committed | remove it, and rotate the key |
 | `helm-lint` | every chart renders and is well formed | fix the template or `values-lint.yaml` |
 | `helm-docs` | the chart README matches `values.yaml` | stage the file the hook regenerated |
-| `trivy-config-chart` | rendered-chart misconfiguration (`KSV-xxxx`) | fix at the source |
+| `trivy-config-chart` | rendered-chart misconfiguration (`KSV-xxxx`); the two checks refused chart-wide are explained in [.trivyignore](.trivyignore) | fix at the source |
 | `zizmor` | workflow syntax and security | fix at the source |
 | `tsc` | type errors | fix the type; run it alone with `npm run typecheck` |
 | `biome` | format and lint of the code, JSON and CSS | stage what the hook rewrote, fix the rest at the source |
@@ -160,8 +160,9 @@ level to see what a configuration change would do.
 
 The application and the chart release independently, always through
 [scripts/release.sh](scripts/release.sh). It writes the new version in the
-repository, commits it on `main` and creates the tag CI publishes from; the
-workflows refuse a tag that disagrees with the committed version.
+repository, commits it on `main` and creates the tag CI publishes from. Never
+tag by hand: the workflows refuse a tag that disagrees with the committed
+version.
 
 The application, by version or by bump:
 
