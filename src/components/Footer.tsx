@@ -1,5 +1,5 @@
-import { Github, Linkedin } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Github, Linkedin } from "@/components/BrandIcons";
 
 const communityLinks = [
   { label: "SunnyTech", href: "https://sunny-tech.io/" },

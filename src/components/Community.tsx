@@ -1,13 +1,6 @@
-import {
-  Award,
-  Calendar,
-  Code,
-  ExternalLink,
-  Github,
-  MapPin,
-  Mic,
-} from "lucide-react";
+import { Award, Calendar, Code, ExternalLink, MapPin, Mic } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Github } from "@/components/BrandIcons";
 import { Button } from "@/components/ui/button";
 import {
   Card,
