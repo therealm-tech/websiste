@@ -105,8 +105,7 @@
           "title": "One or Two Repositories",
           "description": "The catalogue and the description of your clusters can live together or apart, for example to share one and keep the other confidential."
         }
-      },
-      "argocd": "The spec does not depend on any deployment tool. For Argo CD, a Helm chart is provided."
+      }
     },
     "readSpec": "Read the spec",
     "viewGithub": "View on GitHub"

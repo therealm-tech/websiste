@@ -44,7 +44,6 @@ const Deployment = () => {
             ))}
           </ul>
 
-          <p className="text-foreground/80 mb-6">{t('deployment.layoutSpec.argocd')}</p>
           <div className="flex flex-wrap gap-3">
             <Button variant="outline" size="sm" asChild>
               <a
