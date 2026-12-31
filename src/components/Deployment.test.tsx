@@ -4,26 +4,16 @@ import '@/i18n/config';
 import Deployment from './Deployment';
 
 describe('<Deployment />', () => {
-  it('presents the spec before the tool that checks it', () => {
+  it('links to the spec and its repository', () => {
     render(<Deployment />);
 
-    const headings = screen
-      .getAllByRole('heading', { level: 3 })
-      .map((heading) => heading.textContent);
-
-    expect(headings).toEqual(['Layout Spec', 'trlctl']);
-  });
-
-  it('points each project at its documentation and its repository', () => {
-    render(<Deployment />);
-
-    const links = screen.getAllByRole('link').map((link) => link.getAttribute('href'));
+    const links = screen
+      .getAllByRole('link')
+      .map((link) => [link.textContent, link.getAttribute('href')]);
 
     expect(links).toEqual([
-      'https://github.com/therealm-tech/layout-spec/blob/main/SPEC.md',
-      'https://github.com/therealm-tech/layout-spec',
-      'https://trlctl.therealm.tech',
-      'https://github.com/therealm-tech/trlctl'
+      ['Read the spec', 'https://github.com/therealm-tech/layout-spec/blob/main/SPEC.md'],
+      ['View on GitHub', 'https://github.com/therealm-tech/layout-spec']
     ]);
   });
 

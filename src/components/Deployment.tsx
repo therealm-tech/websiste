@@ -11,32 +11,6 @@ const rules = [
   { key: "repositories", icon: FolderGit2 }
 ] as const;
 
-type ProjectLinksProps = {
-  docs: { href: string; label: string };
-  github: string;
-};
-
-const ProjectLinks = ({ docs, github }: ProjectLinksProps) => {
-  const { t } = useTranslation();
-
-  return (
-    <div className="flex flex-wrap gap-3">
-      <Button variant="outline" size="sm" asChild>
-        <a href={docs.href} target="_blank" rel="noopener noreferrer">
-          <BookOpen className="mr-2 h-4 w-4" />
-          {docs.label}
-        </a>
-      </Button>
-      <Button variant="outline" size="sm" asChild>
-        <a href={github} target="_blank" rel="noopener noreferrer">
-          <Github className="mr-2 h-4 w-4" />
-          {t('deployment.viewGithub')}
-        </a>
-      </Button>
-    </div>
-  );
-};
-
 const Deployment = () => {
   const { t } = useTranslation();
 
@@ -71,21 +45,23 @@ const Deployment = () => {
           </ul>
 
           <p className="text-foreground/80 mb-6">{t('deployment.layoutSpec.argocd')}</p>
-          <ProjectLinks
-            docs={{
-              href: "https://github.com/therealm-tech/layout-spec/blob/main/SPEC.md",
-              label: t('deployment.readSpec')
-            }}
-            github="https://github.com/therealm-tech/layout-spec"
-          />
-
-          <div className="mt-12 border-t border-border pt-12">
-            <h3 className="text-2xl font-bold mb-4 text-primary">trlctl</h3>
-            <p className="text-foreground/80 max-w-3xl mb-6">{t('deployment.trlctl.description')}</p>
-            <ProjectLinks
-              docs={{ href: "https://trlctl.therealm.tech", label: t('deployment.readDocs') }}
-              github="https://github.com/therealm-tech/trlctl"
-            />
+          <div className="flex flex-wrap gap-3">
+            <Button variant="outline" size="sm" asChild>
+              <a
+                href="https://github.com/therealm-tech/layout-spec/blob/main/SPEC.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <BookOpen className="mr-2 h-4 w-4" />
+                {t('deployment.readSpec')}
+              </a>
+            </Button>
+            <Button variant="outline" size="sm" asChild>
+              <a href="https://github.com/therealm-tech/layout-spec" target="_blank" rel="noopener noreferrer">
+                <Github className="mr-2 h-4 w-4" />
+                {t('deployment.viewGithub')}
+              </a>
+            </Button>
           </div>
         </div>
       </div>

@@ -108,11 +108,7 @@
       },
       "argocd": "La spec ne dépend d'aucun outil de déploiement. Pour Argo CD, un chart Helm est fourni."
     },
-    "trlctl": {
-      "description": "L'outil en ligne de commande qui accompagne la spec. Il prépare le dépôt pour un nouveau cluster, vérifie avant le merge que les règles sont respectées et montre ce que chaque cluster va recevoir."
-    },
     "readSpec": "Lire la spec",
-    "readDocs": "Lire la doc",
     "viewGithub": "Voir sur GitHub"
   },
   "values": {
