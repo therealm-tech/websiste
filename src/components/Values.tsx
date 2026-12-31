@@ -37,7 +37,7 @@ const Values = () => {
                 <div className="mx-auto p-4 rounded-full bg-primary/10 w-fit mb-4">
                   <Icon className="h-8 w-8 text-primary" />
                 </div>
-                <CardTitle className="text-2xl mb-2">
+                <CardTitle className="text-2xl">
                   {t(`values.${key}.title`)}
                 </CardTitle>
               </CardHeader>

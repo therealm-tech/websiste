@@ -1,6 +1,10 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
   "files": {
     "includes": [
       "**/*.ts",
@@ -11,23 +15,27 @@
       "!package-lock.json"
     ]
   },
-  "formatter": { "indentStyle": "space" },
-  "css": { "parser": { "tailwindDirectives": true } },
+  "formatter": {
+    "indentStyle": "space"
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
   "linter": {
     "rules": {
       "preset": "recommended",
       "style": {
         "noParameterAssign": {
           "level": "error",
-          "options": { "propertyAssignment": "deny" }
+          "options": {
+            "propertyAssignment": "deny"
+          }
         }
       },
       "suspicious": {
-        "noExplicitAny": "error",
-        "noUnknownAtRules": {
-          "level": "error",
-          "options": { "ignore": ["tailwind"] }
-        }
+        "noExplicitAny": "error"
       }
     }
   }

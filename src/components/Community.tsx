@@ -67,9 +67,7 @@ const ProjectLogo = ({ project }: { project: (typeof projects)[number] }) => {
     );
   }
 
-  return (
-    <img src={project.logo} alt="" className="max-h-20 w-auto max-w-[8rem]" />
-  );
+  return <img src={project.logo} alt="" className="max-h-20 w-auto max-w-32" />;
 };
 
 const Community = () => {
@@ -166,7 +164,7 @@ const Community = () => {
             {projects.map((project) => (
               <div
                 key={project.key}
-                className="flex flex-col h-full text-center p-4 md:p-8 rounded-lg bg-gradient-to-br from-primary/5 to-accent/5 border border-primary/10"
+                className="flex flex-col h-full text-center p-4 md:p-8 rounded-lg bg-linear-to-br from-primary/5 to-accent/5 border border-primary/10"
               >
                 <div className="flex h-20 items-center justify-center mb-6">
                   <ProjectLogo project={project} />
@@ -175,7 +173,7 @@ const Community = () => {
                 <h4 className="text-2xl font-semibold mb-4 text-primary">
                   {project.name}
                 </h4>
-                <p className="text-foreground/80 mb-6 flex-grow">
+                <p className="text-foreground/80 mb-6 grow">
                   {t(`community.opensource.${project.key}.description`)}
                 </p>
 
