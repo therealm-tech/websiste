@@ -75,6 +75,16 @@
       "groupName": "vite"
     },
     {
+      "description": "react-i18next requires a matching i18next major",
+      "matchPackageNames": ["i18next", "react-i18next"],
+      "groupName": "i18next"
+    },
+    {
+      "description": "tailwind-merge 3 supports Tailwind 4 only",
+      "matchPackageNames": ["tailwindcss", "@tailwindcss/*", "tailwind-merge"],
+      "groupName": "tailwind"
+    },
+    {
       "description": "Every runner image moves together, from a `runs-on` or from a matrix",
       "matchDatasources": ["github-runners"],
       "groupName": "runners"
