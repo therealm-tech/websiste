@@ -7,9 +7,9 @@ export const supportedLanguages = ["en", "fr"] as const;
 export const languageStorageKey = "therealm.language";
 
 const isSupported = (
-  value: string | null,
+  value: string | null | undefined,
 ): value is (typeof supportedLanguages)[number] =>
-  value !== null && (supportedLanguages as readonly string[]).includes(value);
+  value != null && (supportedLanguages as readonly string[]).includes(value);
 
 // A stored choice wins over the browser's preference, which wins over English.
 // `localStorage` throws rather than returning null when the browser blocks site
