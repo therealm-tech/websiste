@@ -1,4 +1,4 @@
-{{- $website := fromYaml (include "therealm-website.website.values" .) -}}
+{{- $website := .Values.website -}}
 {{- if $website.podDisruptionBudget.enabled }}
 apiVersion: policy/v1
 kind: PodDisruptionBudget

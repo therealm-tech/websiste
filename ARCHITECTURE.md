@@ -168,13 +168,6 @@ because it edits the file and creates the tag in one step, and the `release`
 and `chart` workflows refuse to publish when the two disagree. Hand-tagging is
 what the guard exists to catch.
 
-**`global` carries the cross-cutting defaults even though one component uses
-them today.** Security context, resources, scheduling and the `extra*` escape
-hatches live in `global` and are deep-merged with each component's own block,
-so a second component inherits them rather than copying them. The merge is
-partial: overriding `resources.requests.cpu` in a component keeps the rest of
-the shared block.
-
 **Two Trivy checks are refused chart-wide, and one is configured rather than
 silenced.** `KSV-0011` wants a CPU limit, which buys throttling rather than
 protection on a compressible resource. `KSV-0110` wants `metadata.namespace`

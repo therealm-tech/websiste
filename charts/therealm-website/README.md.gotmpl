@@ -47,9 +47,6 @@ helm upgrade therealm-website oci://ghcr.io/therealm-tech/charts/therealm-websit
   --set website.image.tag=1.4.0
 ```
 
-Values under `global` apply to every component. Repeating one inside a
-component's block overrides it there without moving it out of `global`.
-
 The chart creates only the `Ingress`, never the controller or the
 `IngressClass` — those are cluster infrastructure owned outside this chart.
 
