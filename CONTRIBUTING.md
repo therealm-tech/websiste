@@ -64,6 +64,12 @@ Tests run on every save with:
 npm run test:watch
 ```
 
+Coverage is printed at the end of the run, with an HTML report in `coverage/`:
+
+```sh
+task coverage
+```
+
 The tests are unit and component tests in jsdom and need no service. New
 behaviour comes with a test, and a fix with the test that would have caught
 it.
@@ -95,6 +101,7 @@ These are the ones whose failure needs explaining:
 | `helm-lint` | every chart renders and is well formed | fix the template or `values-lint.yaml` |
 | `helm-docs` | the chart README matches `values.yaml` | stage the file the hook regenerated |
 | `trivy-config-chart` | rendered-chart misconfiguration (`KSV-xxxx`) | fix at the source |
+| `zizmor` | workflow syntax and security | fix at the source |
 | `tsc` | type errors | fix the type; run it alone with `npm run typecheck` |
 | `eslint` | lint errors in `.ts` and `.tsx` files | `npx eslint --fix` handles most |
 
@@ -104,28 +111,26 @@ same pull request and say why.
 
 ## Continuous integration
 
-| Workflow | Triggers on | What it does | Reproduce locally |
-| --- | --- | --- | --- |
-| `quality.yaml` | every push and PR, unfiltered | the pre-commit hooks and the test suite | `task lint` and `task test` |
-| `build.yaml` | PR and `main`, when app or image inputs change; `workflow_dispatch`; called by `release.yaml` | builds the image, smoke-tests it, scans it with Trivy, and pushes only when asked | `task image` |
-| `release.yaml` | a `v*` tag | calls `build.yaml` with `push: true`, then creates the GitHub release | — |
-| `renovate.yaml` | daily; `workflow_dispatch` | opens the dependency update pull requests | — |
-| `chart.yaml` | a `chart-*` tag; `workflow_dispatch` | packages the chart at the tag's version and pushes it to GHCR as an OCI artifact | `helm package charts/therealm-website --version <v>` |
+| Workflow | Purpose | Reproduce locally |
+| --- | --- | --- |
+| [`quality.yaml`](.github/workflows/quality.yaml) | the quality gate: hooks and tests | `task lint` and `task test` |
+| [`security.yaml`](.github/workflows/security.yaml) | CVE and secret scan of the repository, and a daily scan of the latest released image | `trivy fs --severity HIGH,CRITICAL --ignore-unfixed .` |
+| [`coverage.yaml`](.github/workflows/coverage.yaml) | test coverage report | `task coverage` |
+| [`build.yaml`](.github/workflows/build.yaml) | build, smoke test and scan of the image on amd64 and arm64 | `task image` |
+| [`release.yaml`](.github/workflows/release.yaml) | publishes the image and the release notes from a `v*` tag | — |
+| [`chart.yaml`](.github/workflows/chart.yaml) | publishes the chart from a `chart-*` tag | `helm package charts/therealm-website` |
+| [`renovate.yaml`](.github/workflows/renovate.yaml) | opens the dependency update pull requests | — |
 
-`quality` and `build` both block a merge. `release` and `chart` have no local
-equivalent past packaging: they publish to GHCR. Neither runs on a pull
-request — chart changes are validated by the `helm lint`, `helm-docs` and
-`trivy config (charts)` hooks inside `quality`.
+The jobs of `quality` and `security` are the ones a merge needs. `security` can
+turn red with no change of yours, when a new CVE is published against a
+dependency. `coverage` is a report: its summary is on the run's page and its
+HTML version among the artifacts. `build` runs only when an input of the image
+changes, so it is never required, but a red one is a broken image.
 
-The smoke test in `build.yaml` starts the image with a read-only root
-filesystem and no capabilities, then asserts the runtime contract documented
-in the [README](README.md#configuration) — health endpoint, routing fallback,
-real 404s under `/assets/`, non-root UID. Reproduce it with the `docker run`
-command in the README.
-
-`build.yaml` produces `linux/amd64` and `linux/arm64`. Only the amd64 image is
-smoke-tested and scanned, because that is the one the runner can execute
-natively.
+The smoke test of `build` starts the image with a read-only root filesystem and
+no capabilities, then checks the runtime contract documented in the
+[README](README.md#configuration). Reproduce it with the `docker run` command
+given there.
 
 The workflows authenticate to GHCR with the automatic `GITHUB_TOKEN`, which is
 why the push jobs request `packages: write`. The one configured secret is
@@ -147,9 +152,9 @@ level to see what a configuration change would do.
   only when the diff does not already show it.
 - Update `README.md` and `ARCHITECTURE.md` in the same pull request as the
   change they describe.
-- Label the pull request so the release notes categorise it — `feature`,
-  `bug`, `security`, `dependencies` or `breaking`. The mapping is in
-  [.github/release.yaml](.github/release.yaml).
+- Label the pull request so the release notes categorise it, with one of the
+  labels mapped in [.github/release.yaml](.github/release.yaml), plus
+  `breaking` when it breaks something for a user.
 
 ### Cutting a release
 

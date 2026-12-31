@@ -128,12 +128,8 @@ reproducible, and the lockfile is reviewable in a diff.
 **The builder stage is pinned to `$BUILDPLATFORM`.** `dist/` is a pile of
 JavaScript, CSS and images — byte-identical whatever architecture produced it.
 Pinning the builder to the host architecture means npm and Vite always run
-natively and their output is shared by every target image, leaving only the
-runtime stage's `apk add` and `adduser` to be emulated. A multi-arch build
-therefore costs seconds of QEMU rather than minutes, and needs only one
-machine. This matters because arm64 hosted runners are not available to a
-private repository on a free organisation plan, so the conventional
-one-runner-per-architecture split is not an option here.
+natively, even when the target image is for another one, and only the runtime
+stage's `apk add` and `adduser` are ever emulated.
 
 **`/assets/` is immutable, `index.html` is never cached.** Vite emits
 content-hashed filenames, so an asset URL identifies its content for all time

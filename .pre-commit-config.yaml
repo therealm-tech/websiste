@@ -46,12 +46,6 @@ repos:
           - --strict
           - --no-global
 
-  - repo: https://github.com/rhysd/actionlint
-    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca  # frozen: v1.7.12
-    hooks:
-      # The `actionlint` id is language: golang; `actionlint-docker` is not.
-      - id: actionlint
-
   - repo: local
     hooks:
       - id: no-co-authors
@@ -69,6 +63,13 @@ repos:
         language: system
         files: ^mise\.toml$
         pass_filenames: false
+
+      - id: zizmor
+        name: zizmor
+        entry: zizmor --offline --strict-collection --no-progress
+        language: system
+        files: (^|/)(\.github/(workflows/[^/]+|dependabot)\.ya?ml|action\.ya?ml|\.pre-commit-(config|hooks)\.ya?ml)$
+        require_serial: true
 
       - id: hadolint
         name: hadolint
