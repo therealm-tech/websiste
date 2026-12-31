@@ -29,7 +29,7 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 border-b border-border backdrop-blur-sm ${
+      className={`fixed top-0 left-0 right-0 z-50 border-b border-border backdrop-blur-xs ${
         // The open panel sits over page content, and a translucent one lets the
         // hero text read straight through the menu.
         isMobileMenuOpen ? "bg-background" : "bg-background/95"

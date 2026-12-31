@@ -44,7 +44,7 @@ const Hero = () => {
             {highlights.map(({ icon: Icon, key }) => (
               <div
                 key={key}
-                className="flex animate-scale-in flex-col items-center rounded-lg border border-border/60 bg-card/70 p-6 backdrop-blur-sm elegant-shadow"
+                className="flex animate-scale-in flex-col items-center rounded-lg border border-border/60 bg-card/70 p-6 backdrop-blur-xs elegant-shadow"
               >
                 <Icon className="mb-4 h-12 w-12 text-primary" />
                 <h2 className="mb-2 text-lg font-semibold">

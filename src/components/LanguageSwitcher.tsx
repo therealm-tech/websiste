@@ -31,7 +31,7 @@ const LanguageSwitcher = () => {
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
-        className="z-[100] bg-popover border shadow-lg"
+        className="z-100 bg-popover border shadow-lg"
       >
         {availableLanguages.map((language) => (
           <DropdownMenuItem

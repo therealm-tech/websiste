@@ -71,7 +71,7 @@ const Contact = () => {
                     key={reason}
                     className="flex items-start text-foreground/80"
                   >
-                    <div className="w-2 h-2 bg-primary rounded-full mr-3 mt-2 flex-shrink-0"></div>
+                    <div className="w-2 h-2 bg-primary rounded-full mr-3 mt-2 shrink-0"></div>
                     {t(`contact.whyChoose.${reason}`)}
                   </li>
                 ))}

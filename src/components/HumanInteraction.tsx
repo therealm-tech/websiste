@@ -96,7 +96,7 @@ const HumanInteraction = () => {
             {approach.map(({ key, icon: Icon }) => (
               <div
                 key={key}
-                className="text-center p-6 rounded-lg bg-gradient-to-br from-primary/5 to-accent/5 border border-primary/10"
+                className="text-center p-6 rounded-lg bg-linear-to-br from-primary/5 to-accent/5 border border-primary/10"
               >
                 <div className="flex items-center justify-center mb-4">
                   <Icon className="h-8 w-8 text-primary" />
