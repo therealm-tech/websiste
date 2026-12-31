@@ -17,12 +17,11 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-const activityIcons = [Mic, Award, Calendar, MapPin] as const;
-const activityKeys = [
-  "educationalSpeaking",
-  "conferenceSponsorship",
-  "meetupOrganization",
-  "localEcosystem",
+const activities = [
+  { key: "educationalSpeaking", icon: Mic },
+  { key: "conferenceSponsorship", icon: Award },
+  { key: "meetupOrganization", icon: Calendar },
+  { key: "localEcosystem", icon: MapPin },
 ] as const;
 
 const conferences = [
@@ -96,28 +95,25 @@ const Community = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          {activityKeys.map((key, index) => {
-            const Icon = activityIcons[index];
-            return (
-              <Card key={key} className="elegant-shadow">
-                <CardHeader>
-                  <div className="flex items-center space-x-4">
-                    <div className="p-3 rounded-lg bg-accent/10 shrink-0">
-                      <Icon className="h-6 w-6 text-accent" />
-                    </div>
-                    <CardTitle className="text-xl">
-                      {t(`community.activities.${key}.title`)}
-                    </CardTitle>
+          {activities.map(({ key, icon: Icon }) => (
+            <Card key={key} className="elegant-shadow">
+              <CardHeader>
+                <div className="flex items-center space-x-4">
+                  <div className="p-3 rounded-lg bg-accent/10 shrink-0">
+                    <Icon className="h-6 w-6 text-accent" />
                   </div>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription className="text-base text-foreground/80">
-                    {t(`community.activities.${key}.description`)}
-                  </CardDescription>
-                </CardContent>
-              </Card>
-            );
-          })}
+                  <CardTitle className="text-xl">
+                    {t(`community.activities.${key}.title`)}
+                  </CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <CardDescription className="text-base text-foreground/80">
+                  {t(`community.activities.${key}.description`)}
+                </CardDescription>
+              </CardContent>
+            </Card>
+          ))}
         </div>
 
         <section

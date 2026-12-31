@@ -8,7 +8,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
 
   return (
     <Sonner
-      theme={theme as ToasterProps["theme"]}
+      // next-themes types it as any string; the provider only sets these three.
+      theme={theme as NonNullable<ToasterProps["theme"]>}
       className="toaster group"
       toastOptions={{
         classNames: {
