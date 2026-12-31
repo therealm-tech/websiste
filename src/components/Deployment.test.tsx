@@ -1,24 +1,23 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import '@/i18n/config';
 import Deployment from './Deployment';
 
 describe('<Deployment />', () => {
-  it('explains the layout before the projects that apply it', () => {
+  it('presents the spec before the tool that checks it', () => {
     render(<Deployment />);
 
     const headings = screen
       .getAllByRole('heading', { level: 3 })
       .map((heading) => heading.textContent);
 
-    expect(headings).toEqual(['What?', 'How?', 'Where?', 'Two Open Source Projects to Apply It']);
+    expect(headings).toEqual(['Layout Spec', 'trlctl']);
   });
 
-  it('points each tool at its documentation and its repository', () => {
+  it('points each project at its documentation and its repository', () => {
     render(<Deployment />);
 
-    const tools = within(screen.getByRole('region', { name: /Open Source Projects/ }));
-    const links = tools.getAllByRole('link').map((link) => link.getAttribute('href'));
+    const links = screen.getAllByRole('link').map((link) => link.getAttribute('href'));
 
     expect(links).toEqual([
       'https://github.com/therealm-tech/layout-spec/blob/main/SPEC.md',

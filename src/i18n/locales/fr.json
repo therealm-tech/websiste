@@ -77,33 +77,43 @@
   },
   "deployment": {
     "title": "Un dépôt GitOps où chaque fichier a sa place",
-    "description": "En GitOps, un dépôt Git décrit tout ce qui doit tourner sur vos clusters Kubernetes. Sans règle de rangement, il devient vite difficile de savoir ce qui est déployé, et où. Notre layout est cette règle : une organisation de dépôt commune, qui sépare trois questions.",
-    "layout": {
-      "what": {
-        "title": "Quoi ?",
-        "description": "Le catalogue : les applications que vous pouvez déployer, avec leurs réglages par défaut."
+    "description": "En GitOps, un dépôt Git décrit tout ce qui doit tourner sur vos clusters Kubernetes. Sans règle de rangement, il devient vite difficile de savoir ce qui est déployé, et où.",
+    "layoutSpec": {
+      "description": "Notre spécification ouverte pour organiser ce dépôt. Elle fixe la place de chaque fichier, ce qu'il signifie, et comment les fichiers se combinent pour décrire ce qui est déployé.",
+      "rules": {
+        "what": {
+          "title": "Quoi : le catalogue",
+          "description": "Toutes les applications que vous pouvez déployer, avec leur source et leurs réglages par défaut. Y ajouter une application ne déploie rien."
+        },
+        "how": {
+          "title": "Comment : les environnements",
+          "description": "Ce qui change d'un environnement à l'autre, en recette ou en production par exemple. Seules les différences avec le catalogue y sont écrites."
+        },
+        "where": {
+          "title": "Où : les clusters",
+          "description": "Les applications que chaque cluster fait tourner, et dans quel environnement. Une application n'est déployée que là où elle est déclarée."
+        },
+        "override": {
+          "title": "Du général au particulier",
+          "description": "Les réglages se lisent dans l'ordre : catalogue, environnement, cluster, puis déploiement. Le plus précis l'emporte toujours."
+        },
+        "revision": {
+          "title": "Une version par cluster",
+          "description": "Chaque cluster indique la version du catalogue qu'il utilise. Vous pouvez en mettre un à jour sans toucher aux autres."
+        },
+        "repositories": {
+          "title": "Un ou deux dépôts",
+          "description": "Le catalogue et la description de vos clusters peuvent vivre ensemble ou séparément, par exemple pour partager l'un et garder l'autre confidentiel."
+        }
       },
-      "how": {
-        "title": "Comment ?",
-        "description": "Les environnements : ce qui change par rapport au catalogue, en production ou en recette par exemple."
-      },
-      "where": {
-        "title": "Où ?",
-        "description": "Les clusters : les applications que chacun fait tourner. Une application n'est déployée que là où elle est déclarée."
-      }
+      "argocd": "La spec ne dépend d'aucun outil de déploiement. Pour Argo CD, un chart Helm est fourni."
     },
-    "tools": {
-      "title": "Deux projets open source pour l'appliquer",
-      "layoutSpec": {
-        "description": "Le layout, écrit noir sur blanc : où ranger chaque fichier, et ce qu'il signifie. Un chart Helm l'accompagne pour déployer votre dépôt avec Argo CD."
-      },
-      "trlctl": {
-        "description": "L'outil en ligne de commande du layout. Il prépare le dépôt pour un nouveau cluster, repère les erreurs avant le merge et montre ce que chaque cluster va recevoir."
-      },
-      "readSpec": "Lire la spec",
-      "readDocs": "Lire la doc",
-      "viewGithub": "Voir sur GitHub"
-    }
+    "trlctl": {
+      "description": "L'outil en ligne de commande qui accompagne la spec. Il prépare le dépôt pour un nouveau cluster, vérifie avant le merge que les règles sont respectées et montre ce que chaque cluster va recevoir."
+    },
+    "readSpec": "Lire la spec",
+    "readDocs": "Lire la doc",
+    "viewGithub": "Voir sur GitHub"
   },
   "values": {
     "title": "Nos valeurs",
