@@ -1,6 +1,7 @@
 {
   "header": {
     "services": "Services",
+    "deployment": "Déploiement",
     "values": "Valeurs",
     "humanInteraction": "L'humain",
     "community": "Communauté",
@@ -36,23 +37,78 @@
     "infrastructureManagement": {
       "title": "Gestion d'infrastructure",
       "description": "Une infrastructure de bout en bout, qui reste résiliente, sûre et prête à grandir avec vous.",
-      "features": ["Cloud et on-premise", "Haute disponibilité", "Durcissement de la sécurité", "Supervision des performances"]
+      "features": [
+        "Cloud et on-premise",
+        "Haute disponibilité",
+        "Durcissement de la sécurité",
+        "Supervision des performances"
+      ]
     },
     "cicdOptimization": {
       "title": "Optimisation de la CI/CD",
       "description": "Des chaînes de livraison rapides, avec un cache intelligent et des pratiques sobres en énergie.",
-      "features": ["Accélération des pipelines", "Cache intelligent", "Efficacité énergétique", "Productivité des équipes"]
+      "features": [
+        "Accélération des pipelines",
+        "Cache intelligent",
+        "Efficacité énergétique",
+        "Productivité des équipes"
+      ]
     },
     "observability": {
       "title": "Observabilité et supervision",
       "description": "Une visibilité complète sur vos systèmes, avec des alertes qui détectent les problèmes avant vos utilisateurs.",
-      "features": ["Supervision en temps réel", "Tableaux de bord sur mesure", "Alertes intelligentes", "Analyse des performances"]
+      "features": [
+        "Supervision en temps réel",
+        "Tableaux de bord sur mesure",
+        "Alertes intelligentes",
+        "Analyse des performances"
+      ]
     },
     "costOptimization": {
       "title": "Optimisation des coûts",
       "description": "Réduire la facture de votre infrastructure sans rien céder sur la performance ni la fiabilité.",
-      "features": ["Dimensionnement des ressources", "Analyse des coûts", "Mise à l'échelle automatique", "Maîtrise du budget"]
+      "features": [
+        "Dimensionnement des ressources",
+        "Analyse des coûts",
+        "Mise à l'échelle automatique",
+        "Maîtrise du budget"
+      ]
     }
+  },
+  "deployment": {
+    "title": "Un dépôt GitOps où chaque fichier a sa place",
+    "description": "En GitOps, un dépôt Git décrit tout ce qui doit tourner sur vos clusters Kubernetes. Sans règle de rangement, il devient vite difficile de savoir ce qui est déployé, et où.",
+    "layoutSpec": {
+      "description": "Notre spécification ouverte pour organiser ce dépôt. Elle fixe la place de chaque fichier, ce qu'il signifie, et comment les fichiers se combinent pour décrire ce qui est déployé.",
+      "rules": {
+        "what": {
+          "title": "Quoi : le catalogue",
+          "description": "Toutes les applications que vous pouvez déployer, avec leur source et leurs réglages par défaut. Y ajouter une application ne déploie rien."
+        },
+        "how": {
+          "title": "Comment : les environnements",
+          "description": "Ce qui change d'un environnement à l'autre, en recette ou en production par exemple. Seules les différences avec le catalogue y sont écrites."
+        },
+        "where": {
+          "title": "Où : les clusters",
+          "description": "Les applications que chaque cluster fait tourner, et dans quel environnement. Une application n'est déployée que là où elle est déclarée."
+        },
+        "override": {
+          "title": "Du général au particulier",
+          "description": "Les réglages se lisent dans l'ordre : catalogue, environnement, cluster, puis déploiement. Le plus précis l'emporte toujours."
+        },
+        "revision": {
+          "title": "Une version par cluster",
+          "description": "Chaque cluster indique la version du catalogue qu'il utilise. Vous pouvez en mettre un à jour sans toucher aux autres."
+        },
+        "repositories": {
+          "title": "Un ou deux dépôts",
+          "description": "Le catalogue et la description de vos clusters peuvent vivre ensemble ou séparément, par exemple pour partager l'un et garder l'autre confidentiel."
+        }
+      }
+    },
+    "readSpec": "Lire la spec",
+    "viewGithub": "Voir sur GitHub"
   },
   "values": {
     "title": "Nos valeurs",
@@ -102,14 +158,10 @@
       "sunnytech": {
         "description": "Nous sommes sponsor de SunnyTech, la grande conférence tech de Montpellier, tournée vers l'innovation et des pratiques d'ingénierie durables.",
         "visitWebsite": "Voir SunnyTech"
-      }
-    },
-    "friends": {
-      "title": "En bonne compagnie",
-      "description": "Des équipes qu'on croise, qu'on lit et qu'on recommande. L'écosystème d'ici est petit — autant dire tout haut quand quelqu'un y travaille bien.",
-      "nudibranches": {
-        "description": "Ingénierie de systèmes critiques, à Montpellier comme nous : cloud privé souverain, plateformes de données et sécurité. Quand un sujet est plus pour eux que pour nous, c'est là qu'on l'envoie.",
-        "visitWebsite": "Voir Nudibranches"
+      },
+      "polycloud": {
+        "description": "Nous sommes sponsor de Polycloud, la conférence gratuite sur le cloud et le DevOps, organisée par les étudiants de Polytech Montpellier.",
+        "visitWebsite": "Voir Polycloud"
       }
     },
     "opensource": {
@@ -119,9 +171,6 @@
       "viewGithub": "Voir sur GitHub",
       "oas2mcp": {
         "description": "Transforme n'importe quel document OpenAPI en serveur Model Context Protocol : chaque opération devient un outil appelable par un agent, sans une ligne de code à écrire."
-      },
-      "mire": {
-        "description": "Une mire de test pour les endpoints de modèles. On envoie un signal connu, on regarde ce qui ressort : authentification, forme de la réponse et appels d'outils compris."
       },
       "ferriskey": {
         "description": "Un serveur IAM moderne, sûr et performant, écrit en Rust, conçu pour passer à l'échelle sans sacrifier la fiabilité."

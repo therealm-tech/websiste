@@ -1,6 +1,7 @@
 {
   "header": {
     "services": "Services",
+    "deployment": "Deployment",
     "values": "Values",
     "humanInteraction": "Human Interaction",
     "community": "Community",
@@ -36,23 +37,78 @@
     "infrastructureManagement": {
       "title": "Infrastructure Management",
       "description": "End-to-end infrastructure that stays resilient, secure and ready to scale with you.",
-      "features": ["Cloud & On-Premise", "High Availability", "Security Hardening", "Performance Monitoring"]
+      "features": [
+        "Cloud & On-Premise",
+        "High Availability",
+        "Security Hardening",
+        "Performance Monitoring"
+      ]
     },
     "cicdOptimization": {
       "title": "CI/CD Optimisation",
       "description": "Lightning-fast delivery pipelines with intelligent caching and energy-conscious practices.",
-      "features": ["Pipeline Acceleration", "Smart Caching", "Energy Efficiency", "Developer Productivity"]
+      "features": [
+        "Pipeline Acceleration",
+        "Smart Caching",
+        "Energy Efficiency",
+        "Developer Productivity"
+      ]
     },
     "observability": {
       "title": "Observability & Monitoring",
       "description": "Full visibility into your systems, with monitoring and alerting that surface problems before your users do.",
-      "features": ["Real-time Monitoring", "Custom Dashboards", "Intelligent Alerting", "Performance Analytics"]
+      "features": [
+        "Real-time Monitoring",
+        "Custom Dashboards",
+        "Intelligent Alerting",
+        "Performance Analytics"
+      ]
     },
     "costOptimization": {
       "title": "Cost Optimisation",
       "description": "Cut infrastructure spend without giving up performance or reliability.",
-      "features": ["Resource Right-sizing", "Cost Analysis", "Automated Scaling", "Budget Management"]
+      "features": [
+        "Resource Right-sizing",
+        "Cost Analysis",
+        "Automated Scaling",
+        "Budget Management"
+      ]
     }
+  },
+  "deployment": {
+    "title": "A GitOps Repository Where Every File Has Its Place",
+    "description": "In GitOps, a Git repository describes everything that should run on your Kubernetes clusters. Without rules for organising it, it soon gets hard to tell what is deployed, and where.",
+    "layoutSpec": {
+      "description": "Our open specification for organising that repository. It sets where each file goes, what it means, and how files combine to describe what is deployed.",
+      "rules": {
+        "what": {
+          "title": "What: The Catalogue",
+          "description": "Every application you can deploy, with its source and default settings. Adding one to the catalogue deploys nothing."
+        },
+        "how": {
+          "title": "How: The Environments",
+          "description": "What changes from one environment to another, staging or production for example. Only the differences from the catalogue are written there."
+        },
+        "where": {
+          "title": "Where: The Clusters",
+          "description": "The applications each cluster runs, and in which environment. An application is deployed only where it is declared."
+        },
+        "override": {
+          "title": "From General to Specific",
+          "description": "Settings are read in order: catalogue, environment, cluster, then deployment. The most specific one always wins."
+        },
+        "revision": {
+          "title": "One Version per Cluster",
+          "description": "Each cluster states which version of the catalogue it uses. You can update one without touching the others."
+        },
+        "repositories": {
+          "title": "One or Two Repositories",
+          "description": "The catalogue and the description of your clusters can live together or apart, for example to share one and keep the other confidential."
+        }
+      }
+    },
+    "readSpec": "Read the spec",
+    "viewGithub": "View on GitHub"
   },
   "values": {
     "title": "Our Values",
@@ -102,14 +158,10 @@
       "sunnytech": {
         "description": "We are a proud sponsor of SunnyTech, Montpellier's leading technology conference, focused on innovation and sustainable engineering practices.",
         "visitWebsite": "Visit SunnyTech"
-      }
-    },
-    "friends": {
-      "title": "In Good Company",
-      "description": "Teams we cross paths with, read and recommend. The ecosystem here is small — worth saying so out loud when someone works well in it.",
-      "nudibranches": {
-        "description": "Critical systems engineering, out of Montpellier like us: sovereign private cloud, data platforms and security. When a problem belongs more to them than to us, that is where we send it.",
-        "visitWebsite": "Visit Nudibranches"
+      },
+      "polycloud": {
+        "description": "We sponsor Polycloud, the free conference on cloud and DevOps, run by the students of Polytech Montpellier.",
+        "visitWebsite": "Visit Polycloud"
       }
     },
     "opensource": {
@@ -119,9 +171,6 @@
       "viewGithub": "View on GitHub",
       "oas2mcp": {
         "description": "Turns any OpenAPI document into a Model Context Protocol server: every operation becomes a tool an AI agent can call, with no glue code to write."
-      },
-      "mire": {
-        "description": "A test pattern for model endpoints. Send a known signal in, look at what comes out — auth, response shape and tool calling included."
       },
       "ferriskey": {
         "description": "A modern, secure and high-performance IAM server written in Rust, built for scale and reliability."
