@@ -6,6 +6,7 @@ const communityLinks = [
   { label: "Polycloud", href: "https://polycloud.fr/" },
   { label: "oas2mcp", href: "https://github.com/therealm-tech/oas2mcp" },
   { label: "FerrisKey", href: "https://ferriskey.rs/" },
+  { label: "pollen", href: "https://groupbees.github.io/pollen/" },
   { label: "Layout Spec", href: "https://github.com/therealm-tech/layout-spec" },
   { label: "trlctl", href: "https://trlctl.therealm.tech" }
 ];
