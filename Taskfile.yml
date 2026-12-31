@@ -52,3 +52,9 @@ tasks:
     desc: Print the summary of the last coverage run
     cmds:
       - cat coverage/summary.txt
+
+  release:
+    desc: Bump, commit and tag a release, then ask before pushing
+    interactive: true
+    cmds:
+      - scripts/release.sh {{.CLI_ARGS}}

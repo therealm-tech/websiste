@@ -6,45 +6,59 @@ set -euo pipefail
 
 readonly CHART_DIR=charts/therealm-website
 readonly CHART_FILE="${CHART_DIR}/Chart.yaml"
+readonly README_VERSION='^  --version [^ ]+ \\$'
 readonly SEMVER='^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'
 
 usage() {
     cat <<'USAGE'
-Usage: scripts/release.sh [options] <version>
+Usage:
+  scripts/release.sh app   (<version> | --major | --minor | --patch) [--dry-run]
+  scripts/release.sh chart (<version> | --major | --minor | --patch)
+                           [--app-version <version>] [--dry-run]
 
 Cuts a release by bumping the version stored in the repository, committing it,
 and creating the tag CI releases from.
 
-Application (default):
+app:
   - sets "version" in package.json and package-lock.json
   - tags v<version>, which builds and pushes the image and writes the release
 
-Helm chart (--chart):
+chart:
   - sets "version" in Chart.yaml
   - sets "appVersion" to the most recent v* tag, or to --app-version
-  - regenerates the chart README, whose badges embed both
+  - regenerates the chart README, which embeds both
+  - sets the version the README installs, unless it is a pre-release
   - tags chart-<version>, which publishes the chart to GHCR
+
+--major, --minor and --patch increment the committed version. They are refused
+on a pre-release: give the version instead.
 
 Pushing the tag is what publishes, so the script asks before doing it. Decline
 and the release stays local; the push command is printed so you can run it
 later. Without a terminal to ask on, it never pushes.
 
 Options:
-  --chart                 release the Helm chart instead of the application
-  --app-version <x.y.z>   appVersion to pin (--chart only); default: latest v* tag
+  --app-version <x.y.z>   appVersion to pin (chart only); default: latest v* tag
   -n, --dry-run           report what would change, touch nothing
   -h, --help              show this message
 
 Examples:
-  scripts/release.sh 1.2.3
-  scripts/release.sh --chart 0.2.0
-  scripts/release.sh --chart --app-version 1.2.3 0.2.0
+  scripts/release.sh app 1.2.3
+  scripts/release.sh app --minor
+  scripts/release.sh chart --patch
+  scripts/release.sh chart 0.2.0 --app-version 1.2.3
 USAGE
 }
 
 die() {
     echo "error: $*" >&2
     exit 1
+}
+
+usage_error() {
+    usage >&2
+    echo >&2
+    die "$@"
 }
 
 require_tool() {
@@ -68,6 +82,18 @@ set_chart_field() {
     rm -f "${CHART_FILE}.bak"
 }
 
+bump() {
+    local current=$1 level=$2 major minor patch
+    [[ $current =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] ||
+        die "cannot bump the pre-release ${current}; give the version instead"
+    IFS=. read -r major minor patch <<<"$current"
+    case "$level" in
+        major) echo "$((major + 1)).0.0" ;;
+        minor) echo "${major}.$((minor + 1)).0" ;;
+        patch) echo "${major}.${minor}.$((patch + 1))" ;;
+    esac
+}
+
 # Pushing the tag is what triggers the publish, so it is never automatic.
 # With no terminal to ask on — a pipe, a CI job — the answer is no.
 confirm_push() {
@@ -87,13 +113,29 @@ confirm_push() {
 }
 
 main() {
-    local chart=false dry_run=false version="" app_version=""
+    local artefact="" dry_run=false version="" level="" app_version=""
+
+    case "${1:-}" in
+        app | chart)
+            artefact=$1
+            shift
+            ;;
+        -h | --help)
+            usage
+            return 0
+            ;;
+        "") usage_error "say what to release: app or chart" ;;
+        *) usage_error "unknown artefact: $1 (app or chart)" ;;
+    esac
 
     while [ $# -gt 0 ]; do
         case "$1" in
-            --chart) chart=true ;;
+            --major | --minor | --patch)
+                [ -z "$level" ] || usage_error "give only one of --major, --minor and --patch"
+                level=${1#--}
+                ;;
             --app-version)
-                [ $# -ge 2 ] || die "--app-version needs a value"
+                [ $# -ge 2 ] || usage_error "--app-version needs a value"
                 app_version=$2
                 shift
                 ;;
@@ -102,33 +144,37 @@ main() {
                 usage
                 return 0
                 ;;
-            -*) die "unknown option: $1 (try --help)" ;;
+            -*) usage_error "unknown option: $1" ;;
             *)
-                [ -z "$version" ] || die "version given twice: $version and $1"
+                [ -z "$version" ] || usage_error "version given twice: $version and $1"
                 version=$1
                 ;;
         esac
         shift
     done
 
-    [ -n "$version" ] || {
-        usage >&2
-        die "no version given"
-    }
-    [[ $version =~ $SEMVER ]] || die "not a semver version: $version"
-    [ -z "$app_version" ] || [ "$chart" = true ] || die "--app-version only applies with --chart"
+    [ -n "$version" ] || [ -n "$level" ] || usage_error "no version given"
+    [ -z "$version" ] || [ -z "$level" ] || usage_error "give a version or --${level}, not both"
+    [ -z "$version" ] || [[ $version =~ $SEMVER ]] || die "not a semver version: $version"
+    [ -z "$app_version" ] || [ "$artefact" = chart ] || usage_error "--app-version only applies to chart"
     [ -z "$app_version" ] || [[ $app_version =~ $SEMVER ]] || die "not a semver version: $app_version"
 
     require_tool git
     cd "$(git rev-parse --show-toplevel)"
 
-    local tag
-    if [ "$chart" = true ]; then
-        tag="chart-${version}"
+    local current tag
+    if [ "$artefact" = chart ]; then
         require_tool helm-docs
+        current=$(chart_field version)
+    else
+        require_tool npm
+        current=$(node -p 'require("./package.json").version')
+    fi
+    [ -z "$level" ] || version=$(bump "$current" "$level")
+    if [ "$artefact" = chart ]; then
+        tag="chart-${version}"
     else
         tag="v${version}"
-        require_tool npm
     fi
 
     [ -z "$(git status --porcelain)" ] || die "working tree is dirty; commit or stash first"
@@ -144,7 +190,7 @@ main() {
     [ "$behind" -eq 0 ] || die "local ${branch} is ${behind} commit(s) behind origin; pull first"
 
     local subject
-    if [ "$chart" = true ]; then
+    if [ "$artefact" = chart ]; then
         if [ -z "$app_version" ]; then
             # The chart pins the application build it was tested against, so an
             # appVersion with no released image behind it is a broken default.
@@ -157,12 +203,12 @@ main() {
         fi
 
         echo "chart ${CHART_DIR}"
-        echo "  version:    $(chart_field version) -> ${version}"
+        echo "  version:    ${current} -> ${version}"
         echo "  appVersion: $(chart_field appVersion) -> ${app_version}"
         subject="release chart ${version}"
     else
         echo "application"
-        echo "  version: $(node -p 'require("./package.json").version') -> ${version}"
+        echo "  version: ${current} -> ${version}"
         subject="release ${version}"
     fi
     echo "  commit:  ${subject}"
@@ -174,12 +220,18 @@ main() {
         return 0
     fi
 
-    if [ "$chart" = true ]; then
+    if [ "$artefact" = chart ]; then
         set_chart_field version "$version" bare
         set_chart_field appVersion "$app_version" quoted
         # The generated README carries both in its badges.
         helm-docs --chart-search-root=charts --sort-values-order=file --log-level warning
-        git add "$CHART_DIR"
+        # What the README tells people to install is a stable release.
+        if [[ $version != *-* ]]; then
+            grep -Eq "$README_VERSION" README.md || die "README.md has no chart version to update"
+            sed -E -i.bak "s|${README_VERSION}|  --version ${version} \\\\|" README.md
+            rm -f README.md.bak
+        fi
+        git add "$CHART_DIR" README.md
     else
         npm version "$version" --no-git-tag-version --allow-same-version >/dev/null
         git add package.json package-lock.json
